@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BMI &amp; BMR Calculator</title>
+  <meta name="description" content="Free, private BMI, BMR and daily calorie calculator. Works offline; nothing leaves your device.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#2f5bea">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BMI &amp; BMR">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>BMI &amp; BMR calculator</h1>
+      <p class="intro">Enter your details to see your body mass index and the calories your body burns at rest.</p>
+    </header>
+
+    <form id="calc" novalidate autocomplete="off">
+      <fieldset class="field">
+        <legend>Gender</legend>
+        <div class="segmented">
+          <input type="radio" name="gender" id="male" value="male" checked>
+          <label for="male">Male</label>
+          <input type="radio" name="gender" id="female" value="female">
+          <label for="female">Female</label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="age">Age</label>
+        <div class="input">
+          <input type="number" id="age" inputmode="numeric" min="2" max="120" step="1" placeholder="30">
+          <span class="unit">years</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <span class="label" id="height-label">Height</span>
+          <div class="mini-toggle" role="group" aria-label="Height unit">
+            <button type="button" class="mini active" data-height-unit="ft" aria-pressed="true">ft</button>
+            <button type="button" class="mini" data-height-unit="cm" aria-pressed="false">cm</button>
+          </div>
+        </div>
+        <div class="row" id="height-ft" role="group" aria-labelledby="height-label">
+          <div class="input">
+            <input type="number" id="feet" inputmode="numeric" min="1" max="8" step="1" placeholder="5" aria-label="Feet">
+            <span class="unit">ft</span>
+          </div>
+          <div class="input">
+            <input type="number" id="inches" inputmode="decimal" min="0" max="11.9" step="any" placeholder="9" aria-label="Inches">
+            <span class="unit">in</span>
+          </div>
+        </div>
+        <div class="input" id="height-cm" hidden>
+          <input type="number" id="cm" inputmode="decimal" min="50" max="272" step="any" placeholder="175" aria-labelledby="height-label">
+          <span class="unit">cm</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="weight">Weight</label>
+          <div class="mini-toggle" role="group" aria-label="Weight unit">
+            <button type="button" class="mini active" data-unit="kg" aria-pressed="true">kg</button>
+            <button type="button" class="mini" data-unit="lb" aria-pressed="false">lb</button>
+          </div>
+        </div>
+        <div class="input">
+          <input type="number" id="weight" inputmode="decimal" min="1" step="any" placeholder="75">
+          <span class="unit" id="weight-unit">kg</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="activity">Activity level <span class="optional">(optional)</span></label>
+        <div class="input select">
+          <select id="activity">
+            <option value="">Skip</option>
+            <option value="1.2">Sedentary: little or no exercise</option>
+            <option value="1.375">Light: 1 to 3 workouts a week</option>
+            <option value="1.55">Moderate: 3 to 5 workouts a week</option>
+            <option value="1.725">Very active: 6 to 7 workouts a week</option>
+            <option value="1.9">Extra active: hard training or job</option>
+          </select>
+        </div>
+        <p class="hint">Adds your daily calories to maintain weight.</p>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn primary" id="calculate">Calculate</button>
+        <button type="button" class="btn secondary" id="clear">Clear</button>
+      </div>
+    </form>
+
+    <section id="result" class="result" aria-live="polite" tabindex="-1" hidden></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

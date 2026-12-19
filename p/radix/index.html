@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1119">
+<title>Radix Calculator</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:#0e1119;color:#e6e9f1;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+body{padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+button,select{font:inherit;color:inherit;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #f0a43c;outline-offset:2px}
+.app{max-width:480px;margin:0 auto;display:grid;gap:10px}
+
+/* display */
+.lcd{background:#b4cbaa;color:#11201a;border-radius:14px;padding:8px 12px 10px;box-shadow:inset 0 2px 6px rgba(0,0,0,.35);display:grid;gap:2px;min-width:0;touch-action:pan-y}
+.lcd.err #main{color:#8c2b20}
+.lcd.nope{animation:nope .3s}
+@keyframes nope{25%{transform:translateX(-4px)}60%{transform:translateX(3px)}85%{transform:translateX(-1px)}}
+.lcd-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:#44604b}
+.lcd-copy{background:transparent;border:1px solid currentColor;border-radius:999px;padding:5px 11px;font-size:11px;color:#44604b;letter-spacing:.06em}
+.lcd-expr{min-height:1.3em;font:14px/1.3 ui-monospace,Menlo,Consolas,monospace;color:#44604b;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcd-main{font:44px/1.1 ui-monospace,Menlo,Consolas,"Courier New",monospace;text-align:right;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.lcd-main.wrap{white-space:normal;word-break:break-all}
+
+/* controls */
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.chip{border:0;border-radius:10px;padding:10px 0;background:#323b53;color:#fff;font-weight:700;letter-spacing:.06em;font-size:13px}
+.chip[aria-pressed="true"]{background:#f0a43c;color:#1c1204}
+.ctrls{display:grid;grid-template-columns:1fr 1fr auto;gap:6px}
+.ctrls select,.toggle{background:#171c27;border:1px solid #29313f;border-radius:10px;padding:9px 10px;font-size:14px;-webkit-user-select:auto;user-select:auto}
+.toggle{font-weight:600}
+.toggle[aria-pressed="true"]{background:#f0a43c;color:#1c1204;border-color:transparent}
+
+/* keypad */
+.letters{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.k{border:0;border-radius:11px;font-weight:600;font-size:21px;height:52px;box-shadow:0 3px 0 rgba(0,0,0,.45);transition:transform .05s}
+.k:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.45)}
+.k:disabled{opacity:.25;box-shadow:none}
+.num{background:#d7dce8;color:#161b28}
+.let{background:#9fb0d2;color:#101830;height:40px;font-size:16px}
+.fn{background:#56617c;color:#fff;font-size:18px}
+.op{background:#323b53;color:#fff;font-size:24px}
+.op.armed{box-shadow:0 0 0 2px #f0a43c,0 3px 0 rgba(0,0,0,.45)}
+.eq{background:#f0a43c;color:#1c1204;font-size:28px}
+.zero{grid-column:span 2}
+.util{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.util .k{background:#1b2233;color:#c3cce2;font-size:16px;height:44px}
+.consts{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.consts .k{flex:0 0 auto;min-width:56px;height:36px;font-size:15px;background:#1b2233;color:#c3cce2;padding:0 10px;font-family:ui-monospace,Menlo,monospace}
+
+/* cards */
+.card{background:#171c27;border:1px solid #29313f;border-radius:12px;padding:4px 12px}
+.card-head{display:flex;justify-content:space-between;align-items:center;padding:8px 0 2px}
+.card h2{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#939fba;font-weight:600}
+.mini{background:none;border:0;color:#939fba;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:6px 0}
+.row{display:grid;grid-template-columns:66px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid #29313f}
+.row:first-child{border-top:0}
+.tag{width:100%;background:transparent;border:1px solid #29313f;border-radius:8px;padding:7px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-align:center;-webkit-user-select:auto;user-select:auto}
+.row.on .tag{background:#f0a43c;color:#1c1204;border-color:transparent}
+.val{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;min-width:0;-webkit-user-select:text;user-select:text}
+.copy{background:transparent;border:1px solid #29313f;border-radius:8px;padding:7px 10px;font-size:12px;color:#939fba;min-width:52px}
+#tape{list-style:none;margin:0 0 4px;padding:0;max-height:220px;overflow-y:auto}
+#tape li{border-top:1px solid #29313f}
+.recall{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 0}
+.recall .e{display:block;font:12.5px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#939fba;overflow-wrap:anywhere}
+.recall .r{display:block;font:500 16px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.recall:active .r{color:#f0a43c}
+.hint{font-size:11px;color:#5d6880;text-align:center;margin:-2px 0 0}
+
+@media (max-width:360px){
+  .k{font-size:18px;height:48px}
+  .lcd-main{font-size:36px}
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="lcd" id="lcd" aria-live="polite">
+    <div class="lcd-top">
+      <span id="mode"></span>
+      <button class="copy lcd-copy" type="button">Copy</button>
+    </div>
+    <div class="lcd-expr" id="expr"></div>
+    <div class="lcd-main" id="main" role="status">0</div>
+  </section>
+
+  <div class="chips" id="chips">
+    <button class="chip" type="button" data-base="2">BIN</button>
+    <button class="chip" type="button" data-base="8">OCT</button>
+    <button class="chip" type="button" data-base="10">DEC</button>
+    <button class="chip" type="button" data-base="16">HEX</button>
+  </div>
+
+  <div class="ctrls">
+    <select id="baseSel" aria-label="Input base"></select>
+    <select id="digits" aria-label="Repeating digits shown">
+      <option value="8">8 digits</option>
+      <option value="16">16 digits</option>
+      <option value="32">32 digits</option>
+      <option value="64">64 digits</option>
+    </select>
+    <button class="toggle" id="frac" type="button" aria-pressed="false">Frac</button>
+  </div>
+
+  <div class="letters" id="letters" hidden></div>
+
+  <div class="pad" id="pad">
+    <button class="k fn" type="button" data-act="ac" aria-label="All clear">AC</button>
+    <button class="k fn" type="button" data-act="neg" aria-label="Negate">±</button>
+    <button class="k fn" type="button" data-act="bs" id="bs" aria-label="Backspace, hold to clear">⌫</button>
+    <button class="k op" type="button" data-op="/" aria-label="Divide">÷</button>
+
+    <button class="k num" type="button" data-d="7">7</button>
+    <button class="k num" type="button" data-d="8">8</button>
+    <button class="k num" type="button" data-d="9">9</button>
+    <button class="k op" type="button" data-op="*" aria-label="Multiply">×</button>
+
+    <button class="k num" type="button" data-d="4">4</button>
+    <button class="k num" type="button" data-d="5">5</button>
+    <button class="k num" type="button" data-d="6">6</button>
+    <button class="k op" type="button" data-op="-" aria-label="Subtract">−</button>
+
+    <button class="k num" type="button" data-d="1">1</button>
+    <button class="k num" type="button" data-d="2">2</button>
+    <button class="k num" type="button" data-d="3">3</button>
+    <button class="k op" type="button" data-op="+" aria-label="Add">+</button>
+
+    <button class="k num zero" type="button" data-d="0">0</button>
+    <button class="k num" type="button" data-act="pt" aria-label="Point">.</button>
+    <button class="k eq" type="button" data-act="eq" aria-label="Equals">=</button>
+  </div>
+
+  <div class="util">
+    <button class="k" type="button" data-act="sq">x²</button>
+    <button class="k" type="button" data-act="sqrt">√x</button>
+    <button class="k" type="button" data-act="inv">1/x</button>
+    <button class="k" type="button" data-act="ans">Ans</button>
+  </div>
+
+  <div class="consts" id="consts"></div>
+  <p class="hint">Swipe the display left to delete · hold ⌫ to clear</p>
+
+  <section class="card" aria-label="Same value in other bases">
+    <div id="conv"></div>
+  </section>
+
+  <section class="card" id="tapeCard" hidden>
+    <div class="card-head">
+      <h2>Tape</h2>
+      <button class="mini" type="button" data-act="clear">Clear</button>
+    </div>
+    <ul id="tape"></ul>
+  </section>
+</main>
+
+<script>
+"use strict";
+
+const $ = s => document.querySelector(s);
+const SUBS = "₀₁₂₃₄₅₆₇₈₉";
+const sub = b => String(b).split("").map(c => SUBS[+c]).join("");
+const NAMES = { 2: "BIN", 8: "OCT", 10: "DEC", 16: "HEX" };
+const OPSYM = { "+": "+", "-": "−", "*": "×", "/": "÷" };
+const SEP = "\u202f";
+const KEY = "radix-mobile-v2";
+
+/* ---------- haptics ---------- */
+const buzz = (ms = 8) => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+
+/* ---------- exact rational math (BigInt) ---------- */
+const gcd = (a, b) => {
+  a = a < 0n ? -a : a; b = b < 0n ? -b : b;
+  while (b) { const t = a % b; a = b; b = t; }
+  return a;
+};
+const mk = (n, d = 1n) => {
+  if (d < 0n) { n = -n; d = -d; }
+  const g = gcd(n, d) || 1n;
+  return { n: n / g, d: d / g };
+};
+const ONE = mk(1n);
+const add = (a, b) => mk(a.n * b.d + b.n * a.d, a.d * b.d);
+const sbt = (a, b) => mk(a.n * b.d - b.n * a.d, a.d * b.d);
+const mul = (a, b) => mk(a.n * b.n, a.d * b.d);
+const div = (a, b) => (b.n === 0n ? null : mk(a.n * b.d, a.d * b.n));
+const neg = a => ({ n: -a.n, d: a.d });
+const apply = (op, a, b) => {
+  if (op === "+") return add(a, b);
+  if (op === "-") return sbt(a, b);
+  if (op === "*") return mul(a, b);
+  return div(a, b);
+};
+function isqrt(n) {
+  if (n < 2n) return n;
+  let x = n, y = (x + 1n) / 2n;
+  while (y < x) { x = y; y = (x + n / x) / 2n; }
+  return x * x === n ? x : null;
+}
+function sqrtExact(a) {
+  if (a.n < 0n) return null;
+  const rn = isqrt(a.n), rd = isqrt(a.d);
+  return rn === null || rd === null ? null : mk(rn, rd);
+}
+function parseDec(text) {
+  let negv = text[0] === "-";
+  if (negv) text = text.slice(1);
+  const [i = "", f = ""] = text.split(".");
+  return mk((negv ? -1n : 1n) * BigInt(i + f || "0"), 10n ** BigInt(f.length));
+}
+function fromFloat(v) {
+  let s = Number(v.toPrecision(15)).toString();
+  if (!/e/i.test(s)) return parseDec(s);
+  const [m, e] = s.split(/e/i);
+  const shift = parseInt(e, 10);
+  const negv = m[0] === "-";
+  const digits = m.replace("-", "").replace(".", "");
+  const body = shift >= 0
+    ? digits + "0".repeat(shift)
+    : "0." + "0".repeat(-shift - 1) + digits;
+  return parseDec((negv ? "-" : "") + body);
+}
+
+/* ---------- parsing and formatting ---------- */
+const dv = ch => { const v = parseInt(ch, 36); return Number.isNaN(v) ? 0 : v; };
+function parse(text, base) {
+  let s = text, negv = false;
+  if (s[0] === "-") { negv = true; s = s.slice(1); }
+  const [ip = "", fp = ""] = s.split(".");
+  const B = BigInt(base);
+  let n = 0n;
+  for (const ch of ip + fp) n = n * B + BigInt(dv(ch));
+  return mk(negv ? -n : n, B ** BigInt(fp.length));
+}
+function fmt(r, base, limit) {
+  const B = BigInt(base);
+  const negv = r.n < 0n, n = negv ? -r.n : r.n;
+  let rem = n % r.d;
+  let out = (n / r.d).toString(base).toUpperCase();
+  let exact = true;
+  if (rem !== 0n) {
+    let frac = "";
+    for (let i = 0; rem !== 0n && i < limit; i++) {
+      rem *= B;
+      frac += (rem / r.d).toString(base).toUpperCase();
+      rem %= r.d;
+    }
+    exact = rem === 0n;
+    out += "." + frac;
+  }
+  if (negv && n !== 0n) out = "-" + out;
+  return { text: out, exact };
+}
+const fmtInt = (v, b) => (v < 0n ? "-" : "") + (v < 0n ? -v : v).toString(b).toUpperCase();
+function group(text, b) {
+  const negv = text[0] === "-";
+  const body = negv ? text.slice(1) : text;
+  const dot = body.indexOf(".");
+  const ip = dot < 0 ? body : body.slice(0, dot);
+  const fp = dot < 0 ? "" : body.slice(dot);
+  const size = b === 2 || b === 16 ? 4 : 3;
+  let out = "";
+  for (let i = ip.length; i > 0; i -= size) {
+    out = ip.slice(Math.max(0, i - size), i) + (out ? SEP + out : "");
+  }
+  return (negv ? "-" : "") + (out || "0") + fp;
+}
+/* Returns display text (with markers) and plain text (for copying). */
+function show(r, approx, b = S.base) {
+  if (S.frac && r.d !== 1n) {
+    const t = fmtInt(r.n, b) + "/" + fmtInt(r.d, b);
+    return { text: t + (approx ? "≈" : ""), plain: t };
+  }
+  const f = fmt(r, b, S.prec);
+  const mark = approx ? "≈" : (f.exact ? "" : "…");
+  return { text: group(f.text, b) + mark, plain: f.text };
+}
+
+/* ---------- state ---------- */
+const S = {
+  base: 10,
+  prec: 16,
+  frac: false,
+  target: 36,
+  cur: mk(0n),      // committed value
+  approx: false,    // cur is a rounded value (√, constants)
+  entry: null,      // text being typed in the current base, or null
+  acc: null,        // left operand of a pending operator
+  op: null,         // pending operator
+  last: null,       // last operation, for repeating with =
+  ans: mk(0n),
+  err: null,
+  tape: []
+};
+const curValue = () => (S.entry !== null ? parse(S.entry, S.base) : S.cur);
+function setCur(r, approx = false) {
+  S.cur = r; S.approx = approx; S.entry = null;
+}
+function allClear() {
+  Object.assign(S, { cur: mk(0n), approx: false, entry: null, acc: null, op: null, last: null, err: null });
+  render();
+}
+function fail(msg) {
+  S.err = msg;
+  flash();
+  render();
+}
+function flash() {
+  lcd.classList.remove("nope");
+  void lcd.offsetWidth;
+  lcd.classList.add("nope");
+  buzz(30);
+}
+function plainCurrent() {
+  if (S.err) return S.err;
+  if (S.entry !== null) return S.entry;
+  return show(S.cur, S.approx).plain;
+}
+
+/* ---------- input ---------- */
+function digit(ch) {
+  if (S.err) allClear();
+  if (dv(ch) >= S.base) return flash();
+  if (S.entry === null || S.entry === "0") S.entry = ch;
+  else if (S.entry === "-0") S.entry = "-" + ch;
+  else {
+    if (S.entry.replace(/[-.]/g, "").length >= 60) return flash();
+    S.entry += ch;
+  }
+  S.approx = false;
+  render();
+}
+function point() {
+  if (S.err) allClear();
+  if (S.entry === null) S.entry = "0.";
+  else if (!S.entry.includes(".")) S.entry += ".";
+  S.approx = false;
+  render();
+}
+function back() {
+  if (S.err) return allClear();
+  if (S.entry === null) return;
+  let t = S.entry.slice(0, -1);
+  if (t === "" || t === "-") t = "0";
+  S.entry = t;
+  render();
+}
+function negate() {
+  if (S.err) return allClear();
+  if (S.entry !== null) S.entry = S.entry[0] === "-" ? S.entry.slice(1) : "-" + S.entry;
+  else S.cur = neg(S.cur);
+  render();
+}
+function operate(o) {
+  if (S.err) allClear();
+  const v = curValue();
+  if (S.op && S.entry !== null) {
+    const r = apply(S.op, S.acc, v);
+    if (!r) return fail("Cannot divide by zero");
+    S.acc = r;
+  } else if (!S.op) {
+    S.acc = v;
+  }
+  S.op = o;
+  S.last = null;
+  setCur(S.acc);
+  render();
+}
+function equals() {
+  if (S.err) return allClear();
+  const v = curValue();
+  let res = v;
+  if (S.op) {
+    res = apply(S.op, S.acc, v);
+    if (!res) return fail("Cannot divide by zero");
+    S.last = { op: S.op, b: v };
+    pushTape(show(S.acc, false).text + " " + OPSYM[S.op] + " " + show(v, false).text, res);
+    S.acc = null;
+    S.op = null;
+  } else if (S.last) {
+    res = apply(S.last.op, v, S.last.b);
+    if (!res) return fail("Cannot divide by zero");
+    pushTape(show(v, false).text + " " + OPSYM[S.last.op] + " " + show(S.last.b, false).text, res);
+  }
+  S.ans = res;
+  setCur(res);
+  render();
+}
+function unary(kind) {
+  if (S.err) return allClear();
+  const v = curValue();
+  if (kind === "ans") setCur(S.ans);
+  else if (kind === "sq") setCur(mul(v, v));
+  else if (kind === "inv") {
+    if (v.n === 0n) return fail("Cannot divide by zero");
+    setCur(div(ONE, v));
+  } else if (kind === "sqrt") {
+    if (v.n < 0n) return fail("No real square root");
+    const ex = sqrtExact(v);
+    if (ex) setCur(ex);
+    else {
+      const f = Math.sqrt(Number(v.n) / Number(v.d));
+      if (!Number.isFinite(f)) return fail("Number too large");
+      setCur(fromFloat(f), true);
+    }
+  }
+  render();
+}
+const CONSTS = [
+  { l: "⅓", v: () => mk(1n, 3n) },
+  { l: "⅔", v: () => mk(2n, 3n) },
+  { l: "π", d: "3.14159265358979", a: true },
+  { l: "e", d: "2.71828182845905", a: true },
+  { l: "√2", d: "1.41421356237310", a: true },
+  { l: "φ", d: "1.61803398874989", a: true }
+];
+function insertConst(i) {
+  if (S.err) allClear();
+  const c = CONSTS[i];
+  setCur(c.v ? c.v() : parseDec(c.d), !!c.a);
+  render();
+}
+function setBase(b) {
+  if (S.err) allClear();
+  if (b === S.base) return render();
+  const v = curValue();
+  const wasApprox = S.approx && S.entry === null;
+  S.base = b;
+  setCur(v, wasApprox);
+  buildLetters();
+  render();
+}
+function act(a) {
+  switch (a) {
+    case "ac": return allClear();
+    case "neg": return negate();
+    case "bs": return back();
+    case "pt": return point();
+    case "eq": return equals();
+    case "sq": case "sqrt": case "inv": case "ans": return unary(a);
+    case "clear": S.tape = []; return render();
+  }
+}
+
+/* ---------- tape ---------- */
+function pushTape(line, res) {
+  const t = show(res, false);
+  S.tape.unshift({ line, res: t.text + sub(S.base), n: String(res.n), d: String(res.d) });
+  if (S.tape.length > 30) S.tape.length = 30;
+}
+function recall(i) {
+  const t = S.tape[i];
+  if (!t) return;
+  setCur(mk(BigInt(t.n), BigInt(t.d)));
+  render();
+}
+
+/* ---------- rendering ---------- */
+const lcd = $("#lcd"), main = $("#main"), exprEl = $("#expr"), modeEl = $("#mode");
+const baseSel = $("#baseSel"), digitsSel = $("#digits"), fracBtn = $("#frac");
+const chipsEl = $("#chips"), lettersEl = $("#letters"), padEl = $("#pad");
+const convEl = $("#conv"), tapeCard = $("#tapeCard"), tapeList = $("#tape");
+
+function fit() {
+  main.classList.remove("wrap");
+  let size = 44;
+  main.style.fontSize = size + "px";
+  while (main.scrollWidth > main.clientWidth && size > 16) {
+    size -= 2;
+    main.style.fontSize = size + "px";
+  }
+  if (main.scrollWidth > main.clientWidth) main.classList.add("wrap");
+}
+function renderTape() {
+  tapeCard.hidden = S.tape.length === 0;
+  tapeList.replaceChildren(...S.tape.map((t, i) => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "recall";
+    b.dataset.i = String(i);
+    const e = document.createElement("span");
+    e.className = "e";
+    e.textContent = t.line + " =";
+    const r = document.createElement("span");
+    r.className = "r";
+    r.textContent = t.res;
+    b.append(e, r);
+    li.append(b);
+    return li;
+  }));
+}
+function render() {
+  lcd.classList.toggle("err", !!S.err);
+  if (S.err) main.textContent = S.err;
+  else if (S.entry !== null) main.textContent = group(S.entry, S.base);
+  else main.textContent = show(S.cur, S.approx).text;
+
+  exprEl.textContent = S.op ? show(S.acc, false).text + " " + OPSYM[S.op] : "";
+  modeEl.textContent = (NAMES[S.base] || "BASE " + S.base) + (S.frac ? " · FRAC" : "");
+
+  baseSel.value = String(S.base);
+  digitsSel.value = String(S.prec);
+  fracBtn.setAttribute("aria-pressed", String(S.frac));
+  chipsEl.querySelectorAll(".chip").forEach(b =>
+    b.setAttribute("aria-pressed", String(+b.dataset.base === S.base)));
+  document.querySelectorAll("[data-d]").forEach(b => { b.disabled = dv(b.dataset.d) >= S.base; });
+  padEl.querySelectorAll("[data-op]").forEach(b =>
+    b.classList.toggle("armed", !!S.op && b.dataset.op === S.op));
+
+  const v = curValue();
+  const ap = S.approx && S.entry === null;
+  convEl.querySelectorAll(".row").forEach(row => {
+    const key = row.dataset.key;
+    const b = key === "x" ? S.target : +key;
+    const f = show(v, ap, b);
+    row.querySelector(".val").textContent = f.text;
+    row.querySelector(".copy").dataset.text = f.plain;
+    row.classList.toggle("on", key !== "x" && b === S.base);
+  });
+  renderTape();
+  fit();
+  save();
+}
+
+/* ---------- static parts ---------- */
+for (let i = 2; i <= 36; i++) {
+  baseSel.add(new Option(NAMES[i] ? NAMES[i] + " (" + i + ")" : "Base " + i, i));
+}
+function buildLetters() {
+  lettersEl.replaceChildren();
+  lettersEl.hidden = S.base <= 10;
+  for (let v = 10; v < S.base; v++) {
+    const ch = v.toString(36).toUpperCase();
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "k let";
+    b.dataset.d = ch;
+    b.textContent = ch;
+    lettersEl.append(b);
+  }
+}
+function makeRow(key) {
+  const row = document.createElement("div");
+  row.className = "row";
+  row.dataset.key = String(key);
+  let tag;
+  if (key === "x") {
+    tag = document.createElement("select");
+    tag.className = "tag";
+    tag.setAttribute("aria-label", "Other base");
+    for (let i = 2; i <= 36; i++) tag.add(new Option("Base " + i, i));
+    tag.value = String(S.target);
+    tag.addEventListener("change", () => { S.target = +tag.value; render(); });
+  } else {
+    tag = document.createElement("button");
+    tag.type = "button";
+    tag.className = "tag";
+    tag.dataset.base = String(key);
+    tag.textContent = NAMES[key];
+  }
+  const val = document.createElement("div");
+  val.className = "val";
+  const cp = document.createElement("button");
+  cp.type = "button";
+  cp.className = "copy";
+  cp.textContent = "Copy";
+  row.append(tag, val, cp);
+  return row;
+}
+[2, 8, 10, 16, "x"].forEach(k => convEl.append(makeRow(k)));
+CONSTS.forEach((c, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "k";
+  b.dataset.c = String(i);
+  b.textContent = c.l;
+  $("#consts").append(b);
+});
+
+/* ---------- clipboard ---------- */
+async function copyText(text, btn) {
+  let ok = true;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    ok = false;
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.append(ta);
+    ta.select();
+    try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+    ta.remove();
+  }
+  if (btn) {
+    const old = btn.textContent;
+    btn.textContent = ok ? "Copied" : "Failed";
+    setTimeout(() => { btn.textContent = old; }, 900);
+  }
+}
+
+/* ---------- events ---------- */
+let holdTimer = null, held = false;
+const bsBtn = $("#bs");
+bsBtn.addEventListener("pointerdown", () => {
+  held = false;
+  holdTimer = setTimeout(() => { held = true; buzz(40); allClear(); }, 500);
+});
+["pointerup", "pointerleave", "pointercancel"].forEach(ev =>
+  bsBtn.addEventListener(ev, () => clearTimeout(holdTimer)));
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b || b.disabled) return;
+  if (b === bsBtn && held) { held = false; return; }   // long press already cleared
+  buzz();
+  if (b.classList.contains("recall")) return recall(+b.dataset.i);
+  if (b.classList.contains("copy")) return copyText(b.dataset.text || plainCurrent(), b);
+  if (b.dataset.d !== undefined) return digit(b.dataset.d);
+  if (b.dataset.op) return operate(b.dataset.op);
+  if (b.dataset.base) return setBase(+b.dataset.base);
+  if (b.dataset.c !== undefined) return insertConst(+b.dataset.c);
+  if (b.dataset.act) return act(b.dataset.act);
+});
+
+/* Swipe left on the display = backspace */
+let swipeX = null, swipeY = null;
+lcd.addEventListener("pointerdown", e => { swipeX = e.clientX; swipeY = e.clientY; });
+lcd.addEventListener("pointerup", e => {
+  if (swipeX === null) return;
+  const dx = e.clientX - swipeX, dy = e.clientY - swipeY;
+  swipeX = null;
+  if (dx < -50 && Math.abs(dy) < 30) { buzz(); back(); }
+});
+
+baseSel.addEventListener("change", () => setBase(+baseSel.value));
+digitsSel.addEventListener("change", () => { S.prec = +digitsSel.value; render(); });
+fracBtn.addEventListener("click", () => { S.frac = !S.frac; render(); });
+
+/* Physical keyboard support (desktop / tablets with keyboards) */
+addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.matches && e.target.matches("select, input, textarea")) return;
+  if (e.target.tagName === "BUTTON" && (e.key === "Enter" || e.key === " ")) return;
+  const k = e.key;
+  if (/^[0-9a-zA-Z]$/.test(k)) {
+    const ch = k.toUpperCase();
+    if (dv(ch) < S.base) { e.preventDefault(); digit(ch); }
+    return;
+  }
+  switch (k) {
+    case "+": e.preventDefault(); return operate("+");
+    case "-": case "−": e.preventDefault(); return operate("-");
+    case "*": e.preventDefault(); return operate("*");
+    case "/": e.preventDefault(); return operate("/");
+    case "=": case "Enter": e.preventDefault(); return equals();
+    case ".": case ",": e.preventDefault(); return point();
+    case "Backspace": e.preventDefault(); return back();
+    case "Escape": e.preventDefault(); return allClear();
+  }
+});
+addEventListener("resize", fit);
+
+/* ---------- persistence ---------- */
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({
+      base: S.base, target: S.target, prec: S.prec, frac: S.frac,
+      cur: [String(S.cur.n), String(S.cur.d)], approx: S.approx,
+      ans: [String(S.ans.n), String(S.ans.d)], tape: S.tape
+    }));
+  } catch (e) {}
+}
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (!d) return;
+    if (d.base >= 2 && d.base <= 36) S.base = d.base;
+    if (d.target >= 2 && d.target <= 36) S.target = d.target;
+    if ([8, 16, 32, 64].includes(d.prec)) S.prec = d.prec;
+    if (typeof d.frac === "boolean") S.frac = d.frac;
+    if (Array.isArray(d.cur) && d.cur[1] !== "0") S.cur = mk(BigInt(d.cur[0]), BigInt(d.cur[1]));
+    if (Array.isArray(d.ans) && d.ans[1] !== "0") S.ans = mk(BigInt(d.ans[0]), BigInt(d.ans[1]));
+    S.approx = !!d.approx;
+    if (Array.isArray(d.tape)) {
+      S.tape = d.tape.filter(t => t && t.line && t.res && t.n && t.d && t.d !== "0").slice(0, 30);
+    }
+  } catch (e) {}
+}
+
+load();
+buildLetters();
+render();
+</script>
+</body>
+</html>

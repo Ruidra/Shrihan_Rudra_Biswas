@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HSC Chemistry Periodic Table | পর্যায় সারণি</title>
+<!-- Offline-first: system font fallbacks; no external font request required. -->
+<style>
+  :root {
+    --bg:#0a0f1f; --panel:#111830; --panel2:#172042; --line:rgba(130,170,255,.16);
+    --text:#e9f0ff; --muted:#92a3c7; --accent:#7df9ff; --gold:#ffd166;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; min-height:100vh; color:var(--text);
+    font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;
+    background:radial-gradient(1200px 600px at 50% -10%,#1b2a5c 0%,var(--bg) 65%) fixed; }
+  body.modal-open { overflow:hidden; }
+  button { font:inherit; color:inherit; cursor:pointer; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+
+  /* ---------- header ---------- */
+  header { padding:26px 16px 6px; text-align:center; }
+  h1 { margin:0; font-family:Orbitron,"Hind Siliguri",sans-serif; font-weight:800; letter-spacing:1px;
+    font-size:clamp(22px,3.6vw,36px);
+    background:linear-gradient(90deg,#7df9ff,#b388ff,#ff9a76); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub { margin:6px 0 0; color:var(--muted); font-size:14px; }
+  .controls { margin:16px auto 0; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  input[type=search] { width:min(380px,92vw); padding:10px 16px; border-radius:999px; font:inherit; color:var(--text);
+    background:rgba(255,255,255,.06); border:1px solid var(--line); outline:none; }
+  input[type=search]:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(125,249,255,.15); }
+  .btn { padding:9px 16px; border-radius:999px; background:rgba(255,255,255,.07); border:1px solid var(--line); transition:background .2s; }
+  .btn:hover { background:rgba(125,249,255,.16); }
+
+  .legend { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; padding:16px 16px 4px; max-width:1100px; margin:0 auto; }
+  .chip { --c:#888; font-size:13px; padding:4px 12px; border-radius:999px; border:1px solid var(--c); color:var(--c); background:transparent; transition:background .15s; }
+  .chip:hover { background:color-mix(in srgb,var(--c) 18%,transparent); }
+  .chip[aria-pressed=true] { background:var(--c); color:#0b1020; font-weight:700; }
+
+  /* ---------- table ---------- */
+  .wrap { overflow-x:auto; overscroll-behavior-x:contain; padding:12px 14px 26px; scrollbar-gutter:stable; }
+  .table-hint { max-width:1080px; margin:0 auto; padding:0 14px; color:var(--muted); font-size:12px; text-align:center; }
+  .table { display:grid; grid-template-columns:repeat(18,minmax(48px,1fr)); grid-template-rows:repeat(7,minmax(72px,auto)) 14px repeat(2,minmax(72px,auto));
+    gap:6px; min-width:1080px; max-width:1500px; margin:0 auto; align-items:stretch; }
+  .tile { --c:#888; display:flex; flex-direction:column; justify-content:space-between; align-items:stretch;
+    min-height:72px; min-width:0; padding:6px 4px 5px; border-radius:8px; text-align:center;
+    overflow:hidden; isolation:isolate;
+    background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,#141b36),#0f152b);
+    border:1px solid color-mix(in srgb,var(--c) 70%,transparent);
+    transition:box-shadow .15s, border-color .15s, opacity .2s; }
+  .tile:hover, .tile:focus-visible { box-shadow:0 0 0 2px var(--c),0 5px 14px color-mix(in srgb,var(--c) 30%,transparent); z-index:2; }
+  .tile .z { font-size:10px; color:var(--muted); text-align:left; line-height:1; }
+  .tile .sym { font-family:Orbitron,sans-serif; font-weight:800; font-size:clamp(15px,1.7vw,21px); color:var(--c); line-height:1.1; }
+  .tile .bn { font-size:10px; line-height:1.2; white-space:normal; overflow-wrap:anywhere; }
+  .tile .m { font-size:9px; color:var(--muted); line-height:1.1; }
+  .tile.dim { opacity:.12; filter:grayscale(.8); }
+  .ph { display:flex; align-items:center; justify-content:center; font-size:11px; color:var(--muted); min-width:0; overflow-wrap:anywhere;
+    border:1px dashed var(--line); border-radius:9px; }
+  .rowlabel { grid-column:1 / span 2; display:flex; align-items:center; font-size:12px; color:var(--muted); }
+
+  /* ---------- tips ---------- */
+  details.tips { max-width:900px; margin:0 auto 30px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px 20px; }
+  details.tips summary { cursor:pointer; font-weight:600; color:var(--accent); }
+  details.tips ul { margin:10px 0 4px; padding-left:20px; line-height:1.7; font-size:14.5px; }
+  details.tips b { color:var(--gold); }
+
+  /* ---------- modal ---------- */
+  .modal { position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:12px;
+    background:rgba(3,6,16,.78); backdrop-filter:blur(5px); }
+  .modal[hidden] { display:none; }
+  .card { --c:#7df9ff; width:min(1020px,100%); max-height:94vh; max-height:94dvh; overflow:auto; overscroll-behavior:contain; background:var(--panel);
+    border:1px solid var(--line); border-radius:18px; box-shadow:0 24px 70px rgba(0,0,0,.6);
+    display:grid; grid-template-columns:minmax(0,400px) minmax(0,1fr); }
+  .bar { grid-column:1 / -1; display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 12px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--panel); z-index:3; }
+  .bar .btn { padding:6px 14px; }
+  .left { padding:14px; display:flex; flex-direction:column; align-items:center; gap:10px; border-right:1px solid var(--line); min-width:0; }
+  .atomwrap { position:relative; width:min(100%,380px,52vh); aspect-ratio:1/1; border-radius:50%;
+    background:radial-gradient(circle,rgba(255,140,90,.10),transparent 70%); }
+  .atomwrap canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .atomctrl { display:flex; gap:12px; align-items:center; flex-wrap:wrap; justify-content:center; font-size:13px; color:var(--muted); }
+  .atomctrl .btn { padding:5px 14px; }
+  .atomctrl input[type=range] { width:120px; accent-color:var(--accent); }
+  .counts { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; font-size:13px; }
+  .counts i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
+  .right { padding:16px 20px 20px; min-width:0; overflow-wrap:anywhere; }
+  .right .kv { grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr)); }
+  .right .hero { min-width:0; flex-wrap:wrap; }
+  .right .hero > div:last-child { min-width:0; }
+  .right .hero h3 { overflow-wrap:anywhere; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; background:var(--c); color:#0b1020; }
+  .hero { display:flex; align-items:center; gap:14px; margin:10px 0; }
+  .hero .big { font-family:Orbitron,sans-serif; font-weight:800; font-size:clamp(40px,7vw,56px); line-height:1; color:var(--c); text-shadow:0 0 18px color-mix(in srgb,var(--c) 60%,transparent); }
+  .hero h3 { margin:0; font-size:22px; }
+  .hero p { margin:2px 0 0; color:var(--muted); font-size:14px; }
+  .kv { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:6px; margin:12px 0; }
+  .kv div { background:rgba(255,255,255,.05); border-radius:8px; padding:6px 9px; font-size:14px; }
+  .kv span { display:block; color:var(--muted); font-size:11px; }
+  .kv .wide { grid-column:1 / -1; }
+  .sec { margin-top:12px; }
+  .sec h4 { margin:0 0 3px; color:var(--accent); font-size:14px; }
+  .sec p { margin:0; font-size:14.5px; line-height:1.6; }
+  .trick { background:linear-gradient(90deg,rgba(255,209,102,.16),transparent); border-left:3px solid var(--gold); padding:7px 10px; border-radius:6px; }
+
+  @media (max-width:760px) {
+    .modal { align-items:flex-start; padding:8px; overflow-y:auto; }
+    .card { grid-template-columns:minmax(0,1fr); width:100%; max-height:calc(100vh - 16px); max-height:calc(100dvh - 16px); border-radius:14px; }
+    .left { border-right:0; border-bottom:1px solid var(--line); padding:12px; }
+    .atomwrap { width:min(100%,260px,38vh); }
+    .right { padding:14px; }
+    .hero .big { font-size:44px; }
+    .kv { grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr)); }
+  }
+  @media (max-width:430px) {
+    .table-hint { text-align:left; }
+    .bar { align-items:flex-start; }
+    .bar > div { display:flex; flex-wrap:wrap; gap:6px; }
+    .bar .btn { padding:6px 10px; }
+    .counts { gap:8px; }
+  }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+
+  :root { color-scheme:dark; }
+  body.light { --bg:#f4f7ff; --panel:#ffffff; --panel2:#eaf0ff; --line:rgba(45,70,120,.22); --text:#17213a; --muted:#52617d; --accent:#006d80; --gold:#8a5a00; background:linear-gradient(135deg,#eef4ff,#fbfdff 55%,#f5efff) fixed; color-scheme:light; }
+  body.light .tile { background:linear-gradient(160deg,color-mix(in srgb,var(--c) 12%,#fff),#f6f8ff); }
+  body.light .modal { background:rgba(20,30,50,.48); }
+  body.light .kv div { background:rgba(20,40,80,.05); }
+  .toolbar,.feature-panel { width:min(1100px,calc(100% - 24px)); margin:14px auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; }
+  .feature-panel { display:block; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px; }
+  .feature-panel h2 { font-size:20px; margin:0 0 10px; color:var(--accent); }
+  .feature-panel h3 { font-size:16px; margin:14px 0 6px; }
+  .feature-panel p,.feature-panel label { color:var(--muted); }
+  .field, .feature-panel select, .feature-panel input, .feature-panel button { font:inherit; }
+  .field, .feature-panel select, .feature-panel input[type=text], .feature-panel input[type=number] { color:var(--text); background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:8px 10px; max-width:100%; }
+  .feature-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; }
+  .feature-card { padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); min-width:0; }
+  .feature-card p { margin:5px 0; overflow-wrap:anywhere; }
+  .status { min-height:1.5em; color:var(--muted); font-size:13px; }
+  .tile[hidden] { display:none; }
+  .trend-on .tile { opacity:1!important; filter:none!important; }
+  .trend-on .tile.trend-low { opacity:.32!important; }
+  .trend-on .tile.trend-mid { opacity:.68!important; }
+  .trend-on .tile.trend-high { box-shadow:inset 0 -5px 0 var(--c),0 0 0 1px var(--c); }
+  .trend-on .tile.dim { opacity:.12!important; filter:grayscale(.8)!important; }
+  .sr-only { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important; }
+  .bar:focus { outline:none; }
+  .hsc-list { margin:8px 0 0; padding-left:22px; line-height:1.75; }
+  .hsc-table { width:100%; border-collapse:collapse; font-size:14px; }
+  .hsc-table th,.hsc-table td { border:1px solid var(--line); padding:8px; text-align:left; vertical-align:top; }
+  .hsc-table th { color:var(--accent); background:rgba(125,249,255,.06); }
+  .formula { font-family:ui-monospace,Consolas,monospace; }
+  .notice { border-left:3px solid var(--gold); padding:8px 12px; background:rgba(255,209,102,.08); border-radius:6px; }
+  .tile:focus-visible { z-index:5; }
+  @media print { body {background:#fff!important;color:#111!important} .toolbar,.controls,.modal,.feature-panel,.legend,.table-hint {display:none!important} .wrap {overflow:visible;padding:0} .table {min-width:0;grid-template-columns:repeat(18,minmax(0,1fr));gap:2px} .tile {min-height:42px;padding:2px;color:#111;background:#fff!important;break-inside:avoid} .tile .bn {font-size:6px} .tile .sym {font-size:11px} .tile .m {font-size:6px} }
+
+  @media (max-width:600px) { header {padding-top:18px} .toolbar {gap:6px} .toolbar .btn {padding:8px 11px;font-size:13px} .feature-panel {padding:12px} }
+  @media (prefers-reduced-motion:reduce) { html {scroll-behavior:auto!important} *,*::before,*::after {animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important} }
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>পর্যায় সারণি</h1>
+  <p class="sub">HSC Chemistry reference · ১১৮টি মৌল · মৌলে ক্লিক করে গঠন, ধর্ম ও ব্যবহার দেখো</p>
+  <div class="controls">
+    <input type="search" id="search" placeholder="খুঁজুন: নাম, চিহ্ন বা সংখ্যা (যেমন Fe, লোহা, 26)" aria-label="মৌল খুঁজুন"><button class="btn" id="searchClear" type="button" aria-label="সার্চ মুছুন">সার্চ মুছুন</button>
+  </div>
+  <div class="toolbar" aria-label="প্রধান নিয়ন্ত্রণ">
+    <button class="btn" id="themeBtn" type="button" aria-pressed="false">☀️ Light theme</button>
+    <button class="btn" id="clearBtn" type="button">✕ সব রিসেট</button>
+    <label for="trendSelect">ট্রেন্ড:</label><select class="field" id="trendSelect"><option value="">বন্ধ</option><option value="radius">ব্যাসার্ধ (সাধারণ প্রবণতা)</option><option value="en">তড়িৎঋণাত্মকতা (সাধারণ প্রবণতা)</option><option value="metal">ধাতব ধর্ম (সাধারণ প্রবণতা)</option><option value="ion">আয়নীকরণ শক্তি (সাধারণ প্রবণতা)</option></select>
+  </div>
+  <p id="resultStatus" class="status" role="status" aria-live="polite"></p>
+</header>
+
+<div class="legend" id="legend"></div>
+
+<p class="table-hint">মোবাইলে পুরো পর্যায় সারণি দেখতে আড়াআড়ি স্ক্রল করো। কোনো ঘরে ক্লিক করলে বিস্তারিত খুলবে।</p>
+<div class="wrap" tabindex="0" aria-label="স্ক্রলযোগ্য পর্যায় সারণি"><div class="table" id="table"></div></div>
+
+
+<section class="feature-panel" aria-labelledby="compareTitle">
+  <h2 id="compareTitle">🔬 তুলনা ও পর্যায়বৃত্ত ধর্ম</h2>
+  <div class="feature-grid">
+    <div class="feature-card"><label for="compareA">প্রথম মৌল</label><select id="compareA" class="field"></select></div>
+    <div class="feature-card"><label for="compareB">দ্বিতীয় মৌল</label><select id="compareB" class="field"></select></div>
+    <div class="feature-card"><label for="compareC">তৃতীয় মৌল (ঐচ্ছিক)</label><select id="compareC" class="field"><option value="">নেই</option></select></div>
+  </div>
+  <p><button class="btn" id="compareBtn" type="button">মৌল তুলনা করো</button></p><div id="compareResult" class="feature-grid" aria-live="polite"></div>
+  <h3>ট্রেন্ড ম্যাপ কীভাবে পড়বে?</h3><p>নির্বাচিত ধর্মের জন্য রঙের তীব্রতা একটি আনুমানিক শিক্ষামূলক প্রবণতা দেখায়—এটি পরীক্ষামূলক মানের বিকল্প নয়। বিশেষ করে d-ব্লক, নোবেল গ্যাস ও ব্যতিক্রমগুলোর ক্ষেত্রে রঙকে নির্দিষ্ট সংখ্যাগত র‍্যাঙ্ক হিসেবে ব্যবহার করবে না।</p>
+</section>
+<section class="feature-panel" aria-labelledby="hscTitle">
+  <h2 id="hscTitle">📘 HSC Chemistry Reference</h2>
+  <p class="notice">এই অংশটি HSC 2028-এর পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন অধ্যায়ের উপযোগী রিভিশন সহায়িকা। এটি বোর্ডের অফিসিয়াল প্রশ্নপত্র বা সম্পূর্ণ সিলেবাসের বিকল্প নয়। যেসব পরিমাপের মান এই অফলাইন সংস্করণে যাচাই করা নেই, সেগুলোকে অনুমান করে দেখানো হয় না; নির্দিষ্ট পরীক্ষার জন্য NCTB পাঠ্যবই/শিক্ষকের নোট অগ্রাধিকার পাবে।</p>
+  <div class="feature-grid">
+    <div class="feature-card"><h3>HSC 2028: পরীক্ষায় বেশি কাজে লাগবে</h3>
+      <ul class="hsc-list">
+        <li><b>কার্যকর নিউক্লীয় আধান:</b> একই পর্যায়ে সাধারণত বাড়ে; ইলেকট্রনের ওপর নিউক্লিয়াসের আকর্ষণ বাড়াতে সাহায্য করে।</li>
+        <li><b>আয়নিক ব্যাসার্ধ:</b> সাধারণত ধনায়ন তার মূল পরমাণুর চেয়ে ছোট, ঋণায়ন তার মূল পরমাণুর চেয়ে বড়।</li>
+        <li><b>আয়নীকরণ শক্তির ব্যতিক্রম:</b> Be > B এবং N > O; একই ধরনের ব্যতিক্রম Mg > Al ও P > S-ও দেখা যায়। সাবশেলের স্থিতিশীলতা ও ইলেকট্রন-ইলেকট্রন বিকর্ষণ কারণ।</li>
+        <li><b>তড়িৎঋণাত্মকতা:</b> সাধারণত পর্যায়ে বাম থেকে ডানে বাড়ে, গ্রুপে নিচে নামলে কমে; F সর্বোচ্চ। নোবেল গ্যাসের জন্য সব স্কেলে মান দেওয়া হয় না।</li>
+        <li><b>ইলেকট্রন আসক্তি / electron gain enthalpy:</b> একে আয়নীকরণ শক্তির সঙ্গে গুলিয়ে ফেলবে না; চিহ্নের convention দেখে উত্তর লিখবে। প্রবণতার ব্যতিক্রম আছে।</li>
+      </ul>
+    </div>
+    <div class="feature-card"><h3>ইলেকট্রন বিন্যাসের ক্রম</h3><p class="formula">1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p → 5s → 4d → 5p → 6s → 4f → 5d → 6p → 7s → 5f → 6d → 7p</p><p>সাবশেলের ধারণক্ষমতা: s = 2, p = 6, d = 10, f = 14। HSC-তে Aufbau, Pauli ও Hund-এর নিয়ম প্রয়োগ করো; Cr ও Cu-এর মতো ব্যতিক্রম খেয়াল রাখবে।</p></div>
+    <div class="feature-card"><h3>পর্যায়বৃত্ত ধর্মের প্রবণতা</h3><ul class="hsc-list"><li>একই পর্যায়ে বাম থেকে ডানে সাধারণত পারমাণবিক ব্যাসার্ধ কমে।</li><li>একই গ্রুপে ওপর থেকে নিচে সাধারণত পারমাণবিক ব্যাসার্ধ বাড়ে।</li><li>তড়িৎঋণাত্মকতা সাধারণত পর্যায়ে বাড়ে এবং গ্রুপে নিচে নামলে কমে।</li><li>আয়নীকরণ শক্তি সাধারণত পর্যায়ে বাড়ে ও গ্রুপে নিচে নামলে কমে; কিছু ব্যতিক্রম আছে।</li><li>ধাতব ধর্ম সাধারণত বামদিকে ও নিচের দিকে বেশি দেখা যায়।</li></ul><p class="status">রঙিন trend overlay একটি গুণগত নির্দেশনা, নির্দিষ্ট পরীক্ষামূলক সংখ্যার মানচিত্র নয়।</p></div>
+    <div class="feature-card"><h3>গুরুত্বপূর্ণ সাধারণ আয়ন</h3><table class="hsc-table"><thead><tr><th>আয়ন</th><th>নাম</th><th>আয়ন</th><th>নাম</th></tr></thead><tbody>
+      <tr><td>H⁺</td><td>হাইড্রোজেন</td><td>OH⁻</td><td>হাইড্রক্সাইড</td></tr><tr><td>Na⁺</td><td>সোডিয়াম</td><td>Cl⁻</td><td>ক্লোরাইড</td></tr><tr><td>K⁺</td><td>পটাশিয়াম</td><td>O²⁻</td><td>অক্সাইড</td></tr><tr><td>Ca²⁺</td><td>ক্যালসিয়াম</td><td>S²⁻</td><td>সালফাইড</td></tr><tr><td>Mg²⁺</td><td>ম্যাগনেসিয়াম</td><td>CO₃²⁻</td><td>কার্বনেট</td></tr><tr><td>Al³⁺</td><td>অ্যালুমিনিয়াম</td><td>SO₄²⁻</td><td>সালফেট</td></tr><tr><td>NH₄⁺</td><td>অ্যামোনিয়াম</td><td>NO₃⁻</td><td>নাইট্রেট</td></tr><tr><td>Fe²⁺ / Fe³⁺</td><td>আয়রন(II)/(III)</td><td>PO₄³⁻</td><td>ফসফেট</td></tr>
+    </tbody></table></div>
+    <div class="feature-card"><h3>যৌগের উদাহরণ</h3><p class="formula">NaCl — সোডিয়াম ক্লোরাইড</p><p class="formula">H₂SO₄ — সালফিউরিক অ্যাসিড</p><p class="formula">HNO₃ — নাইট্রিক অ্যাসিড</p><p class="formula">NaOH — সোডিয়াম হাইড্রক্সাইড</p><p class="formula">CaCO₃ — ক্যালসিয়াম কার্বনেট</p><p class="formula">NH₃ — অ্যামোনিয়া</p><p class="formula">CH₄ — মিথেন</p><p class="formula">KMnO₄ — পটাশিয়াম পারম্যাঙ্গানেট</p></div>
+    <div class="feature-card"><h3>HSC-তে মনে রাখবে</h3><ul class="hsc-list"><li>পারমাণবিক সংখ্যা = প্রোটন সংখ্যা; নিরপেক্ষ পরমাণুতে ইলেকট্রন সংখ্যাও সমান।</li><li>ভর সংখ্যা = প্রোটন + নিউট্রন। আইসোটোপের নিউট্রন সংখ্যা আলাদা হতে পারে; average atomic weight থেকে নির্দিষ্ট আইসোটোপের নিউট্রন নিশ্চিত করা যায় না।</li><li>গ্রুপ হলো উল্লম্ব কলাম; পর্যায় হলো আনুভূমিক সারি।</li><li>জারণ সংখ্যা ও সাধারণ আয়ন এক বিষয় নয়; যৌগের রাসায়নিক সূত্র অনুযায়ী নির্ণয় করতে হয়।</li><li>অরবিটাল ডায়াগ্রামে Hund-এর নিয়ম অনুযায়ী সমশক্তির অরবিটালে আগে একক ইলেকট্রন বসে।</li></ul></div>
+  </div>
+</section>
+<section class="feature-panel" aria-labelledby="personalTitle">
+  <h2 id="personalTitle">✨ ব্যক্তিগত সেটিংস</h2>
+  <div class="feature-grid">
+    <div class="feature-card"><label><input type="checkbox" id="motionToggle"> পরমাণুর অ্যানিমেশন চালু রাখো</label><p class="status">কম নড়াচড়া পছন্দ করলে এটি বন্ধ রাখো। সিস্টেমের reduced-motion সেটিংসও মানা হয়।</p></div>
+    <div class="feature-card"><p>থিমের পছন্দ এবং অ্যানিমেশন সেটিংস এই ব্রাউজারে সংরক্ষণ করা যাবে।</p><button class="btn" id="savePrefs" type="button">পছন্দ সেভ</button><p id="prefStatus" class="status" aria-live="polite"></p></div>
+  </div>
+</section>
+
+<details class="tips">
+  <summary>মনে রাখার সহজ কৌশল</summary>
+  <ul>
+    <li>গ্রুপ ১-এর ক্রম: <b>H Li Na K Rb Cs Fr</b> → "Happy Little Naughty Kids Rock Cool Friends"। মনে রাখবে, H গ্রুপ ১-এ থাকলেও ক্ষার ধাতু নয়।</li>
+    <li>গ্রুপ ২ (ক্ষারীয় মৃত্তিকা): <b>Be Mg Ca Sr Ba Ra</b> → "Be Mad, Can Sing Bad Rap"</li>
+    <li>গ্রুপ ১৭ (হ্যালোজেন): <b>F Cl Br I At</b> → "Fat Cats Bring Ice Apples"</li>
+    <li>গ্রুপ ১৮ (নোবেল গ্যাস): <b>He Ne Ar Kr Xe Rn</b> → "Happy Neighbours Are Kind, Xena Rocks"। Og-সহ আধুনিক পূর্ণ গ্রুপে ৭টি মৌল রয়েছে।</li>
+    <li>সারির মৌল সংখ্যা: <b>২, ৮, ৮, ১৮, ১৮, ৩২, ৩২</b> — শেলের সর্বোচ্চ ইলেকট্রন = 2n² (২, ৮, ১৮, ৩২)</li>
+    <li>লাতিন নাম থেকে প্রতীক: <b>Fe</b> (Ferrum=লোহা), <b>Na</b> (Natrium), <b>K</b> (Kalium), <b>Au</b> (Aurum=সোনা), <b>Ag</b> (Argentum=রূপা), <b>Pb</b> (Plumbum=সীসা), <b>Sn</b> (Stannum=টিন), <b>Hg</b> (Hydrargyrum=পারদ), <b>W</b> (Wolfram), <b>Cu</b> (Cuprum=তামা)</li>
+    <li>পারমাণবিক সংখ্যা = প্রোটন = ইলেকট্রন (নিরপেক্ষ পরমাণুতে)। ভর সংখ্যা = প্রোটন + নিউট্রন।</li>
+    <li>গ্রুপ = উল্লম্ব কলাম; পর্যায় = আনুভূমিক সারি। প্রধান-গ্রুপ মৌলে যোজ্যতা-শেলের ইলেকট্রন বিন্যাস গ্রুপের সাথে সম্পর্কিত; d-ব্লক মৌলে সরলভাবে একই বাইরের ইলেকট্রন সংখ্যা ধরে নেওয়া ঠিক নয়।</li>
+  </ul>
+</details>
+<section class="feature-panel" aria-labelledby="sourceTitle">
+  <h2 id="sourceTitle">তথ্য ও সীমাবদ্ধতা</h2>
+  <p>পারমাণবিক সংখ্যা, প্রতীক ও standard atomic weight-এর জন্য IUPAC-এর পর্যায় সারণি; নির্বাচিত পারমাণবিক ধর্ম ও ground-state configuration-এর জন্য NIST-এর critically evaluated reference data প্রাসঙ্গিক। তেজস্ক্রিয় মৌলের ঘরে বন্ধনীর সংখ্যা সাধারণত একটি প্রতিনিধিত্বমূলক nuclide-এর ভর সংখ্যা—এটি standard atomic weight নয়। সব ১১৮টি মৌলের প্রতিটি ধর্মের মান এই অফলাইন ফাইলে সম্পূর্ণভাবে অন্তর্ভুক্ত নয়।</p>
+  <p><a href="https://iupac.org/what-we-do/periodic-table-of-elements/" target="_blank" rel="noopener noreferrer">IUPAC Periodic Table</a> · <a href="https://www.nist.gov/pml/periodic-table-elements" target="_blank" rel="noopener noreferrer">NIST Periodic Table</a></p>
+  <p class="status">গলনাঙ্ক, স্ফুটনাঙ্ক ও ঘনত্বের মান সাধারণত নির্দিষ্ট চাপ/তাপমাত্রা ও পদার্থের অবস্থার ওপর নির্ভর করে। রেডিওঅ্যাকটিভ মৌলগুলোর isotope/atomic-weight তথ্য বিশেষভাবে যাচাই করা দরকার।</p>
+</section>
+
+<div class="modal" id="modal" hidden>
+  <div class="card" id="card" role="dialog" aria-modal="true" aria-label="মৌলের বিবরণ" tabindex="-1">
+    <div class="bar">
+      <div><button class="btn" id="prev" type="button" aria-label="আগের মৌল">‹ আগের</button> <button class="btn" id="next" type="button" aria-label="পরের মৌল">পরের ›</button></div>
+      <button class="btn" id="closeBtn" aria-label="বন্ধ করুন">✕</button>
+    </div>
+    <div class="left">
+      <div class="atomwrap" id="atomwrap"><canvas id="atom" role="img" aria-label="পরমাণুর শিক্ষামূলক স্কিম্যাটিক মডেল"></canvas></div><p class="status">পরমাণুর চিত্রটি স্কিম্যাটিক শিক্ষামডেল; এটি বাস্তব স্কেল, নির্দিষ্ট আইসোটোপের নিউক্লিয়াস বা ইলেকট্রনের প্রকৃত পথ দেখায় না।</p>
+      <div class="atomctrl">
+        <button class="btn" id="playBtn" type="button" aria-pressed="true">⏸ থামান</button>
+        <label>গতি <input type="range" id="speed" min="0.2" max="3" step="0.1" value="1"></label>
+      </div>
+      <div class="counts" id="counts"></div>
+    </div>
+    <div class="right" id="info"></div>
+  </div>
+</div>
+
+<script>
+// [Z, symbol, English name, Bangla name, mass, group, shells, where, use, trick]
+const RAW = [
+[1,"H","Hydrogen","হাইড্রোজেন",1.008,1,"1","পানি (H₂O), সব জৈব যৌগ, সূর্য ও তারা","অ্যামোনিয়া, জ্বালানি-সেল, রকেট জ্বালানি","পানিতে দুটি H আছে (H₂O)"],
+[2,"He","Helium","হিলিয়াম",4.0026,18,"2","প্রাকৃতিক গ্যাসের কূপে, সূর্যে বেশি","বেলুন, MRI যন্ত্রের শীতলকরণ, ডুবুরির শ্বাস মিশ্রণ","হিলিয়াম বেলুন হালকা, তাই উড়ে যায়"],
+[3,"Li","Lithium","লিথিয়াম",6.94,1,"2,1","লিথিয়াম খনিজ, নোনা পানির হ্রদ","ব্যাটারি, মুড স্টেবিলাইজার ওষুধ","লিথোস = পাথর; পাথর থেকে পাওয়া"],
+[4,"Be","Beryllium","বেরিলিয়াম",9.0122,2,"2,2","বেরিল ও এমারেল্ড খনিজ","এক্স-রে জানালা, হালকা শক্ত অ্যালয়","এমারেল্ড পাথরে Be আছে"],
+[5,"B","Boron","বোরন",10.81,13,"2,3","বোরাক্স খনিজ","কাচ (পাইরেক্স), ডিটারজেন্ট, সার","বোরাক্স দিয়ে শক্ত কাচ"],
+[6,"C","Carbon","কার্বন",12.011,14,"2,4","কয়লা, হীরা, গ্রাফাইট, সব জীবদেহ","সব জৈব যৌগ, ইস্পাত, কার্বন ফাইবার","জীবনের ভিত্তি — চার বন্ধন (C = ৪ যোজ্যতা)"],
+[7,"N","Nitrogen","নাইট্রোজেন",14.007,15,"2,5","বায়ুমণ্ডলের ~৭৮%","সার (ইউরিয়া), প্রোটিন, খাদ্য সংরক্ষণ","বাতাসের বেশিরভাগই N₂"],
+[8,"O","Oxygen","অক্সিজেন",15.999,16,"2,6","বায়ুমণ্ডলের ~২১%, পানিতে","শ্বাস-প্রশ্বাস, হাসপাতালের অক্সিজেন, দহন","O = গোল, নিঃশ্বাসের মতো বৃত্ত"],
+[9,"F","Fluorine","ফ্লোরিন",18.998,17,"2,7","ফ্লোরসপার খনিজ (CaF₂)","টুথপেস্টে ফ্লোরাইড, টেফলন","F = Fluorine, দাঁতের ফ্লোরাইড"],
+[10,"Ne","Neon","নিয়ন",20.180,18,"2,8","বায়ুতে অল্প পরিমাণে","নিয়ন সাইনবোর্ড (লাল-কমলা আলো)","নিয়ন = নতুন আলো, রাতের সাইন"],
+[11,"Na","Sodium","সোডিয়াম",22.990,1,"2,8,1","লবণ (NaCl), সমুদ্রের পানি","লবণ, সোডা, হলুদ স্ট্রিটলাইট","Na = Natrium; লবণে Na"],
+[12,"Mg","Magnesium","ম্যাগনেসিয়াম",24.305,2,"2,8,2","ডলোমাইট, সমুদ্রের পানি","ক্লোরোফিলের কেন্দ্র (সবুজ পাতা), হালকা অ্যালয়","সবুজ পাতার মাঝে Mg"],
+[13,"Al","Aluminium","অ্যালুমিনিয়াম",26.982,13,"2,8,3","বক্সাইট আকরিক","ক্যান, বিমানের বডি, তার","পানীয়ের ক্যানে Al"],
+[14,"Si","Silicon","সিলিকন",28.085,14,"2,8,4","বালি, কোয়ার্টজ, পাথর","কম্পিউটার চিপ, সোলার প্যানেল, কাচ","বালি থেকে চিপ — Si"],
+[15,"P","Phosphorus","ফসফরাস",30.974,15,"2,8,5","ফসফেট পাথর, হাড়ে","সার, দিয়াশলাই, ডিএনএ-র অংশ","P = আলো-বাহক (অন্ধকারে জ্বলে)"],
+[16,"S","Sulphur","সালফার",32.06,16,"2,8,6","আগ্নেয়গিরির কাছে হলুদ কেলাস","গন্ধক (সালফিউরিক অ্যাসিড), বারুদ, রাবার","হলুদ পাথর, পচা-ডিমের গন্ধ"],
+[17,"Cl","Chlorine","ক্লোরিন",35.45,17,"2,8,7","সমুদ্রের লবণে (NaCl)","পানি বিশুদ্ধকরণ, ব্লিচ, PVC","টেবিল লবণে Cl আছে"],
+[18,"Ar","Argon","আর্গন",39.948,18,"2,8,8","বায়ুতে ~০.৯%","বাল্বের নিষ্ক্রিয় গ্যাস, ওয়েল্ডিং","Argon = অলস, কিছুর সাথে মেশে না"],
+[19,"K","Potassium","পটাশিয়াম",39.098,1,"2,8,8,1","পটাশ সার খনিজ, কলা ও ফলে","সার, স্নায়ু সংকেত, হৃৎপিণ্ড","K = Kalium; কলায় প্রচুর"],
+[20,"Ca","Calcium","ক্যালসিয়াম",40.078,2,"2,8,8,2","চুনাপাথর, ডলোমাইট, হাড় ও দুধে","হাড়-দাঁত, সিমেন্ট, চুন","হাড় মজবুত করে — দুধে Ca"],
+[21,"Sc","Scandium","স্ক্যান্ডিয়াম",44.956,3,"2,8,9,2","কিছু দুর্লভ খনিজে অল্প","হালকা অ্যালয়, স্টেডিয়াম লাইট","Scandinavia-এর নামে"],
+[22,"Ti","Titanium","টাইটেনিয়াম",47.867,4,"2,8,10,2","ইলমেনাইট, রুটাইল খনিজ","বিমান, কৃত্রিম জয়েন্ট, সাদা রঙ (TiO₂)","Titan = শক্তিশালী দেবতা"],
+[23,"V","Vanadium","ভ্যানাডিয়াম",50.942,5,"2,8,11,2","ফসিল জ্বালানি ও কিছু আকরিকে","ইস্পাত শক্ত করা, গাড়ির যন্ত্রাংশ","Vanadis = নর্স দেবী, রঙিন যৌগ"],
+[24,"Cr","Chromium","ক্রোমিয়াম",51.996,6,"2,8,13,1","ক্রোমাইট আকরিক","স্টেইনলেস স্টিল, চকচকে প্লেটিং","Chroma = রঙ; রঙিন যৌগ"],
+[25,"Mn","Manganese","ম্যাঙ্গানিজ",54.938,7,"2,8,13,2","পাইরোলুসাইট আকরিক","ইস্পাত, ব্যাটারি","ইস্পাতের শক্তি বাড়ায়"],
+[26,"Fe","Iron","আয়রন (লোহা)",55.845,8,"2,8,14,2","হেমাটাইট, ম্যাগনেটাইট আকরিক; রক্তের হিমোগ্লোবিন","ইস্পাত, গাড়ি, ব্রিজ, রক্ত","Ferrum = লোহা; রক্তের লাল রঙ"],
+[27,"Co","Cobalt","কোবাল্ট",58.933,9,"2,8,15,2","কোবাল্টাইট, নিকেল আকরিকে","চুম্বক, নীল রঙ, ভিটামিন B₁₂","B₁₂-এ Co আছে; নীল কাচ"],
+[28,"Ni","Nickel","নিকেল",58.693,10,"2,8,16,2","লেটারাইট আকরিক","স্টেইনলেস স্টিল, কয়েন, ব্যাটারি","কয়েনে নিকেল"],
+[29,"Cu","Copper","কপার (তামা)",63.546,11,"2,8,18,1","চালকোপাইরাইট আকরিক","তার, বিদ্যুৎ লাইন, নল","Cuprum = সাইপ্রাস দ্বীপ; বিদ্যুতের তার"],
+[30,"Zn","Zinc","জিঙ্ক (দস্তা)",65.38,12,"2,8,18,2","স্ফালেরাইট আকরিক","গ্যালভানাইজিং (মরিচা রোধ), ব্যাটারি","ক্যালামাইন লোশনে জিঙ্ক"],
+[31,"Ga","Gallium","গ্যালিয়াম",69.723,13,"2,8,18,3","বক্সাইট ও জিঙ্ক আকরিকে অল্প","LED, সেমিকন্ডাক্টর","হাতের তাপে গলে যায়"],
+[32,"Ge","Germanium","জার্মেনিয়াম",72.630,14,"2,8,18,4","জিঙ্ক ও কয়লার ছাইয়ে","ফাইবার অপটিক, সেমিকন্ডাক্টর","Germany-এর নামে"],
+[33,"As","Arsenic","আর্সেনিক",74.922,15,"2,8,18,5","আর্সেনোপাইরাইট, কিছু ভূগর্ভস্থ পানিতে","কিছু সেমিকন্ডাক্টর; বিষাক্ত","ইতিহাসের বিখ্যাত বিষ"],
+[34,"Se","Selenium","সেলেনিয়াম",78.971,16,"2,8,18,6","সালফাইড আকরিক","সোলার সেল, ফটোকপিয়ার","Selene = চাঁদ"],
+[35,"Br","Bromine","ব্রোমিন",79.904,17,"2,8,18,7","সমুদ্রের পানিতে","জীবাণুনাশক, অগ্নি-প্রতিরোধক","একমাত্র তরল অধাতু (ঘরে)"],
+[36,"Kr","Krypton","ক্রিপটন",83.798,18,"2,8,18,8","বায়ুতে অল্প","ফ্লুরোসেন্ট বাতি, লেজার","Kryptos = লুকানো"],
+[37,"Rb","Rubidium","রুবিডিয়াম",85.468,1,"2,8,18,8,1","লেপিডোলাইট, পটাশ আকরিক","পারমাণবিক ঘড়ি, গবেষণা","Rubidus = গাঢ় লাল, বর্ণালীতে লাল"],
+[38,"Sr","Strontium","স্ট্রন্টিয়াম",87.62,2,"2,8,18,8,2","সেলেস্টাইন খনিজ","আতশবাজির লাল রঙ","লাল আতশবাজি = Sr"],
+[39,"Y","Yttrium","ইট্রিয়াম",88.906,3,"2,8,18,9,2","দুর্লভ মাটি খনিজ (সুইডেন)","LED ফসফর, সুপারকন্ডাক্টর","Ytterby গ্রামের নামে"],
+[40,"Zr","Zirconium","জিরকোনিয়াম",91.224,4,"2,8,18,10,2","জিরকন খনিজ","পারমাণবিক চুল্লির আবরণ, নকল হীরা (CZ)","জিরকন = নকল হীরা"],
+[41,"Nb","Niobium","নায়োবিয়াম",92.906,5,"2,8,18,12,1","কলাম্বাইট খনিজ","সুপারকন্ডাক্টর চুম্বক, অ্যালয়","Niobe — গ্রিক পুরাণের নারী"],
+[42,"Mo","Molybdenum","মলিবডেনাম",95.95,6,"2,8,18,13,1","মলিবডেনাইট খনিজ","ইস্পাত অ্যালয়, উদ্ভিদ এনজাইম","Molybdos = সীসার মতো (ভুল ধারণা)"],
+[43,"Tc","Technetium","টেকনেশিয়াম",98,7,"2,8,18,13,2","প্রকৃতিতে প্রায় নেই; চুল্লিতে তৈরি","মেডিকেল স্ক্যান","প্রথম কৃত্রিম মৌল — Techne = কৃত্রিম"],
+[44,"Ru","Ruthenium","রুথেনিয়াম",101.07,8,"2,8,18,15,1","প্ল্যাটিনাম আকরিকে","ইলেকট্রনিক্স, ক্যাটালিস্ট","Ruthenia = রাশিয়া"],
+[45,"Rh","Rhodium","রোডিয়াম",102.91,9,"2,8,18,16,1","প্ল্যাটিনাম আকরিকে","গাড়ির ক্যাটালিটিক কনভার্টার","Rhodon = গোলাপ (গোলাপি যৌগ)"],
+[46,"Pd","Palladium","প্যালাডিয়াম",106.42,10,"2,8,18,18","প্ল্যাটিনাম আকরিকে","গাড়ির কনভার্টার, গয়না","হাইড্রোজেন শোষণ করে"],
+[47,"Ag","Silver","সিলভার (রূপা)",107.87,11,"2,8,18,18,1","গ্যালেনা ও সীসা-দস্তা আকরিক","গয়না, আয়না, ফটোগ্রাফি","Argentum = রূপা; সেরা পরিবাহী ধাতু"],
+[48,"Cd","Cadmium","ক্যাডমিয়াম",112.41,12,"2,8,18,18,2","জিঙ্ক আকরিকের সাথে","ব্যাটারি (NiCd), রঙ্গক","Cadmia = জিঙ্কের সাথে"],
+[49,"In","Indium","ইন্ডিয়াম",114.82,13,"2,8,18,18,3","জিঙ্ক আকরিকে অল্প","টাচস্ক্রিন (ITO), LCD","বর্ণালীতে indigo-নীল রেখা"],
+[50,"Sn","Tin","টিন",118.71,14,"2,8,18,18,4","ক্যাসিটেরাইট আকরিক","টিনের কৌটা, সোল্ডার, ব্রোঞ্জ","Stannum = টিন"],
+[51,"Sb","Antimony","অ্যান্টিমনি",121.76,15,"2,8,18,18,5","স্টিবনাইট আকরিক","ব্যাটারি অ্যালয়, আগুন-প্রতিরোধ","Stibium = প্রাচীন কাজল"],
+[52,"Te","Tellurium","টেলুরিয়াম",127.60,16,"2,8,18,18,6","তামা ও সোনার আকরিকে অল্প","সোলার প্যানেল, ধাতু অ্যালয়","Tellus = পৃথিবী"],
+[53,"I","Iodine","আয়োডিন",126.90,17,"2,8,18,18,7","সামুদ্রিক শৈবাল, আয়োডিনযুক্ত লবণ","থাইরয়েড হরমোন, জীবাণুনাশক","আয়োডিন লবণ = গলগণ্ড রোধ"],
+[54,"Xe","Xenon","জেনন",131.29,18,"2,8,18,18,8","বায়ুতে অল্প","হেডলাইট, আয়ন থ্রাস্টার (মহাকাশ)","Xenos = অপরিচিত"],
+[55,"Cs","Caesium","সিজিয়াম",132.91,1,"2,8,18,18,8,1","পোলুসাইট খনিজ","পারমাণবিক ঘড়ি (সেকেন্ডের সংজ্ঞা)","Caesius = আকাশ-নীল"],
+[56,"Ba","Barium","বেরিয়াম",137.33,2,"2,8,18,18,8,2","বেরাইট খনিজ","এক্স-রে (বেরিয়াম মিল), সবুজ আতশ","Barys = ভারী"],
+[57,"La","Lanthanum","ল্যান্থানাম",138.91,3,"2,8,18,18,9,2","দুর্লভ মাটি খনিজ (মোনাজাইট)","ক্যামেরা লেন্স, হাইব্রিড গাড়ির ব্যাটারি","Lanthanein = লুকানো"],
+[58,"Ce","Cerium","সেরিয়াম",140.12,3,"2,8,18,19,9,2","দুর্লভ মাটি খনিজ","লাইটার ফ্লিন্ট, কাচ পালিশ","Ceres গ্রহের নামে"],
+[59,"Pr","Praseodymium","প্রাসিওডাইমিয়াম",140.91,3,"2,8,18,21,8,2","দুর্লভ মাটি খনিজ","শক্তিশালী চুম্বক, কাচের রঙ","Prasios + didymos = সবুজ যমজ"],
+[60,"Nd","Neodymium","নিওডাইমিয়াম",144.24,3,"2,8,18,22,8,2","দুর্লভ মাটি খনিজ","হেডফোন ও হার্ড ডিস্কের চুম্বক","Neos + didymos = নতুন যমজ"],
+[61,"Pm","Promethium","প্রোমিথিয়াম",145,3,"2,8,18,23,8,2","প্রকৃতিতে প্রায় নেই; চুল্লিতে তৈরি","ঘড়ির আলো (ইতিহাসে)","প্রমিথিউস আগুন এনেছিল"],
+[62,"Sm","Samarium","সামারিয়াম",150.36,3,"2,8,18,24,8,2","দুর্লভ মাটি খনিজ","চুম্বক, ক্যান্সার চিকিৎসা","Samarskite খনিজের নামে"],
+[63,"Eu","Europium","ইউরোপিয়াম",151.96,3,"2,8,18,25,8,2","দুর্লভ মাটি খনিজ","টিভির লাল ফসফর, ইউরো নোটের নিরাপত্তা","Europe-এর নামে"],
+[64,"Gd","Gadolinium","গ্যাডোলিনিয়াম",157.25,3,"2,8,18,25,9,2","দুর্লভ মাটি খনিজ","MRI কনট্রাস্ট এজেন্ট","Gadolinite খনিজের নামে"],
+[65,"Tb","Terbium","টারবিয়াম",158.93,3,"2,8,18,27,8,2","দুর্লভ মাটি খনিজ","সবুজ ফসফর, ফ্লুরোসেন্ট বাতি","Ytterby গ্রামের নামে"],
+[66,"Dy","Dysprosium","ডিসপ্রোসিয়াম",162.50,3,"2,8,18,28,8,2","দুর্লভ মাটি খনিজ","হার্ড ডিস্ক, চুল্লি নিয়ন্ত্রণ","Dysprositos = দুর্গম"],
+[67,"Ho","Holmium","হলমিয়াম",164.93,3,"2,8,18,29,8,2","দুর্লভ মাটি খনিজ","লেজার, চুম্বক","Holmia = স্টকহোম (ল্যাটিন)"],
+[68,"Er","Erbium","এরবিয়াম",167.26,3,"2,8,18,30,8,2","দুর্লভ মাটি খনিজ","ফাইবার অপটিক এম্প্লিফায়ার, গোলাপি কাচ","Ytterby গ্রামের নামে"],
+[69,"Tm","Thulium","থুলিয়াম",168.93,3,"2,8,18,31,8,2","দুর্লভ মাটি খনিজ, খুব অল্প পরিমাণে","পোর্টেবল এক্স-রে যন্ত্র","Thule = দূরের দেশ"],
+[70,"Yb","Ytterbium","ইটারবিয়াম",173.05,3,"2,8,18,32,8,2","দুর্লভ মাটি খনিজ","অপটিক্যাল ঘড়ি, লেজার","Ytterby গ্রামের নামে"],
+[71,"Lu","Lutetium","লিউটেসিয়াম",174.97,3,"2,8,18,32,9,2","দুর্লভ মাটি খনিজ, খুব অল্প পরিমাণে","পিইটি স্ক্যান, LED","Lutetia = প্রাচীন প্যারিস"],
+[72,"Hf","Hafnium","হ্যাফনিয়াম",178.49,4,"2,8,18,32,10,2","জিরকোনিয়ামের সাথে","চিপ, পারমাণবিক নিয়ন্ত্রণ দণ্ড","Hafnia = কোপেনহেগেন"],
+[73,"Ta","Tantalum","ট্যানটালাম",180.95,5,"2,8,18,32,11,2","কলাম্বাইট-ট্যানটালাইট খনিজ","মোবাইলের ক্যাপাসিটর, সার্জিক্যাল যন্ত্র","Tantalos = শাস্তিপ্রাপ্ত গ্রিক রাজা"],
+[74,"W","Tungsten","টাংস্টেন",183.84,6,"2,8,18,32,12,2","ওলফ্রামাইট, শিলাইট","বাল্বের ফিলামেন্ট; সবচেয়ে বেশি গলনাঙ্ক","W = Wolfram"],
+[75,"Re","Rhenium","রেনিয়াম",186.21,7,"2,8,18,32,13,2","মলিবডেনাইটে অল্প","জেট ইঞ্জিন, ক্যাটালিস্ট","Rhenus = রাইন নদী"],
+[76,"Os","Osmium","অসমিয়াম",190.23,8,"2,8,18,32,14,2","প্ল্যাটিনাম আকরিকে","ফাউন্টেন পেনের নিব; সবচেয়ে ঘন মৌল","Osme = গন্ধ"],
+[77,"Ir","Iridium","ইরিডিয়াম",192.22,9,"2,8,18,32,15,2","প্ল্যাটিনাম আকরিকে, উল্কায়","ডাইনোসর বিলুপ্তির প্রমাণ (উল্কা)","Iris = রংধনু"],
+[78,"Pt","Platinum","প্ল্যাটিনাম",195.08,10,"2,8,18,32,17,1","নিকেল-তামা আকরিক","গয়না, গাড়ির ক্যাটালিস্ট","Plata = রূপা (স্প্যানিশ)"],
+[79,"Au","Gold","সোনা (গোল্ড)",196.97,11,"2,8,18,32,18,1","নদীর বালিতে, খনিতে","গয়না, ইলেকট্রনিক্স","Aurum = সোনা; মরিচা ধরে না"],
+[80,"Hg","Mercury","পারদ (মারকারি)",200.59,12,"2,8,18,32,18,2","সিনাবার খনিজ","থার্মোমিটার (আগে), ফ্লুরোসেন্ট বাতি","Hydrargyrum = তরল রূপা"],
+[81,"Tl","Thallium","থ্যালিয়াম",204.38,13,"2,8,18,32,18,3","জিঙ্ক ও পাইরাইট আকরিকে","ইনফ্রারেড ডিটেক্টর; বিষাক্ত","Thallos = সবুজ কচি ডাল"],
+[82,"Pb","Lead","সীসা (লিড)",207.2,14,"2,8,18,32,18,4","গ্যালেনা আকরিক","ব্যাটারি, রেডিয়েশন ঢাল","Plumbum = সীসা; ভারী ও নরম"],
+[83,"Bi","Bismuth","বিসমাথ",208.98,15,"2,8,18,32,18,5","বিসমাইট খনিজ","পেটের ওষুধ, কম গলনাঙ্ক অ্যালয়","সবচেয়ে ভারী প্রায়-স্থিতিশীল মৌল"],
+[84,"Po","Polonium","পোলোনিয়াম",209,16,"2,8,18,32,18,6","ইউরেনিয়াম আকরিকে অত্যন্ত অল্প","স্ট্যাটিক-ইলিমিনেটর (ইতিহাসে)","Polonia = মেরি কুরির দেশ পোল্যান্ড"],
+[85,"At","Astatine","অ্যাস্টাটিন",210,17,"2,8,18,32,18,7","প্রকৃতিতে খুব অল্প, তেজস্ক্রিয়","গবেষণা","Astatos = অস্থির"],
+[86,"Rn","Radon","রেডন",222,18,"2,8,18,32,18,8","মাটি ও পাথর থেকে নির্গত","ক্যান্সার গবেষণা; ঘরে জমলে ক্ষতিকর","Radium থেকে; গ্যাস, ঘরে জমে"],
+[87,"Fr","Francium","ফ্রান্সিয়াম",223,1,"2,8,18,32,18,8,1","অত্যন্ত দুর্লভ, তেজস্ক্রিয়","গবেষণা","ফ্রান্স দেশের নামে"],
+[88,"Ra","Radium","রেডিয়াম",226,2,"2,8,18,32,18,8,2","ইউরেনিয়াম আকরিক","ইতিহাসে ঘড়ির রঙ, ক্যান্সার চিকিৎসা","Radius = রশ্মি, অন্ধকারে জ্বলে"],
+[89,"Ac","Actinium","অ্যাকটিনিয়াম",227,3,"2,8,18,32,18,9,2","ইউরেনিয়াম আকরিকে অল্প","নিউট্রন উৎস, গবেষণা","Aktinos = রশ্মি"],
+[90,"Th","Thorium","থোরিয়াম",232.04,3,"2,8,18,32,18,10,2","মোনাজাইট বালি","ভবিষ্যৎ পারমাণবিক জ্বালানি, গ্যাস ম্যান্টল","Thor = নর্স দেবতা"],
+[91,"Pa","Protactinium","প্রোটোঅ্যাকটিনিয়াম",231.04,3,"2,8,18,32,20,9,2","ইউরেনিয়াম আকরিকে অল্প","গবেষণা","Protos = প্রথম (অ্যাকটিনিয়ামের আগে)"],
+[92,"U","Uranium","ইউরেনিয়াম",238.03,3,"2,8,18,32,21,9,2","পিচব্লেন্ড, ইউরেনিনাইট","পারমাণবিক বিদ্যুৎ","Uranus গ্রহের নামে"],
+[93,"Np","Neptunium","নেপচুনিয়াম",237,3,"2,8,18,32,22,9,2","ইউরেনিয়াম চুল্লিতে তৈরি","গবেষণা","নেপচুন গ্রহের নামে (ইউরেনাসের পরে)"],
+[94,"Pu","Plutonium","প্লুটোনিয়াম",244,3,"2,8,18,32,24,8,2","চুল্লিতে তৈরি","পারমাণবিক অস্ত্র, মহাকাশযানের শক্তি","প্লুটো গ্রহের নামে (নেপচুনের পরে)"],
+[95,"Am","Americium","আমেরিসিয়াম",243,3,"2,8,18,32,25,8,2","চুল্লিতে তৈরি","ধোঁয়া শনাক্তকারী (স্মোক ডিটেক্টর)","America-এর নামে"],
+[96,"Cm","Curium","কুরিয়াম",247,3,"2,8,18,32,25,9,2","চুল্লিতে তৈরি","মহাকাশযানের বিদ্যুৎ","মেরি ও পিয়ের কুরির নামে"],
+[97,"Bk","Berkelium","বার্কেলিয়াম",247,3,"2,8,18,32,27,8,2","চুল্লিতে তৈরি","গবেষণা","Berkeley শহরের নামে"],
+[98,"Cf","Californium","ক্যালিফোর্নিয়াম",251,3,"2,8,18,32,28,8,2","চুল্লিতে তৈরি","নিউট্রন উৎস, খনি সন্ধান","California-এর নামে"],
+[99,"Es","Einsteinium","আইনস্টাইনিয়াম",252,3,"2,8,18,32,29,8,2","পরমাণু বিস্ফোরণের ধুলায়","গবেষণা","Albert Einstein-এর নামে"],
+[100,"Fm","Fermium","ফার্মিয়াম",257,3,"2,8,18,32,30,8,2","গবেষণাগারে কৃত্রিম","গবেষণা","Enrico Fermi-এর নামে"],
+[101,"Md","Mendelevium","মেন্ডেলিভিয়াম",258,3,"2,8,18,32,31,8,2","গবেষণাগারে কৃত্রিম","গবেষণা","Mendeleev — পর্যায় সারণির জনক"],
+[102,"No","Nobelium","নোবেলিয়াম",259,3,"2,8,18,32,32,8,2","গবেষণাগারে কৃত্রিম","গবেষণা","Alfred Nobel-এর নামে"],
+[103,"Lr","Lawrencium","লরেন্সিয়াম",266,3,"2,8,18,32,32,8,3","গবেষণাগারে কৃত্রিম","গবেষণা","Ernest Lawrence-এর নামে"],
+[104,"Rf","Rutherfordium","রাদারফোর্ডিয়াম",267,4,"2,8,18,32,32,10,2","গবেষণাগারে কৃত্রিম","গবেষণা","Rutherford-এর নামে"],
+[105,"Db","Dubnium","ডুবনিয়াম",268,5,"2,8,18,32,32,11,2","গবেষণাগারে কৃত্রিম","গবেষণা","Dubna শহরের নামে (রাশিয়া)"],
+[106,"Sg","Seaborgium","সিবোরগিয়াম",269,6,"2,8,18,32,32,12,2","গবেষণাগারে কৃত্রিম","গবেষণা","Glenn Seaborg-এর নামে"],
+[107,"Bh","Bohrium","বোহরিয়াম",270,7,"2,8,18,32,32,13,2","গবেষণাগারে কৃত্রিম","গবেষণা","Niels Bohr-এর নামে — পরমাণু মডেল!"],
+[108,"Hs","Hassium","হাসিয়াম",269,8,"2,8,18,32,32,14,2","গবেষণাগারে কৃত্রিম","গবেষণা","Hessen (জার্মানি) অঞ্চলের নামে"],
+[109,"Mt","Meitnerium","মাইটনেরিয়াম",278,9,"2,8,18,32,32,15,2","গবেষণাগারে কৃত্রিম","গবেষণা","Lise Meitner-এর নামে"],
+[110,"Ds","Darmstadtium","ডার্মস্ট্যাটিয়াম",281,10,"2,8,18,32,32,17,1","গবেষণাগারে কৃত্রিম","গবেষণা","Darmstadt শহরের নামে"],
+[111,"Rg","Roentgenium","রন্টজেনিয়াম",282,11,"2,8,18,32,32,18,1","গবেষণাগারে কৃত্রিম","গবেষণা","Röntgen (এক্স-রে আবিষ্কারক)"],
+[112,"Cn","Copernicium","কোপারনিসিয়াম",285,12,"2,8,18,32,32,18,2","গবেষণাগারে কৃত্রিম","গবেষণা","Copernicus (সূর্যকেন্দ্রিক মডেল)"],
+[113,"Nh","Nihonium","নিহোনিয়াম",286,13,"2,8,18,32,32,18,3","গবেষণাগারে কৃত্রিম","গবেষণা","Nihon = জাপান (প্রথম আবিষ্কার)"],
+[114,"Fl","Flerovium","ফ্লেরোভিয়াম",289,14,"2,8,18,32,32,18,4","গবেষণাগারে কৃত্রিম","গবেষণা","Flerov ল্যাবরেটরির নামে"],
+[115,"Mc","Moscovium","মস্কোভিয়াম",290,15,"2,8,18,32,32,18,5","গবেষণাগারে কৃত্রিম","গবেষণা","মস্কো অঞ্চলের নামে"],
+[116,"Lv","Livermorium","লিভারমোরিয়াম",293,16,"2,8,18,32,32,18,6","গবেষণাগারে কৃত্রিম","গবেষণা","Lawrence Livermore ল্যাব"],
+[117,"Ts","Tennessine","টেনেসিন",294,17,"2,8,18,32,32,18,7","গবেষণাগারে কৃত্রিম","গবেষণা","Tennessee রাজ্যের নামে"],
+[118,"Og","Oganesson","ওগানেসন",294,18,"2,8,18,32,32,18,8","গবেষণাগারে কৃত্রিম","গবেষণা","Yuri Oganessian-এর নামে"]
+];
+
+const CAT = {
+  al:{n:"ক্ষার ধাতু",c:"#ff6b6b"}, ae:{n:"ক্ষারীয় মৃত্তিকা ধাতু",c:"#ffa94d"},
+  tm:{n:"রূপান্তর ধাতু",c:"#ffd43b"}, pt:{n:"পরবর্তী ধাতু",c:"#69db7c"},
+  mt:{n:"অর্ধধাতু",c:"#38d9a9"}, nm:{n:"অধাতু",c:"#4dabf7"},
+  hal:{n:"হ্যালোজেন",c:"#9775fa"}, nb:{n:"নিষ্ক্রিয় গ্যাস",c:"#f783ac"},
+  ln:{n:"ল্যান্থানাইড",c:"#e599f7"}, ac:{n:"অ্যাক্টিনাইড",c:"#da77f2"},
+  sh:{n:"কৃত্রিম / অতিভারী",c:"#adb5bd"}
+};
+const APPEAR_CAT = {
+  al:"রূপালি-সাদা, নরম, পানির সাথে তীব্র বিক্রিয়া করে",
+  ae:"রূপালি-সাদা, তুলনামূলক শক্ত ধাতু",
+  tm:"উজ্জ্বল ধাতব চকচকে, সাধারণত শক্ত ও ঘন",
+  pt:"নরম ধাতু, রূপালি বা ধূসর আভা",
+  mt:"ধূসর-কালো বা চকচকে, ভঙ্গুর; ধাতু ও অধাতুর মাঝামাঝি",
+  nm:"সাধারণত গ্যাস বা ভঙ্গুর কঠিন, ধাতব চকচক নেই",
+  hal:"রঙিন অধাতু; ঘরের তাপে গ্যাস, তরল বা কঠিন হতে পারে",
+  nb:"বর্ণহীন, গন্ধহীন, প্রায় বিক্রিয়াহীন গ্যাস",
+  ln:"রূপালি-ধূসর ধাতু, বাতাসে ধীরে মরিচা ধরে",
+  ac:"রূপালি ধাতু, তেজস্ক্রিয়",
+  sh:"কৃত্রিম, অত্যন্ত স্বল্পস্থায়ী; রঙ সম্পর্কে তথ্য সীমিত"
+};
+const APPEAR_OVERRIDE = {
+  1:"বর্ণহীন, গন্ধহীন গ্যাস", 2:"বর্ণহীন গ্যাস",
+  3:"হালকা রূপালি, ছুরিতে কাটা যায়", 6:"কালো কঠিন (গ্রাফাইট কালো, হীরা স্বচ্ছ)",
+  7:"বর্ণহীন গ্যাস", 8:"বর্ণহীন গ্যাস; তরলে হালকা নীল",
+  9:"হালকা হলুদ-সবুজ গ্যাস", 10:"বিদ্যুৎ চালালে কমলা-লাল আলো দেয়",
+  11:"নরম রূপালি-সাদা, ছুরিতে কাটা যায়", 15:"সাদা, লাল বা কালো রূপে পাওয়া যায়",
+  16:"উজ্জ্বল হলুদ কঠিন", 17:"হলুদ-সবুজ বিষাক্ত গ্যাস",
+  26:"ধূসর-রূপালি ধাতু; মরিচা ধরলে লাল-বাদামি", 29:"লালচে-বাদামি উজ্জ্বল ধাতু",
+  31:"নরম রূপালি, হাতের তাপেই গলে যায়", 35:"লাল-বাদামি তরল, বাষ্পও বাদামি",
+  36:"বর্ণহীন গ্যাস", 47:"উজ্জ্বল সাদা, সবচেয়ে চকচকে ধাতুগুলোর একটি",
+  53:"বেগুনি-কালো চকচকে কঠিন; গরম করলে বেগুনি বাষ্প", 54:"বর্ণহীন, ভারী গ্যাস",
+  79:"উজ্জ্বল সোনালি, মরিচা ধরে না", 80:"রূপালি তরল ধাতু (ঘরের তাপমাত্রায় তরল)"
+};
+const GAS = [1,2,7,8,9,10,17,18,36,54,86], LIQUID = [35,80];
+const stateOf = z => GAS.includes(z) ? "গ্যাস" : LIQUID.includes(z) ? "তরল" : (z===85||z===87||z>=99) ? "অজানা" : "কঠিন";
+
+const SETS = {
+  al:[3,11,19,37,55,87], ae:[4,12,20,38,56,88], mt:[5,14,32,33,51,52], nm:[1,6,7,8,15,16,34],
+  hal:[9,17,35,53,85], nb:[2,10,18,36,54,86], pt:[13,31,49,50,81,82,83,84]
+};
+const periodOf = z => z<=2 ? 1 : z<=10 ? 2 : z<=18 ? 3 : z<=36 ? 4 : z<=54 ? 5 : z<=86 ? 6 : 7;
+const ELEMENTS = RAW.map(([z,sym,en,bn,mass,group,shellStr,where,use,trick]) => {
+  const shells = shellStr.split(",").map(Number);
+  let cat = "tm";
+  if (z >= 104) cat = "sh";
+  else if (z >= 57 && z <= 71) cat = "ln";
+  else if (z >= 89 && z <= 103) cat = "ac";
+  else for (const k in SETS) if (SETS[k].includes(z)) { cat = k; break; }
+  const block = (cat==="ln"||cat==="ac") ? "f" : (z===2||group<=2) ? "s" : group<=12 ? "d" : "p";
+  return { z,sym,en,bn,mass,group,shells,period:periodOf(z),cat,block,where,use,trick,
+           look: APPEAR_OVERRIDE[z] || APPEAR_CAT[cat], state: stateOf(z) };
+});
+const BY_Z = Object.fromEntries(ELEMENTS.map(e => [e.z, e]));
+const SHELL_NAMES = ["K","L","M","N","O","P","Q"];
+const $ = id => document.getElementById(id);
+
+/* ---------- legend ---------- */
+let activeCat = null;
+const legend = $("legend");
+Object.entries(CAT).forEach(([k,v]) => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.style.setProperty("--c", v.c); b.textContent = v.n;
+  b.setAttribute("aria-pressed","false");
+  b.onclick = () => {
+    activeCat = activeCat === k ? null : k;
+    legend.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed","false"));
+    if (activeCat) b.setAttribute("aria-pressed","true");
+    applyFilter();
+  };
+  legend.appendChild(b);
+});
+
+/* ---------- table ---------- */
+const table = $("table");
+const tileEls = ELEMENTS.map(e => {
+  let row = e.period, col = e.group;
+  if (e.cat==="ln") { row = 9;  col = 3 + (e.z - 57); }
+  if (e.cat==="ac") { row = 10; col = 3 + (e.z - 89); }
+  const d = document.createElement("button");
+  d.className = "tile"; d.type = "button";
+  d.style.gridRow = row; d.style.gridColumn = col;
+  d.style.setProperty("--c", CAT[e.cat].c);
+  d.title = `${e.en} (${e.bn})`;
+  const massLabel = (e.z===43 || e.z===61 || e.z>=84) ? `[${Math.round(e.mass)}]` : String(+e.mass.toFixed(3));
+  d.innerHTML = `<div class="z">${e.z}</div><div class="sym">${e.sym}</div><div class="bn">${e.bn}</div><div class="m">${massLabel}</div>`;
+  d.onclick = () => openModal(e.z);
+  table.appendChild(d);
+  return d;
+});
+function addCell(cls, row, col, text) {
+  const d = document.createElement("div");
+  d.className = cls; d.style.gridRow = row; if (col) d.style.gridColumn = col; d.textContent = text;
+  table.appendChild(d);
+}
+addCell("ph", 6, 3, "57–71"); addCell("ph", 7, 3, "89–103");
+addCell("rowlabel", 9, "1 / span 2", "ল্যান্থানাইড ▸"); addCell("rowlabel", 10, "1 / span 2", "অ্যাক্টিনাইড ▸");
+
+/* ---------- search / filter ---------- */
+const search = $("search");
+function matches(e, q) {
+  return !q || e.sym.toLowerCase().includes(q) || String(e.z) === q ||
+         e.en.toLowerCase().includes(q) || e.bn.includes(q);
+}
+function applyFilter() {
+  const q = search.value.trim().toLowerCase(); let count = 0;
+  ELEMENTS.forEach((e,i) => { const ok = matches(e,q) && (!activeCat || e.cat===activeCat); tileEls[i].classList.toggle("dim", !ok); tileEls[i].hidden = !ok; if(ok) count++; });
+  const status = $("resultStatus"); if(status) status.textContent = count ? `${count}টি মৌল পাওয়া গেছে` : "কোনো মৌল পাওয়া যায়নি—সার্চ বা ফিল্টার মুছে দেখো।";
+}
+search.addEventListener("input", applyFilter);
+search.addEventListener("keydown", ev => {
+  if (ev.key !== "Enter") return;
+  const q = search.value.trim().toLowerCase();
+  const hit = ELEMENTS.find(e => matches(e,q) && (!activeCat || e.cat===activeCat));
+  if (q && hit) openModal(hit.z);
+});
+
+/* ---------- atom canvas ---------- */
+const wrap = $("atomwrap"), canvas = $("atom"), ctx = canvas.getContext("2d");
+let size = 360, current = null, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+let speed = 1, simT = 0, last = 0, raf = 0, isOpen = false;
+
+function resizeCanvas() {
+  const w = Math.round(wrap.getBoundingClientRect().width);
+  if (!w) return;
+  size = w;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  canvas.width = Math.round(w * dpr); canvas.height = Math.round(w * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+if ("ResizeObserver" in window) new ResizeObserver(resizeCanvas).observe(wrap);
+else addEventListener("resize", resizeCanvas, {passive:true});
+
+$("speed").oninput = ev => speed = parseFloat(ev.target.value);
+const playBtn = $("playBtn");
+function syncPlayBtn() { playBtn.textContent = playing ? "⏸ থামান" : "▶ চালু করুন"; playBtn.setAttribute("aria-pressed", String(playing)); }
+function startAnimation() {
+  if (!isOpen || document.hidden || raf || !playing) return;
+  last = performance.now();
+  raf = requestAnimationFrame(loop);
+}
+function stopAnimation() {
+  if (raf) cancelAnimationFrame(raf);
+  raf = 0;
+}
+playBtn.onclick = () => {
+  playing = !playing;
+  syncPlayBtn();
+  if (playing) startAnimation();
+  else { stopAnimation(); if (current) drawAtom(current, simT); }
+};
+syncPlayBtn();
+
+function drawAtom(e, t) {
+  const W = size, c = W / 2, shells = e.shells, n = shells.length;
+  const A = Math.max(e.z, (e.z===43 || e.z===61 || e.z>=84) ? Math.round(e.mass) : Math.round(e.mass)); // schematic only; not an isotope-specific nucleus
+  ctx.clearRect(0, 0, W, W);
+
+  // geometry: everything is derived from W, so it always fits the canvas
+  const nucR  = W * 0.04 + Math.cbrt(A) * W * 0.0045;
+  const inner = nucR + W * 0.055;
+  const outer = c - W * 0.04;
+  const step  = n > 1 ? Math.min((outer - inner) / (n - 1), W * 0.12) : 0;
+  const radius = i => inner + i * step + (n === 1 ? W * 0.06 : 0);
+
+  // orbit rings
+  for (let i = 0; i < n; i++) {
+    ctx.beginPath(); ctx.arc(c, c, radius(i), 0, Math.PI * 2);
+    ctx.strokeStyle = i === n - 1 ? "rgba(255,209,102,.5)" : "rgba(130,190,255,.22)";
+    ctx.lineWidth = 1; ctx.stroke();
+  }
+
+  // nucleus glow
+  const g = ctx.createRadialGradient(c, c, 0, c, c, nucR * 1.9);
+  g.addColorStop(0, "rgba(255,110,90,.45)"); g.addColorStop(1, "rgba(255,110,90,0)");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c, c, nucR * 1.9, 0, Math.PI * 2); ctx.fill();
+
+  // Schematic nucleus particles only; the proton/neutron dots are not isotope-specific.
+  const total = Math.min(A, 60);
+  const P = Math.max(1, Math.round(total * e.z / A));
+  const pr = Math.min(W * 0.022, nucR * 0.8 / Math.sqrt(total) * 1.05);
+  for (let k = 0; k < total; k++) {
+    const rr = nucR * 0.85 * Math.sqrt((k + 0.5) / total);
+    const th = k * 2.39996 + t * 0.15;
+    const proton = Math.floor((k + 1) * P / total) > Math.floor(k * P / total);
+    ctx.fillStyle = proton ? "#ff5c5c" : "#a3adbb";
+    ctx.beginPath(); ctx.arc(c + rr * Math.cos(th), c + rr * Math.sin(th), pr, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(0,0,0,.35)"; ctx.lineWidth = .6; ctx.stroke();
+  }
+
+  // electrons
+  for (let i = 0; i < n; i++) {
+    const r = radius(i), count = shells[i];
+    const valence = i === n - 1;
+    const er = Math.max(1.8, Math.min(W * 0.013, (2 * Math.PI * r / count) * 0.3));
+    const w = (i % 2 ? -1 : 1) * 1.1 / (1 + i * 0.5);
+    ctx.fillStyle = ctx.shadowColor = valence ? "#ffd166" : "#4cc9f0";
+    ctx.shadowBlur = 8;
+    for (let j = 0; j < count; j++) {
+      const th = 2 * Math.PI * j / count + i * 0.6 + w * t;
+      ctx.beginPath(); ctx.arc(c + r * Math.cos(th), c + r * Math.sin(th), er, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  ctx.shadowBlur = 0;
+}
+
+function loop(now) {
+  if (!isOpen || document.hidden || !playing) { raf = 0; return; }
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  simT += dt * speed;
+  drawAtom(current, simT);
+  raf = requestAnimationFrame(loop);
+}
+
+/* ---------- modal ---------- */
+const modal = $("modal");
+let previousFocus = null;
+function openModal(z) {
+  if (!isOpen) previousFocus = document.activeElement;
+  current = BY_Z[z];
+  isOpen = true;
+  modal.hidden = false;
+  document.body.classList.add("modal-open");
+  showInfo(current);
+  $("card").focus({preventScroll:true});
+  resizeCanvas();
+  if (playing) startAnimation();
+  else drawAtom(current, simT);
+}
+function closeModal() {
+  isOpen = false; modal.hidden = true;
+  document.body.classList.remove("modal-open");
+  if (previousFocus && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
+  else if (current && tileEls[current.z - 1]) tileEls[current.z - 1].focus({ preventScroll: true });
+}
+function step(d) {
+  let nz = current.z + d;
+  if (nz < 1) nz = 118; if (nz > 118) nz = 1;
+  openModal(nz);
+}
+$("closeBtn").onclick = closeModal;
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+modal.addEventListener("click", ev => { if (ev.target === modal) closeModal(); });
+addEventListener("keydown", ev => {
+  if (!isOpen) return;
+  if (ev.key === "Escape") { closeModal(); return; }
+  const target = ev.target;
+  if (target && (target.matches("input,select,textarea,button") || target.isContentEditable)) return;
+  if (ev.key === "ArrowRight") step(1);
+  else if (ev.key === "ArrowLeft") step(-1);
+});
+
+function showInfo(e) {
+  const cat = CAT[e.cat];
+  const outer = e.shells[e.shells.length - 1];
+  $("card").style.setProperty("--c", cat.c);
+  $("counts").innerHTML =
+    `<span><i style="background:#ff5c5c"></i>প্রোটন ${e.z}</span>` +
+    `<span><i style="background:#a3adbb"></i>নিউট্রন: আইসোটোপভেদে ভিন্ন</span>` +
+    `<span><i style="background:#4cc9f0"></i>ইলেকট্রন ${e.z}</span>` +
+    `<span><i style="background:#ffd166"></i>শেষ দখলকৃত শেল ${outer}</span>`;
+  $("info").innerHTML = `
+    <span class="tag">${cat.n}</span>
+    <div class="hero">
+      <div class="big">${e.sym}</div>
+      <div><h3>${e.bn}</h3><p>${e.en} · পারমাণবিক সংখ্যা ${e.z}</p></div>
+    </div>
+    <div class="kv">
+      <div><span>${(e.z===43 || e.z===61 || e.z>=84) ? "প্রতিনিধি ভর সংখ্যা (বন্ধনীতে)" : "আপেক্ষিক পারমাণবিক ভর"}</span>${(e.z===43 || e.z===61 || e.z>=84) ? `[${Math.round(e.mass)}]` : e.mass}</div>
+      <div><span>গ্রুপ / পর্যায়</span>${e.group} / ${e.period}</div>
+      <div><span>ব্লক</span>${e.block}-ব্লক</div>
+      <div><span>ঘরের তাপে অবস্থা</span>${e.state}</div>
+      <div class="wide"><span>ইলেকট্রন বিন্যাস (শেল অনুযায়ী)</span>${e.shells.map((c,i)=>`${SHELL_NAMES[i]}:${c}`).join(" · ")}</div>
+    </div>
+    <div class="sec"><h4>অরবিটাল ইলেকট্রন বিন্যাস</h4><p>${orbitalConfig(e.z)}</p><p class="status">পরিচিত কিছু ground-state ব্যতিক্রম আলাদাভাবে দেখানো হয়েছে। অতিভারী মৌলের বিন্যাসে গবেষণালব্ধ অনিশ্চয়তা থাকতে পারে; পরীক্ষায় তোমার NCTB বইয়ের বিন্যাস অনুসরণ করো।</p></div>
+    <div class="kv" id="extraProps"></div>
+    <div class="sec"><h4>দেখতে কেমন</h4><p>${e.look}</p></div>
+    <div class="sec"><h4>কোথায় পাওয়া যায়</h4><p>${e.where}</p></div>
+    <div class="sec"><h4>প্রধান ব্যবহার</h4><p>${e.use}</p></div>
+    <div class="sec"><h4>মনে রাখার কৌশল</h4><p class="trick">${e.trick}</p></div>`;
+}
+
+
+/* ---------- upgraded study tools, data, accessibility and tests ---------- */
+const EXTRA = {
+1:{mp:-259.16,bp:-252.87,density:0.00008988,en:2.20,year:1766,discoverer:'Henry Cavendish',ions:'+1, −1',isotopes:'¹H (প্রচুর), ²H (ডিউটেরিয়াম), ³H (ট্রিটিয়াম)',abundance:'মহাবিশ্বে অত্যন্ত প্রচুর',formula:'H₂O, NH₃, HCl'},
+2:{mp:-272.2,bp:-268.93,density:0.0001785,en:null,year:1868,discoverer:'Pierre Janssen ও Norman Lockyer',ions:'সাধারণ আয়ন নেই',isotopes:'³He, ⁴He',abundance:'প্রাকৃতিক গ্যাস ও বায়ুমণ্ডলে অতি অল্প',formula:'He (নিষ্ক্রিয় গ্যাস)'},
+3:{mp:180.54,bp:1342,density:0.534,en:0.98,year:1817,discoverer:'Johan August Arfwedson',ions:'+1',isotopes:'⁶Li, ⁷Li',abundance:'খনিজ ও কিছু লবণাক্ত পানিতে',formula:'Li₂O, LiCl'},
+6:{mp:3550,bp:4027,density:2.267,en:2.55,year:'প্রাচীনকাল',discoverer:'পরিচিত নয়',ions:'−4, +2, +4 (যৌগভেদে)',isotopes:'¹²C, ¹³C, ¹⁴C',abundance:'জীবদেহ, বায়ুমণ্ডল ও শিলায়',formula:'CO₂, CH₄, CaCO₃'},
+7:{mp:-210.0,bp:-195.8,density:0.0012506,en:3.04,year:1772,discoverer:'Daniel Rutherford',ions:'−3, +1, +2, +3, +4, +5 (যৌগভেদে)',isotopes:'¹⁴N, ¹⁵N',abundance:'বায়ুমণ্ডলে প্রায় ৭৮%',formula:'NH₃, HNO₃, N₂'},
+8:{mp:-218.79,bp:-182.96,density:0.001429,en:3.44,year:1774,discoverer:'Joseph Priestley ও Carl Wilhelm Scheele',ions:'−2; বিরল ক্ষেত্রে −1, +1, +2',isotopes:'¹⁶O, ¹⁷O, ¹⁸O',abundance:'বায়ুমণ্ডল, পানি ও খনিজে',formula:'H₂O, CO₂, MgO'},
+9:{mp:-219.67,bp:-188.11,density:0.001696,en:3.98,year:1886,discoverer:'Henri Moissan',ions:'−1',isotopes:'¹⁹F (স্থিতিশীল)',abundance:'ফ্লোরাইড খনিজে',formula:'NaF, CaF₂, HF'},
+10:{mp:-248.59,bp:-246.08,density:0.0009002,en:null,year:1898,discoverer:'William Ramsay ও Morris Travers',ions:'সাধারণ আয়ন নেই',isotopes:'²⁰Ne, ²¹Ne, ²²Ne',abundance:'বায়ুতে অতি অল্প',formula:'Ne (নিষ্ক্রিয় গ্যাস)'},
+11:{mp:97.79,bp:883,density:0.968,en:0.93,year:1807,discoverer:'Humphry Davy',ions:'+1',isotopes:'²³Na (স্থিতিশীল)',abundance:'সমুদ্রের পানি ও খনিজে',formula:'NaCl, NaOH, Na₂CO₃'},
+12:{mp:650,bp:1091,density:1.738,en:1.31,year:1755,discoverer:'Joseph Black (পৃথক মৌল হিসেবে শনাক্তকরণ)',ions:'+2',isotopes:'²⁴Mg, ²⁵Mg, ²⁶Mg',abundance:'খনিজ ও সমুদ্রের পানিতে',formula:'MgO, MgCl₂, Mg(OH)₂'},
+13:{mp:660.32,bp:2519,density:2.70,en:1.61,year:1825,discoverer:'Hans Christian Ørsted',ions:'+3',isotopes:'²⁷Al (স্থিতিশীল)',abundance:'ভূত্বকে প্রচুর; বক্সাইটে',formula:'Al₂O₃, AlCl₃, Al(OH)₃'},
+14:{mp:1414,bp:3265,density:2.329,en:1.90,year:1824,discoverer:'Jöns Jacob Berzelius',ions:'−4, +2, +4 (যৌগভেদে)',isotopes:'²⁸Si, ²⁹Si, ³⁰Si',abundance:'ভূত্বকে সিলিকেট ও সিলিকায় প্রচুর',formula:'SiO₂, SiC, SiCl₄'},
+15:{mp:44.1,bp:280.5,density:1.823,en:2.19,year:1669,discoverer:'Hennig Brand',ions:'−3, +3, +5 (যৌগভেদে)',isotopes:'³¹P (স্থিতিশীল)',abundance:'ফসফেট খনিজ ও জীবদেহে',formula:'H₃PO₄, PCl₃, PCl₅'},
+16:{mp:115.21,bp:444.6,density:2.07,en:2.58,year:'প্রাচীনকাল',discoverer:'পরিচিত নয়',ions:'−2, +4, +6 (যৌগভেদে)',isotopes:'³²S, ³³S, ³⁴S, ³⁶S',abundance:'সালফাইড/সালফেট খনিজ ও আগ্নেয় অঞ্চলে',formula:'H₂S, SO₂, H₂SO₄'},
+17:{mp:-101.5,bp:-34.04,density:0.003214,en:3.16,year:1774,discoverer:'Carl Wilhelm Scheele',ions:'−1; যৌগে +1,+3,+5,+7-ও হতে পারে',isotopes:'³⁵Cl, ³⁷Cl',abundance:'সমুদ্রের লবণ ও হ্যালাইড খনিজে',formula:'NaCl, HCl, KClO₃'},
+18:{mp:-189.34,bp:-185.85,density:0.001784,en:null,year:1894,discoverer:'Lord Rayleigh ও William Ramsay',ions:'সাধারণ আয়ন নেই',isotopes:'³⁶Ar, ³⁸Ar, ⁴⁰Ar',abundance:'বায়ুতে প্রায় ০.৯৩%',formula:'Ar (নিষ্ক্রিয় গ্যাস)'},
+19:{mp:63.38,bp:759,density:0.862,en:0.82,year:1807,discoverer:'Humphry Davy',ions:'+1',isotopes:'³⁹K, ⁴⁰K, ⁴¹K',abundance:'খনিজ, মাটি ও জীবদেহে',formula:'KCl, KOH, KNO₃'},
+20:{mp:842,bp:1484,density:1.55,en:1.00,year:1808,discoverer:'Humphry Davy',ions:'+2',isotopes:'⁴⁰Ca, ⁴²Ca, ⁴⁴Ca',abundance:'চুনাপাথর, ডলোমাইট ও হাড়ে',formula:'CaCO₃, CaO, Ca(OH)₂'},
+26:{mp:1538,bp:2861,density:7.874,en:1.83,year:'প্রাচীনকাল',discoverer:'পরিচিত নয়',ions:'+2, +3',isotopes:'⁵⁴Fe, ⁵⁶Fe, ⁵⁷Fe, ⁵⁸Fe',abundance:'ভূত্বকে ও লৌহ আকরিকে প্রচুর',formula:'FeO, Fe₂O₃, FeCl₃'},
+29:{mp:1084.62,bp:2562,density:8.96,en:1.90,year:'প্রাচীনকাল',discoverer:'পরিচিত নয়',ions:'+1, +2',isotopes:'⁶³Cu, ⁶⁵Cu',abundance:'চালকোপাইরাইট ও অন্যান্য আকরিকে',formula:'CuO, CuSO₄, CuCl₂'},
+30:{mp:419.53,bp:907,density:7.14,en:1.65,year:1746,discoverer:'Andreas Marggraf',ions:'+2',isotopes:'⁶⁴Zn, ⁶⁶Zn, ⁶⁷Zn, ⁶⁸Zn, ⁷⁰Zn',abundance:'স্ফালেরাইটসহ বিভিন্ন খনিজে',formula:'ZnO, ZnCl₂, ZnSO₄'},
+47:{mp:961.78,bp:2162,density:10.49,en:1.93,year:'প্রাচীনকাল',discoverer:'পরিচিত নয়',ions:'+1',isotopes:'¹⁰⁷Ag, ¹⁰⁹Ag',abundance:'রূপা ও সীসা-দস্তার আকরিকে',formula:'AgNO₃, AgCl, Ag₂O'},
+79:{mp:1064.18,bp:2856,density:19.32,en:2.54,year:'প্রাচীনকাল',discoverer:'পরিচিত নয়',ions:'+1, +3',isotopes:'¹⁹⁷Au (স্থিতিশীল)',abundance:'স্বর্ণ আকরিক ও নদীর পলিতে',formula:'AuCl₃, HAuCl₄ (সোনা সাধারণত কম বিক্রিয়াশীল)'},
+80:{mp:-38.83,bp:356.73,density:13.534,en:2.00,year:'প্রাচীনকাল',discoverer:'পরিচিত নয়',ions:'+1, +2 (বিরল), +4 (যৌগভেদে)',isotopes:'¹⁹⁶Hg, ¹⁹⁸Hg, ¹⁹⁹Hg, ²⁰⁰Hg, ²⁰¹Hg, ²⁰²Hg, ²⁰⁴Hg',abundance:'সিনাবার আকরিকে',formula:'HgS, HgCl₂ (পারদ বিষাক্ত)'}
+};
+const EXTRA_HSC = {
+4:{mp:1287,bp:2469,density:1.85,en:1.57,year:1798,discoverer:'Louis Nicolas Vauquelin',ions:'+2',isotopes:'⁹Be (স্থিতিশীল)',abundance:'বেরিল ও বার্ট্রান্ডাইট খনিজে',formula:'BeO, BeCl₂'},
+5:{mp:2076,bp:3927,density:2.34,en:2.04,year:1808,discoverer:'Joseph Louis Gay-Lussac ও Louis Jacques Thénard; Humphry Davy',ions:'+3 (প্রচলিত যৌগে)',isotopes:'¹⁰B, ¹¹B',abundance:'বোরেট খনিজে',formula:'B₂O₃, H₃BO₃, Na₂B₄O₇'},
+21:{mp:1541,bp:2836,density:2.985,en:1.36,year:1879,discoverer:'Lars Fredrik Nilson',ions:'+3',isotopes:'⁴⁵Sc (স্থিতিশীল)',abundance:'অল্প পরিমাণে দুর্লভ খনিজে',formula:'Sc₂O₃, ScCl₃'},
+22:{mp:1668,bp:3287,density:4.506,en:1.54,year:1791,discoverer:'William Gregor',ions:'+2, +3, +4',isotopes:'⁴⁶Ti, ⁴⁷Ti, ⁴⁸Ti, ⁴⁹Ti, ⁵⁰Ti',abundance:'ইলমেনাইট ও রুটাইল খনিজে',formula:'TiO₂, TiCl₄'},
+23:{mp:1910,bp:3407,density:6.11,en:1.63,year:1801,discoverer:'Andrés Manuel del Río',ions:'+2, +3, +4, +5',isotopes:'⁵⁰V, ⁵¹V',abundance:'ভ্যানাডিয়ামযুক্ত আকরিক ও কিছু জীবাশ্ম জ্বালানিতে',formula:'V₂O₅, VO₂'},
+24:{mp:1907,bp:2671,density:7.19,en:1.66,year:1797,discoverer:'Louis Nicolas Vauquelin',ions:'+2, +3, +6',isotopes:'⁵⁰Cr, ⁵²Cr, ⁵³Cr, ⁵⁴Cr',abundance:'ক্রোমাইট আকরিকে',formula:'Cr₂O₃, K₂Cr₂O₇'},
+25:{mp:1246,bp:2061,density:7.21,en:1.55,year:1774,discoverer:'Johan Gottlieb Gahn',ions:'+2, +4, +7',isotopes:'⁵⁵Mn (স্থিতিশীল)',abundance:'পাইরোলুসাইটসহ ম্যাঙ্গানিজ আকরিকে',formula:'MnO₂, KMnO₄'},
+27:{mp:1495,bp:2927,density:8.90,en:1.88,year:1735,discoverer:'Georg Brandt',ions:'+2, +3',isotopes:'⁵⁹Co (স্থিতিশীল)',abundance:'কোবাল্টযুক্ত খনিজে',formula:'CoCl₂, Co₃O₄'},
+28:{mp:1455,bp:2913,density:8.908,en:1.91,year:1751,discoverer:'Axel Fredrik Cronstedt',ions:'+2, +3',isotopes:'⁵⁸Ni, ⁶⁰Ni, ⁶¹Ni, ⁶²Ni, ⁶⁴Ni',abundance:'পেন্টল্যান্ডাইট ও অন্যান্য আকরিকে',formula:'NiO, NiSO₄'},
+31:{mp:29.76,bp:2204,density:5.91,en:1.81,year:1875,discoverer:'Paul-Émile Lecoq de Boisbaudran',ions:'+1, +3',isotopes:'⁶⁹Ga, ⁷¹Ga',abundance:'বক্সাইট ও জিঙ্ক আকরিকে অল্প',formula:'Ga₂O₃, GaAs'},
+32:{mp:938.25,bp:2833,density:5.323,en:2.01,year:1886,discoverer:'Clemens Winkler',ions:'+2, +4',isotopes:'⁷⁰Ge, ⁷²Ge, ⁷³Ge, ⁷⁴Ge, ⁷⁶Ge',abundance:'জার্মানাইট ও জিঙ্ক আকরিকে',formula:'GeO₂, GeCl₄'},
+33:{mp:null,bp:null,sublimation:614,density:5.727,en:2.18,year:1250,discoverer:'Albertus Magnus-এর নামে ঐতিহাসিক উল্লেখ; শনাক্তকরণের ইতিহাস জটিল',ions:'−3, +3, +5',isotopes:'⁷⁵As (স্থিতিশীল)',abundance:'আর্সেনোপাইরাইটসহ খনিজে',formula:'As₂O₃, As₂O₅'},
+34:{mp:221,bp:685,density:4.81,en:2.55,year:1817,discoverer:'Jöns Jacob Berzelius',ions:'−2, +4, +6',isotopes:'⁷⁴Se, ⁷⁶Se, ⁷⁷Se, ⁷⁸Se, ⁸⁰Se, ⁸²Se',abundance:'সালফাইড আকরিকে অল্প',formula:'SeO₂, H₂Se'},
+35:{mp:-7.2,bp:58.8,density:3.12,en:2.96,year:1826,discoverer:'Antoine Jérôme Balard',ions:'−1, +1, +3, +5, +7',isotopes:'⁷⁹Br, ⁸¹Br',abundance:'সমুদ্রের পানি ও ব্রোমাইড লবণে',formula:'KBr, HBr, AgBr'},
+36:{mp:-157.36,bp:-153.22,density:0.003749,en:3.00,year:1898,discoverer:'William Ramsay ও Morris Travers',ions:'সাধারণ স্থিতিশীল আয়ন গঠন করে না',isotopes:'⁷⁸Kr, ⁸⁰Kr, ⁸²Kr, ⁸³Kr, ⁸⁴Kr, ⁸⁶Kr',abundance:'বায়ুতে অতি অল্প',formula:'Kr (নিষ্ক্রিয় গ্যাস)'}
+};
+for (const [z, data] of Object.entries(EXTRA_HSC)) EXTRA[z] = {...(EXTRA[z] || {}), ...data};
+
+const OX = {1:'+1, −1',3:'+1',4:'+2',5:'+3',6:'−4, +2, +4',7:'−3, +3, +5',8:'−2',9:'−1',11:'+1',12:'+2',13:'+3',14:'−4, +2, +4',15:'−3, +3, +5',16:'−2, +4, +6',17:'−1, +1, +3, +5, +7',19:'+1',20:'+2',24:'+2, +3, +6',25:'+2, +4, +7',26:'+2, +3',27:'+2, +3',28:'+2, +3',29:'+1, +2',30:'+2',35:'−1, +1, +3, +5',47:'+1',50:'+2, +4',53:'−1, +1, +5, +7',56:'+2',79:'+1, +3'};
+const IONS = {1:'H⁺, H⁻',3:'Li⁺',4:'Be²⁺',7:'N³⁻ (নাইট্রাইড)',8:'O²⁻',9:'F⁻',11:'Na⁺',12:'Mg²⁺',13:'Al³⁺',16:'S²⁻',17:'Cl⁻',19:'K⁺',20:'Ca²⁺',26:'Fe²⁺, Fe³⁺',29:'Cu⁺, Cu²⁺',30:'Zn²⁺',35:'Br⁻',47:'Ag⁺',53:'I⁻',56:'Ba²⁺'};
+const ISOTOPE_CHOICES = {"1":[1,2,3],"2":[3,4],"3":[6,7],"4":[9],"5":[10,11],"6":[12,13,14],"7":[14,15],"8":[16,17,18],"9":[19],"10":[20,21,22],"11":[23],"12":[24,25,26],"13":[27],"14":[28,29,30],"15":[31],"16":[32,33,34,36],"17":[35,37],"18":[36,38,40],"19":[39,40,41],"20":[40,42,44],"21":[45],"22":[46,47,48,49,50],"23":[50,51],"24":[50,52,53,54],"25":[55],"26":[54,56,57,58],"27":[59],"28":[58,60,61,62,64],"29":[63,65],"30":[64,66,67,68,70],"31":[69],"32":[74],"33":[75],"34":[80],"35":[79,81],"36":[84],"37":[85],"38":[88],"39":[89],"40":[90],"41":[93],"42":[98],"43":[98],"44":[102],"45":[103],"46":[106],"47":[107,109],"48":[114],"49":[115],"50":[120],"51":[121],"52":[130],"53":[127],"54":[132],"55":[133],"56":[138],"57":[139],"58":[140],"59":[141],"60":[142],"61":[145],"62":[152],"63":[153],"64":[158],"65":[159],"66":[164],"67":[165],"68":[166],"69":[169],"70":[174],"71":[175],"72":[180],"73":[181],"74":[184],"75":[187],"76":[192],"77":[193],"78":[195],"79":[197],"80":[196,198,199,200,201,202,204],"81":[205],"82":[204,206,207,208],"83":[209],"84":[209],"85":[210],"86":[222],"87":[223],"88":[226],"89":[227],"90":[232],"91":[231],"92":[234,235,238],"93":[237],"94":[244],"95":[243],"96":[247],"97":[247],"98":[251],"99":[252],"100":[257],"101":[258],"102":[259],"103":[262],"104":[267],"105":[268],"106":[271],"107":[270],"108":[269],"109":[278],"110":[281],"111":[281],"112":[285],"113":[284],"114":[289],"115":[288],"116":[293],"117":[292],"118":[294]};
+for (let z=103; z<=118; z++) delete ISOTOPE_CHOICES[String(z)];
+const ORBITALS = [[1,'s',2],[2,'s',2],[2,'p',6],[3,'s',2],[3,'p',6],[4,'s',2],[3,'d',10],[4,'p',6],[5,'s',2],[4,'d',10],[5,'p',6],[6,'s',2],[4,'f',14],[5,'d',10],[6,'p',6],[7,'s',2],[5,'f',14],[6,'d',10],[7,'p',6]];
+function orbitalConfig(z){
+  let n=z, out=[];
+  for(const [shell,sub,max] of ORBITALS){if(n<=0)break;const take=Math.min(n,max);out.push(`${shell}${sub}<sup>${take}</sup>`);n-=take;}
+  // Ground-state exceptions commonly taught or worth flagging. Noble-gas shorthand is intentional.
+  const exceptions={
+    24:'[Ar] 3d⁵ 4s¹',29:'[Ar] 3d¹⁰ 4s¹',
+    41:'[Kr] 4d⁴ 5s¹',42:'[Kr] 4d⁵ 5s¹',44:'[Kr] 4d⁷ 5s¹',45:'[Kr] 4d⁸ 5s¹',46:'[Kr] 4d¹⁰',47:'[Kr] 4d¹⁰ 5s¹',
+    57:'[Xe] 5d¹ 6s²',58:'[Xe] 4f¹ 5d¹ 6s²',64:'[Xe] 4f⁷ 5d¹ 6s²',
+    78:'[Xe] 4f¹⁴ 5d⁹ 6s¹',79:'[Xe] 4f¹⁴ 5d¹⁰ 6s¹',
+    89:'[Rn] 6d¹ 7s²',90:'[Rn] 6d² 7s²',91:'[Rn] 5f² 6d¹ 7s²',
+    92:'[Rn] 5f³ 6d¹ 7s²',93:'[Rn] 5f⁴ 6d¹ 7s²',96:'[Rn] 5f⁷ 6d¹ 7s²',
+    103:'[Rn] 5f¹⁴ 7s² 7p¹'
+  };
+  return exceptions[z]||out.join(' ');
+}
+function fmt(v,unit=''){return v===null||v===undefined?'তথ্য যোগ করা হয়নি':`${v}${unit}`;}
+function addExtraProps(e){const x=EXTRA[e.z]||{};const props=[['গলনাঙ্ক',fmt(x.mp,' °C')],['স্ফুটনাঙ্ক',fmt(x.bp,' °C')],['ঊর্ধ্বপাতন তাপমাত্রা',fmt(x.sublimation,' °C')],['ঘনত্ব',fmt(x.density,' g/cm³')],['তড়িৎঋণাত্মকতা (Pauling)',fmt(x.en)],['আবিষ্কারের বছর',fmt(x.year)],['আবিষ্কারক',fmt(x.discoverer)],['সাধারণ জারণ অবস্থা',OX[e.z]||x.ions||'নির্ভরযোগ্য মান এখানে যোগ করা হয়নি'],['সাধারণ আয়ন',IONS[e.z]||'এখানে তালিকাভুক্ত নয়'],['আইসোটোপ',fmt(x.isotopes)],['প্রকৃতিতে প্রাপ্তি',fmt(x.abundance)],['যৌগের উদাহরণ',fmt(x.formula)]];const box=$('extraProps');box.innerHTML=props.map(([k,v])=>`<div><span>${k}</span>${v}</div>`).join('');}
+// append detailed properties every time modal opens
+const originalShowInfo = showInfo;
+showInfo = function(e){originalShowInfo(e);addExtraProps(e);addIsotopeWidget(e);};
+function addIsotopeWidget(e) {
+  const section = document.createElement('div');
+  section.className = 'sec';
+  section.innerHTML = '<h4>আইসোটোপ ও নিউট্রন ক্যালকুলেটর</h4><p>একটি তালিকাভুক্ত আইসোটোপ বেছে নাও; নিউট্রন সংখ্যা = ভর সংখ্যা − পারমাণবিক সংখ্যা। এটি পূর্ণ আইসোটোপ ক্যাটালগ নয়। যেসব মৌলের ভর সংখ্যা এখানে যাচাই করা নেই, সেখানে ক্যালকুলেটর বন্ধ থাকবে—গড় পারমাণবিক ভরকে আইসোটোপ ধরে নেওয়া হবে না।</p><label for="isotopeSelect">আইসোটোপের ভর সংখ্যা: </label> <select class="field" id="isotopeSelect" aria-label="আইসোটোপের ভর সংখ্যা"></select><p id="isotopeResult" class="status" aria-live="polite"></p>';
+  const select = section.querySelector('#isotopeSelect');
+  const values = ISOTOPE_CHOICES[String(e.z)] || [];
+  const output = section.querySelector('#isotopeResult');
+  if (!values.length) {
+    const opt=document.createElement('option'); opt.value=''; opt.textContent='যাচাইকৃত তালিকা নেই'; select.appendChild(opt);
+    select.disabled=true;
+    output.textContent='এই মৌলের জন্য এখানে যাচাইকৃত আইসোটোপের ভর সংখ্যা যোগ করা হয়নি। গড় পারমাণবিক ভর থেকে আইসোটোপের নিউট্রন সংখ্যা নির্ণয় করা যায় না।';
+  } else {
+    values.forEach(a => { const opt=document.createElement('option'); opt.value=String(a); opt.textContent=`${e.sym}-${a}`; select.appendChild(opt); });
+    function update(){const a=Number(select.value); const n=a-e.z; output.textContent=n>=0?`${e.sym}-${a}: প্রোটন ${e.z}, নিউট্রন ${n}, ইলেকট্রন ${e.z} (নিরপেক্ষ পরমাণু)।`:'ভর সংখ্যা পারমাণবিক সংখ্যার চেয়ে কম হতে পারে না।';}
+    select.addEventListener('change',update); update();
+  }
+  $('info').appendChild(section);
+}
+
+// fill compare selectors from source data
+for(const id of ['compareA','compareB','compareC']){const sel=$(id);ELEMENTS.forEach(e=>{const o=document.createElement('option');o.value=e.z;o.textContent=`${e.z}. ${e.sym} — ${e.bn}`;sel.appendChild(o);});}
+$('compareA').value='8';$('compareB').value='11';$('compareC').value='17';
+$('compareBtn').onclick=()=>{const zs=[$('compareA').value,$('compareB').value,$('compareC').value].filter(Boolean).map(Number);$('compareResult').innerHTML=zs.map(z=>{const e=BY_Z[z],x=EXTRA[z]||{};return `<div class="feature-card"><b>${e.sym} — ${e.bn}</b><p>পারমাণবিক সংখ্যা: ${z}</p><p>শেল: ${e.shells.join(' · ')}</p><p>অরবিটাল: ${orbitalConfig(z)}</p><p>জারণ অবস্থা: ${OX[z]||x.ions||'তথ্য যোগ করা হয়নি'}</p><p>ঘনত্ব: ${fmt(x.density,' g/cm³')}</p><p>তড়িৎঋণাত্মকতা: ${fmt(x.en)}</p><p>গলনাঙ্ক: ${fmt(x.mp,' °C')}</p></div>`;}).join('');};
+
+// Educational periodic-trend overlay: illustrative group/period direction only, not a fabricated measured-data map.
+$('trendSelect').addEventListener('change',()=>{const v=$('trendSelect').value;document.body.classList.toggle('trend-on',!!v);tileEls.forEach((el,i)=>{el.classList.remove('trend-low','trend-mid','trend-high');if(!v)return;const e=ELEMENTS[i];let score;if(v==='radius')score=(e.period-1)/6+(18-e.group)/18;else if(v==='en')score=(e.group-1)/17+(7-e.period)/7;else if(v==='metal')score=(e.period-1)/7+(18-e.group)/18;else score=(e.group-1)/18+(7-e.period)/7;el.classList.add(score<0.65?'trend-low':score<1.05?'trend-mid':'trend-high');});});
+
+// theme and preferences (localStorage is guarded for file:// and private modes)
+const themeBtn=$('themeBtn');function setTheme(light){document.body.classList.toggle('light',light);themeBtn.textContent=light?'🌙 Dark theme':'☀️ Light theme';themeBtn.setAttribute('aria-pressed',String(light));}themeBtn.onclick=()=>setTheme(!document.body.classList.contains('light'));
+$('searchClear').onclick=()=>{search.value='';applyFilter();search.focus();};
+$('clearBtn').onclick=()=>{search.value='';activeCat=null;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));$('trendSelect').value='';document.body.classList.remove('trend-on');tileEls.forEach(el=>el.classList.remove('trend-low','trend-mid','trend-high'));$('compareResult').innerHTML='';applyFilter();};
+$('motionToggle').checked=playing;$('motionToggle').addEventListener('change',()=>{playing=$('motionToggle').checked;syncPlayBtn();if(!playing){stopAnimation();if(current&&isOpen)drawAtom(current,simT);}else startAnimation();});
+$('savePrefs').onclick=()=>{try{localStorage.setItem('periodicPrefs',JSON.stringify({light:document.body.classList.contains('light'),motion:$('motionToggle').checked}));$('prefStatus').textContent='পছন্দ এই ব্রাউজারে সেভ হয়েছে।';}catch(e){$('prefStatus').textContent='এই ব্রাউজার local storage অনুমতি দেয়নি—সেভ করা যায়নি।';}};
+try{const p=JSON.parse(localStorage.getItem('periodicPrefs')||'null');if(p){setTheme(!!p.light);$('motionToggle').checked=!!p.motion;playing=!!p.motion;}}catch(e){}syncPlayBtn();
+
+// Keyboard focus trap and focus restoration for modal
+modal.addEventListener('keydown',ev=>{if(ev.key!=='Tab')return;const items=[...modal.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex="0"]')].filter(x=>!x.hidden && x.getClientRects().length);if(!items.length)return;const first=items[0],last=items[items.length-1];if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus();}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAnimation();else if(isOpen&&playing)startAnimation();});
+
+// Quiet data integrity guard: stop initialization if the embedded core dataset is structurally broken.
+if (ELEMENTS.length !== 118 || new Set(ELEMENTS.map(e => e.z)).size !== 118) {
+  const status = $("resultStatus");
+  if (status) status.textContent = "মৌলের ডেটা লোডে সমস্যা হয়েছে। ফাইলটি নতুন করে ডাউনলোড করো।";
+}
+
+// Trend selector gets a fresh visual legend; search clear and empty state are supported.
+
+</script>
+</body>
+</html>

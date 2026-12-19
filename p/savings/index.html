@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SaveSmart — 2 Year Savings Tracker</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="topbar">
+  <div class="nav-inner">
+    <div class="logo"><span class="logo-coin">৳</span><div><b>SaveSmart</b><small>2-year • 730 days • Taka</small></div></div>
+    <div class="nav-btns">
+      <button id="themeBtn" class="icon-btn" title="Dark / Light">🌙</button>
+      <button id="btnExport" class="btn small">⬇ Export</button>
+      <button id="btnReset" class="btn small ghost">Reset</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <!-- HERO -->
+  <section class="hero-card fade">
+    <div class="hero-left">
+      <p class="eyebrow">✨ <span id="dayLabel">Day 1 of 730</span> • <span id="rangeLabel"></span></p>
+      <p class="label">Total collected (Taka)</p>
+      <h1 id="statTotal">৳0</h1>
+      <div class="progress"><div id="progressBar"></div></div>
+      <p id="progressText" class="muted">Set a goal below to see your progress 💛</p>
+      <p id="motivate" class="motivate"></p>
+    </div>
+    <div class="hero-stats">
+      <div class="mini"><span>📅 Saved</span><b id="statDays">0 / 730</b><small id="statPct">0%</small></div>
+      <div class="mini"><span>📊 Daily avg</span><b id="statAvg">৳0</b><small id="statStreak">🔥 0 day streak</small></div>
+      <div class="mini"><span>🔮 Projected</span><b id="statProject">৳0</b><small id="statRemain">Goal left —</small></div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <!-- ADD -->
+    <aside class="card add-card fade">
+      <h2>➕ Add saving</h2>
+      <p class="muted small">3 taps: date → amount → save</p>
+
+      <label class="fld">1 • Start date (Day 1)
+        <input type="date" id="startDate" />
+      </label>
+
+      <label class="fld">2 • Date
+        <div class="date-row">
+          <input type="date" id="entryDate" />
+          <button id="btnToday" class="btn small">Today</button>
+        </div>
+        <small id="dayHint" class="hint"></small>
+      </label>
+
+      <label class="fld">3 • Amount (৳ Taka)
+        <div class="amt-row">
+          <button id="amtMinus" class="step">−</button>
+          <input type="number" id="entryAmount" min="1" placeholder="100 ৳" inputmode="numeric" />
+          <button id="amtPlus" class="step">+</button>
+        </div>
+      </label>
+      <div class="pills">
+        <button data-amt="20">৳20</button>
+        <button data-amt="50">৳50</button>
+        <button data-amt="100">৳100</button>
+        <button data-amt="200">৳200</button>
+        <button data-amt="500">৳500</button>
+      </div>
+
+      <label class="fld">Note <span class="opt">(optional)</span>
+        <input type="text" id="entryNote" placeholder="e.g. tiffin saved 😊" maxlength="60" />
+      </label>
+
+      <button id="btnAdd" class="btn primary big">💰 Save Money</button>
+      <p class="muted small center">Press <kbd>Enter</kbd> to save • click any green day to edit</p>
+
+      <hr />
+      <h2>🎯 Goal (৳)</h2>
+      <div class="date-row">
+        <input type="number" id="goalInput" min="0" placeholder="e.g. 100000 ৳" />
+        <button id="btnGoal" class="btn small primary">Set</button>
+      </div>
+      <p id="goalText" class="muted small"></p>
+
+      <hr />
+      <h2>💾 File</h2>
+      <div class="stack">
+        <button id="btnCSV" class="btn small">📗 Excel (CSV)</button>
+        <button id="btnTXT" class="btn small">📝 Report (.txt)</button>
+        <div class="row2">
+          <button id="btnJSON" class="btn small">Backup</button>
+          <label class="btn small file">Restore<input type="file" id="fileRestore" accept=".json" hidden /></label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main">
+      <section class="card fade">
+        <div class="card-head"><h2>📈 Growth</h2><span id="bestMonth" class="pill"></span></div>
+        <canvas id="chart"></canvas>
+        <div id="monthList" class="months"></div>
+      </section>
+
+      <section class="card fade">
+        <div class="card-head">
+          <h2>🗓️ 730 days</h2>
+          <div class="legend"><i class="dot"></i> saved <i class="dot empty"></i> left <i class="dot today"></i> today</div>
+        </div>
+        <div id="grid" class="grid"></div>
+      </section>
+
+      <section class="card fade">
+        <div class="card-head wrap">
+          <h2>🧾 History</h2>
+          <div class="filters">
+            <input type="search" id="search" placeholder="🔍 Search…" />
+            <select id="filterMonth"><option value="">All months</option></select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Day</th><th>Date</th><th>Amount</th><th>Note</th><th></th></tr></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+          <div id="empty" class="empty">
+            <div class="empty-emoji">🌱</div>
+            <b>No savings yet</b>
+            <p class="muted">Add your first ৳10 today — your Day 1 starts the magic.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <footer>SaveSmart • 100% offline • your money stays on your device 🤍</footer>
+</div>
+
+<div id="toasts"></div>
+<script src="app.js"></script>
+</body>
+</html>
