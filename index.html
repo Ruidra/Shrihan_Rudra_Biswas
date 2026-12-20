@@ -180,9 +180,34 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:13.5px;display:flex;flex
   .arrows{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.btn:hover,.tile:hover{transform:none}}
+
+/* ---------- 3D layer ---------- */
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.portrait{width:min(100%,400px);perspective:1200px;justify-self:center}
+.stage{position:relative;transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform;animation:float 7s ease-in-out infinite}
+.stage.live{animation:none}
+@keyframes float{50%{transform:translateY(-10px) rotateY(3deg)}}
+.disc{position:absolute;left:4%;right:4%;top:22%;aspect-ratio:1;border-radius:50%;transform:translateZ(-70px);
+  background:conic-gradient(from 200deg,var(--accent),#7b5cff,var(--accent2),var(--accent));opacity:.85;filter:saturate(1.1)}
+.disc::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--accent) 60%,transparent);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bigtxt{position:absolute;left:50%;top:2%;transform:translate(-50%,0) translateZ(-30px);font:700 clamp(4rem,9vw,7.2rem)/1 var(--font-head);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ink) 38%,transparent);white-space:nowrap;pointer-events:none;user-select:none}
+.cut{position:relative;display:block;width:100%;height:auto;transform:translateZ(50px);
+  -webkit-mask-image:linear-gradient(#000 84%,transparent 100%);mask-image:linear-gradient(#000 84%,transparent 100%);
+  filter:drop-shadow(0 24px 30px rgba(0,0,0,.4))}
+.stage .chip{z-index:2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:color-mix(in srgb,var(--surface) 80%,transparent)}
+.chip.a{left:-6%;top:30%;transform:translateZ(110px)}
+.chip.b{right:-4%;bottom:26%;transform:translateZ(90px)}
+.chip.c{left:2%;bottom:10%;transform:translateZ(130px)}
+[data-tilt]{transform-style:preserve-3d;transition:transform .18s ease-out,border-color .15s;will-change:transform}
+@media (max-width:900px){.portrait{width:min(78%,360px);margin-left:0;justify-self:center}.bigtxt{font-size:clamp(3rem,15vw,5rem)}}
+@media (max-width:520px){.chip.a{left:-2%}.chip.b{right:-2%}}
+@media (prefers-reduced-motion:reduce){.stage{animation:none}.disc::after{animation:none}}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
+<canvas id="gl" aria-hidden="true"></canvas>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top"><span class="logo">SRB</span><span>Shrihan Rudra Biswas</span></a>
@@ -223,10 +248,15 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:13.5px;display:flex;flex
         <div class="stat"><b>2</b><span lang="en">Languages</span><span lang="bn">ভাষা</span></div>
       </div>
     </div>
-    <div class="portrait">
-      <div class="arch"><img src="me.jpg" alt="Portrait of Shrihan Rudra Biswas wearing glasses and a blue jacket" width="1000" height="1529" fetchpriority="high"></div>
-      <span class="chip a"><small>&gt;</small> Python</span>
-      <span class="chip b"><small>&lt;/&gt;</small> HTML</span>
+    <div class="portrait" id="portrait">
+      <div class="stage" id="stage">
+        <span class="bigtxt" aria-hidden="true">SHRIHAN</span>
+        <span class="disc" aria-hidden="true"></span>
+        <img class="cut" src="me-cutout.webp" alt="Portrait of Shrihan Rudra Biswas wearing glasses and a blue jacket" width="1500" height="2200" fetchpriority="high">
+        <span class="chip a"><small>&gt;</small> Python</span>
+        <span class="chip b"><small>&lt;/&gt;</small> HTML</span>
+        <span class="chip c"><small>AI</small> Vibe coding</span>
+      </div>
     </div>
   </div>
 
@@ -386,6 +416,110 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:13.5px;display:flex;flex
     setTimeout(function(){els.forEach(function(el){el.classList.add("in")})},4000);
   }
 })();
+</script>
+<script type="module">
+import * as THREE from "three";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const root=document.documentElement;
+
+/* ---- CSS 3D tilt (portrait, cards, tiles) ---- */
+const fine=matchMedia("(pointer: fine)").matches;
+function tilt(el,max,lift){
+  el.setAttribute("data-tilt","");
+  el.addEventListener("pointermove",e=>{
+    const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    el.style.transform=`perspective(900px) rotateY(${x*max}deg) rotateX(${-y*max}deg) translateZ(${lift}px)`;
+  });
+  el.addEventListener("pointerleave",()=>{el.style.transform=""});
+}
+if(fine&&!reduce){
+  document.querySelectorAll(".proj .phone,.card,.tile,.feat,.stat").forEach(el=>tilt(el,el.matches(".phone")?14:6,el.matches(".phone")?14:0));
+  const stage=document.getElementById("stage"),port=document.getElementById("portrait");
+  port.addEventListener("pointermove",e=>{
+    const r=port.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    stage.classList.add("live");stage.style.transform=`rotateY(${x*18}deg) rotateX(${-y*12}deg)`;
+  });
+  port.addEventListener("pointerleave",()=>{stage.style.transform="";stage.classList.remove("live")});
+}
+
+/* ---- WebGL background ---- */
+const canvas=document.getElementById("gl");
+try{
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance"});
+  const mobile=innerWidth<760;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:1.75));
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(50,1,.1,100);
+  camera.position.set(0,0,9);
+
+  const cssColor=n=>new THREE.Color(getComputedStyle(root).getPropertyValue(n).trim()||"#4da3ff");
+  let accent=cssColor("--accent"),accent2=cssColor("--accent2");
+  const mats=[];
+  const solid=(c,o={})=>{const m=new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:.55,roughness:.28},o));mats.push(m);return m};
+  const wire=(c,op)=>{const m=new THREE.MeshBasicMaterial({color:c,wireframe:true,transparent:true,opacity:op});mats.push(m);return m};
+
+  scene.add(new THREE.AmbientLight(0xffffff,.55));
+  const l1=new THREE.PointLight(0x4da3ff,60,40);l1.position.set(6,5,6);scene.add(l1);
+  const l2=new THREE.PointLight(0x9b7bff,50,40);l2.position.set(-6,-4,5);scene.add(l2);
+
+  const things=[];
+  function add(mesh,x,y,z,rx,ry,s=1){mesh.position.set(x,y,z);mesh.scale.setScalar(s);mesh.userData={rx,ry,y0:y,ph:Math.random()*6};scene.add(mesh);things.push(mesh);return mesh}
+  // hero-side hero object
+  const ico=add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.5,1),wire(accent,.55)),4.4,.6,-3,.003,.006);
+  add(new THREE.Mesh(new THREE.IcosahedronGeometry(.9,0),solid(accent)),4.4,.6,-3,.004,.008);
+  // along the page
+  add(new THREE.Mesh(new THREE.TorusKnotGeometry(.9,.28,120,16),solid(accent2)),-5.2,-10,-4,.004,.007);
+  add(new THREE.Mesh(new THREE.OctahedronGeometry(1.2),wire(accent2,.5)),5.6,-16,-4,.005,.004);
+  add(new THREE.Mesh(new THREE.TorusGeometry(1.1,.3,16,60),solid(accent)),-5.6,-23,-5,.006,.003);
+  add(new THREE.Mesh(new THREE.BoxGeometry(1.4,1.4,1.4),wire(accent,.5)),5.4,-29,-4,.004,.006);
+  add(new THREE.Mesh(new THREE.DodecahedronGeometry(1.1),solid(accent2)),-5.4,-35,-4,.004,.005);
+  add(new THREE.Mesh(new THREE.TorusKnotGeometry(.7,.22,100,14),solid(accent)),5.2,-40,-4,.006,.004);
+
+  // particles
+  const N=mobile?380:900,pos=new Float32Array(N*3);
+  for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*24;pos[i*3+1]=-Math.random()*44+4;pos[i*3+2]=-Math.random()*14-1}
+  const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
+  const pm=new THREE.PointsMaterial({color:accent2,size:.045,transparent:true,opacity:.75,sizeAttenuation:true});
+  const pts=new THREE.Points(pg,pm);scene.add(pts);
+
+  function recolor(){
+    accent=cssColor("--accent");accent2=cssColor("--accent2");
+    const light=getComputedStyle(root).colorScheme.includes("light");
+    things.forEach((m,i)=>{const a=i%2?accent2:accent;m.material.color.copy(m.material.wireframe?a:a)});
+    pm.color.copy(accent2);pm.opacity=light?.9:.75;
+    scene.children.forEach(c=>{if(c.isAmbientLight)c.intensity=light?.9:.55});
+  }
+  new MutationObserver(recolor).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+  matchMedia("(prefers-color-scheme: light)").addEventListener("change",recolor);
+  recolor();
+
+  let mx=0,my=0,sy=0,tsy=0;
+  addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+  function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+  addEventListener("resize",size);size();
+
+  const total=()=>Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  const clock=new THREE.Clock();
+  function frame(){
+    const t=clock.getElapsedTime();
+    tsy=scrollY/total();sy+=(tsy-sy)*.07;
+    camera.position.y=-sy*40;
+    camera.position.x+=((mx*1.4)-camera.position.x)*.05;
+    camera.rotation.y=-camera.position.x*.04;
+    camera.rotation.x=-my*.06;
+    things.forEach(m=>{m.rotation.x+=m.userData.rx;m.rotation.y+=m.userData.ry;m.position.y=m.userData.y0+Math.sin(t*.8+m.userData.ph)*.25});
+    pts.rotation.y=t*.01;
+    renderer.render(scene,camera);
+  }
+  if(reduce){frame()}
+  else{
+    let run=true;
+    const loop=()=>{if(run){frame()}requestAnimationFrame(loop)};
+    document.addEventListener("visibilitychange",()=>{run=!document.hidden});
+    loop();
+  }
+  window.__glReady=true;
+}catch(err){canvas.remove();console.warn("WebGL unavailable",err)}
 </script>
 </body>
 </html>
