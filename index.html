@@ -208,6 +208,23 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:13.5px;display:flex;flex
 .rv.in{transform:none}
 @media (max-width:900px){.portrait{width:min(94%,420px);height:min(128vw,600px)}}
 @media (prefers-reduced-motion:reduce){.chip{animation:none}.rv{transform:none}}
+
+/* ---- v3 polish: mobile composition, scroll cue, footer ---- */
+.scroll-cue{display:inline-flex;align-items:center;gap:12px;margin-top:34px;font:500 13px/1 var(--font-mono);color:var(--muted);text-decoration:none;letter-spacing:.04em}
+.scroll-cue:hover{color:var(--ink)}
+.scroll-cue .mouse{position:relative;width:22px;height:34px;border:1.5px solid var(--muted);border-radius:12px}
+.scroll-cue .mouse::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:3px;background:var(--accent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(-2px)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap}
+.foot-links a,.totop{color:var(--muted);text-decoration:none}
+.foot-links a:hover,.totop:hover{color:var(--accent2)}
+.totop{font-weight:600}
+@media (max-width:900px){
+  .portrait{order:-1;width:min(88%,400px);height:min(118vw,470px);margin-top:4px}
+  .hero{padding-block:24px 28px}
+}
+@media (max-width:359px){ .brand span:last-child{display:none} }
+@media (prefers-reduced-motion:reduce){ .scroll-cue .mouse::after{animation:none} }
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -252,6 +269,7 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:13.5px;display:flex;flex
         <div class="stat"><b>2028</b><span>HSC</span></div>
         <div class="stat"><b>2</b><span lang="en">Languages</span><span lang="bn">ভাষা</span></div>
       </div>
+      <a class="scroll-cue" href="#about"><span class="mouse" aria-hidden="true"></span><span lang="en">Scroll to explore</span><span lang="bn">নিচে স্ক্রল করুন</span></a>
     </div>
     <div class="portrait" id="portrait">
       <img class="fb" src="me-full.webp" alt="Portrait of Shrihan Rudra Biswas wearing glasses and a blue jacket" width="445" height="1259" fetchpriority="high">
@@ -379,7 +397,12 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:13.5px;display:flex;flex
 
   <footer>
     <span>© 2026 Shrihan Rudra Biswas</span>
-    <span><span lang="en">Barguna, Bangladesh</span><span lang="bn">বরগুনা, বাংলাদেশ</span></span>
+    <nav class="foot-links" aria-label="Social links">
+      <a href="https://github.com/Ruidra" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://t.me/SHRIHAN_RUDRA_BISWAS" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://www.instagram.com/shrihan_rudra_biswas/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+    <a class="totop" href="#top"><span lang="en">Back to top ↑</span><span lang="bn">উপরে ফিরুন ↑</span></a>
   </footer>
 </main>
 
@@ -585,7 +608,7 @@ try{
   matchMedia("(prefers-color-scheme: light)").addEventListener("change",recolor);
   recolor();
 
-  function size(){const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  function size(){const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=Math.max(15,15*.9/cam.aspect);cam.updateProjectionMatrix()} // narrow portraits pull the camera back so the rings are not clipped
   new ResizeObserver(size).observe(box);size();
 
   let tx=0,ty=0,ax=0,ay=0,vis=true;
