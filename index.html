@@ -203,8 +203,23 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:13.5px;display:flex;flex
 @media (max-width:900px){.portrait{width:min(78%,360px);margin-left:0;justify-self:center}.bigtxt{font-size:clamp(3rem,15vw,5rem)}}
 @media (max-width:520px){.chip.a{left:-2%}.chip.b{right:-2%}}
 @media (prefers-reduced-motion:reduce){.stage{animation:none}.disc::after{animation:none}}
+
+/* ---------- hero 3D stage (v2) ---------- */
+.portrait{position:relative;width:min(100%,470px);height:clamp(540px,76vh,700px);perspective:none;justify-self:center}
+.portrait .fb{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .4s}
+.portrait.gl-on .fb{opacity:0}
+#h3d{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}
+.portrait.gl-on #h3d{opacity:1}
+.chip{animation:bob 5s ease-in-out infinite}
+.chip.b{animation-delay:-1.6s}.chip.c{animation-delay:-3.2s}
+@keyframes bob{50%{translate:0 -10px}}
+.chip.a{left:-2%;top:26%;transform:none}.chip.b{right:-2%;bottom:30%;transform:none}.chip.c{left:2%;bottom:12%;transform:none}
+.rv{transform:perspective(900px) rotateX(12deg) translateY(34px);transform-origin:50% 100%}
+.rv.in{transform:none}
+@media (max-width:900px){.portrait{width:min(94%,420px);height:min(128vw,600px)}}
+@media (prefers-reduced-motion:reduce){.chip{animation:none}.rv{transform:none}}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -249,14 +264,11 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:13.5px;display:flex;flex
       </div>
     </div>
     <div class="portrait" id="portrait">
-      <div class="stage" id="stage">
-        <span class="bigtxt" aria-hidden="true">SHRIHAN</span>
-        <span class="disc" aria-hidden="true"></span>
-        <img class="cut" src="me-cutout.webp" alt="Portrait of Shrihan Rudra Biswas wearing glasses and a blue jacket" width="1500" height="2200" fetchpriority="high">
-        <span class="chip a"><small>&gt;</small> Python</span>
-        <span class="chip b"><small>&lt;/&gt;</small> HTML</span>
-        <span class="chip c"><small>AI</small> Vibe coding</span>
-      </div>
+      <img class="fb" src="me-full.webp" alt="Portrait of Shrihan Rudra Biswas wearing glasses and a blue jacket" width="445" height="1259" fetchpriority="high">
+      <canvas id="h3d" aria-hidden="true"></canvas>
+      <span class="chip a"><small>&gt;</small> Python</span>
+      <span class="chip b"><small>&lt;/&gt;</small> HTML</span>
+      <span class="chip c"><small>AI</small> Vibe coding</span>
     </div>
   </div>
 
@@ -434,12 +446,6 @@ function tilt(el,max,lift){
 }
 if(fine&&!reduce){
   document.querySelectorAll(".proj .phone,.card,.tile,.feat,.stat").forEach(el=>tilt(el,el.matches(".phone")?14:6,el.matches(".phone")?14:0));
-  const stage=document.getElementById("stage"),port=document.getElementById("portrait");
-  port.addEventListener("pointermove",e=>{
-    const r=port.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    stage.classList.add("live");stage.style.transform=`rotateY(${x*18}deg) rotateX(${-y*12}deg)`;
-  });
-  port.addEventListener("pointerleave",()=>{stage.style.transform="";stage.classList.remove("live")});
 }
 
 /* ---- WebGL background ---- */
@@ -520,6 +526,108 @@ try{
   }
   window.__glReady=true;
 }catch(err){canvas.remove();console.warn("WebGL unavailable",err)}
+</script>
+<script type="module">
+import * as THREE from "three";
+import {FontLoader} from "three/addons/loaders/FontLoader.js";
+import {TextGeometry} from "three/addons/geometries/TextGeometry.js";
+const root=document.documentElement,box=document.getElementById("portrait"),cv=document.getElementById("h3d");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+try{
+  const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,.2,15);
+  const css=n=>new THREE.Color(getComputedStyle(root).getPropertyValue(n).trim()||"#4da3ff");
+  let A=css("--accent"),B=css("--accent2");
+  const g=new THREE.Group();scene.add(g);
+  const mats=[];
+  const metal=(c,o={})=>{const m=new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:.7,roughness:.25},o));mats.push(m);return m};
+
+  scene.add(new THREE.AmbientLight(0xffffff,.9));
+  const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(4,6,8);scene.add(key);
+  const pl1=new THREE.PointLight(0x4da3ff,90,30);pl1.position.set(-5,2,5);scene.add(pl1);
+  const pl2=new THREE.PointLight(0x9b7bff,70,30);pl2.position.set(5,-3,-2);scene.add(pl2);
+
+  /* back disc with gradient */
+  const gc=document.createElement("canvas");gc.width=gc.height=512;
+  const gx=gc.getContext("2d"),gr=gx.createRadialGradient(256,256,20,256,256,256);
+  gr.addColorStop(0,"rgba(124,196,255,.95)");gr.addColorStop(.55,"rgba(77,120,255,.75)");gr.addColorStop(1,"rgba(123,92,255,0)");
+  gx.fillStyle=gr;gx.fillRect(0,0,512,512);
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(3.1,64),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(gc),transparent:true,depthWrite:false}));
+  disc.position.set(0,.4,-1.6);g.add(disc);
+
+  /* figure */
+  const H=7.5,Wd=H*445/1259;
+  const tex=new THREE.TextureLoader().load("me-full.webp",()=>{R.render(scene,cam);box.classList.add("gl-on")});
+  tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
+  const fig=new THREE.Mesh(new THREE.PlaneGeometry(Wd,H),new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.4}));
+  fig.position.set(0,-.2,0);g.add(fig);
+  /* soft contact shadow */
+  const sc=document.createElement("canvas");sc.width=256;sc.height=64;const sx=sc.getContext("2d");
+  const sg=sx.createRadialGradient(128,32,4,128,32,120);sg.addColorStop(0,"rgba(0,0,0,.55)");sg.addColorStop(1,"rgba(0,0,0,0)");sx.fillStyle=sg;sx.fillRect(0,0,256,64);
+  const sh=new THREE.Mesh(new THREE.PlaneGeometry(3.2,.8),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));
+  sh.rotation.x=-Math.PI/2.4;sh.position.set(0,-3.95,.1);g.add(sh);
+
+  /* gyroscope rings */
+  const rings=new THREE.Group();g.add(rings);
+  [[2.55,.028,A,0],[2.85,.02,B,1],[3.15,.014,A,2]].forEach(([r,t,c,i])=>{
+    const m=new THREE.Mesh(new THREE.TorusGeometry(r,t,16,160),metal(c,{emissive:c,emissiveIntensity:.5}));
+    m.rotation.set(1.1+i*.5,i*.9,i*.4);m.userData.s=[.004+i*.0015,.006-i*.001];rings.add(m)});
+  rings.position.y=.3;
+
+  /* floating 3D glyphs + big name */
+  const orbit=[];let big=null;
+  new FontLoader().load("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/fonts/helvetiker_bold.typeface.json",font=>{
+    const mk=(txt,size,depth)=>{const t=new TextGeometry(txt,{font,size,height:depth,curveSegments:6,bevelEnabled:true,bevelThickness:size*.06,bevelSize:size*.035,bevelSegments:3});t.center();return t};
+    big=new THREE.Mesh(mk("SHRIHAN",.82,.35),metal(A,{metalness:.85,roughness:.22,emissive:A,emissiveIntensity:.18}));
+    big.position.set(0,3.5,-2.4);g.add(big);
+    [["Py",2.7,.1,.0,.7],["</>",2.9,-1.3,.9,-.6],["{ }",2.6,1.5,2.2,.9],["AI",3,-.2,3.6,-.8],["HTML",2.8,.9,5,.55]].forEach(([t,r,y,ph,sp],i)=>{
+      const m=new THREE.Mesh(mk(t,.34,.14),metal(i%2?B:A,{emissive:i%2?B:A,emissiveIntensity:.25}));
+      m.userData={r,y,ph,sp};g.add(m);orbit.push(m)});
+    recolor();
+  },undefined,()=>{});
+
+  /* spheres */
+  const spheres=[[-2.2,-2.3,1.3,.22],[2.3,-2.8,1.1,.3],[2.1,2.4,.8,.18]].map(([x,y,z,r],i)=>{
+    const m=new THREE.Mesh(new THREE.SphereGeometry(r,32,32),metal(i%2?B:A,{roughness:.12}));m.position.set(x,y,z);m.userData.y0=y;m.userData.ph=i*2;g.add(m);return m});
+
+  function recolor(){
+    A=css("--accent");B=css("--accent2");
+    const light=getComputedStyle(root).colorScheme.includes("light");
+    rings.children.forEach((m,i)=>{const c=i%2?B:A;m.material.color.copy(c);m.material.emissive.copy(c)});
+    orbit.forEach((m,i)=>{const c=i%2?B:A;m.material.color.copy(c);m.material.emissive.copy(c)});
+    spheres.forEach((m,i)=>m.material.color.copy(i%2?B:A));
+    if(big){big.material.color.copy(A);big.material.emissive.copy(A)}
+    key.intensity=light?2.6:2.2;
+  }
+  new MutationObserver(recolor).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+  matchMedia("(prefers-color-scheme: light)").addEventListener("change",recolor);
+  recolor();
+
+  function size(){const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  new ResizeObserver(size).observe(box);size();
+
+  let tx=0,ty=0,ax=0,ay=0,vis=true;
+  const fine=matchMedia("(pointer: fine)").matches;
+  if(fine)addEventListener("pointermove",e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(box);
+  const clock=new THREE.Clock();
+  function frame(){
+    const t=clock.getElapsedTime();
+    if(!fine){tx=Math.sin(t*.6)*.8;ty=Math.sin(t*.4)*.3}
+    ax+=((tx*.55)-ax)*.06;ay+=((ty*.22)-ay)*.06;
+    g.rotation.y=ax;g.rotation.x=ay;
+    rings.rotation.y+=.003;rings.children.forEach(m=>{m.rotation.x+=m.userData.s[0];m.rotation.z+=m.userData.s[1]});
+    orbit.forEach(m=>{const u=m.userData,a=t*u.sp*.55+u.ph;m.position.set(Math.sin(a)*u.r,u.y+Math.sin(a*1.3)*.25,Math.cos(a)*u.r*.75);m.rotation.y=Math.sin(a)*.35});
+    spheres.forEach(m=>{m.position.y=m.userData.y0+Math.sin(t+m.userData.ph)*.2});
+    if(big)big.position.x=Math.sin(t*.4)*.12;
+    disc.rotation.z=t*.05;
+    R.render(scene,cam);
+  }
+  if(reduce){setTimeout(frame,400)}
+  else{const loop=()=>{if(vis&&!document.hidden)frame();requestAnimationFrame(loop)};loop()}
+}catch(err){console.warn("Hero 3D unavailable",err)}
 </script>
 </body>
 </html>
