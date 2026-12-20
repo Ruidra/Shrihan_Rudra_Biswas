@@ -72,7 +72,7 @@ h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;back
 .hero-visual{perspective:1000px}
 .portrait{position:relative;aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .15s ease-out;will-change:transform}
 .portrait .frame{position:absolute;inset:0;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(90,176,255,.18);background:var(--bg2);transform:translateZ(0)}
-.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
 .portrait .glow{position:absolute;inset:-14px;border-radius:36px;background:var(--grad);filter:blur(34px);opacity:.28;transform:translateZ(-60px)}
 .chip{position:absolute;padding:8px 14px;border-radius:12px;font-weight:700;font-size:.85rem;background:rgba(10,18,34,.8);border:1px solid var(--line);backdrop-filter:blur(8px);animation:bob 5s ease-in-out infinite}
 .chip.c1{top:8%;left:-16%;transform:translateZ(90px);color:var(--a)}
@@ -107,11 +107,13 @@ h2{font-size:clamp(1.9rem,4.5vw,3rem);margin:8px 0 34px;letter-spacing:-.02em}
 .filters{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap;align-items:center}
 .filters button{font:inherit;font-size:.9rem;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;transition:.2s}
 .filters button.on{background:var(--grad);color:#06101f;border:0;font-weight:700}
-.arrows{margin-left:auto;display:flex;gap:8px}
+.arrows{display:none}
 .arrows button{width:42px;padding:8px 0}
-.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 8px 40px;perspective:1200px;scrollbar-width:none}
+.track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:30px 0 40px;perspective:1200px}
+@media(max-width:960px){.track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.track{grid-template-columns:minmax(0,1fr)}}
 .track::-webkit-scrollbar{display:none}
-.proj{flex:0 0 min(340px,82%);scroll-snap-align:center;overflow:hidden;display:flex;flex-direction:column}
+.proj{overflow:hidden;display:flex;flex-direction:column}
 .proj .shot{aspect-ratio:16/10;background:var(--bg2);overflow:hidden;transform:translateZ(30px)}
 .proj .shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .proj:hover .shot img{transform:scale(1.08)}
