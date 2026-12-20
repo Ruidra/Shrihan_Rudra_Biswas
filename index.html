@@ -10,8 +10,12 @@
 <meta property="og:title" content="Shrihan Rudra Biswas">
 <meta property="og:description" content="Student and vibe coder from Barguna, Bangladesh. Python, HTML, web apps and tools.">
 <meta property="og:type" content="profile">
+<meta property="og:url" content="https://ruidra.github.io/Shrihan_Rudra_Biswas/">
+<meta property="og:image:alt" content="Portrait of Shrihan Rudra Biswas">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://ruidra.github.io/Shrihan_Rudra_Biswas/me.jpg">
 <link rel="canonical" href="https://ruidra.github.io/Shrihan_Rudra_Biswas/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234da3ff'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='700' text-anchor='middle' fill='%2304101f'%3ESRB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -63,6 +67,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .seg button,.tbtn{font:500 13px/1 var(--font-body);background:transparent;color:var(--muted);border:0;padding:9px 13px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .tbtn{border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:9px 13px}
+.tbtn-icon{display:grid;place-items:center;color:var(--ink);padding:8px 10px;line-height:0}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center;padding-block:64px 72px}
@@ -118,8 +123,6 @@ html[data-lang="bn"] .tl h4{font-family:"Hind Siliguri",sans-serif}
 .sk{padding:20px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
 .sk b{display:block;font:600 1.15rem/1.2 var(--font-head);margin-bottom:6px}
 .sk p{font-size:14.5px}
-.meter{height:5px;border-radius:9px;background:var(--line);margin-top:14px;overflow:hidden}
-.meter i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
 .can{margin:22px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
 .can li{padding:10px 16px;border-radius:999px;border:1px solid var(--line);font-size:14.5px;color:var(--muted);background:var(--bg2)}
 
@@ -184,25 +187,12 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:13.5px;display:flex;flex
 /* ---------- 3D layer ---------- */
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .portrait{width:min(100%,400px);perspective:1200px;justify-self:center}
-.stage{position:relative;transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform;animation:float 7s ease-in-out infinite}
-.stage.live{animation:none}
-@keyframes float{50%{transform:translateY(-10px) rotateY(3deg)}}
-.disc{position:absolute;left:4%;right:4%;top:22%;aspect-ratio:1;border-radius:50%;transform:translateZ(-70px);
-  background:conic-gradient(from 200deg,var(--accent),#7b5cff,var(--accent2),var(--accent));opacity:.85;filter:saturate(1.1)}
-.disc::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--accent) 60%,transparent);animation:spin 40s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.bigtxt{position:absolute;left:50%;top:2%;transform:translate(-50%,0) translateZ(-30px);font:700 clamp(4rem,9vw,7.2rem)/1 var(--font-head);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ink) 38%,transparent);white-space:nowrap;pointer-events:none;user-select:none}
-.cut{position:relative;display:block;width:100%;height:auto;transform:translateZ(50px);
-  -webkit-mask-image:linear-gradient(#000 84%,transparent 100%);mask-image:linear-gradient(#000 84%,transparent 100%);
-  filter:drop-shadow(0 24px 30px rgba(0,0,0,.4))}
-.stage .chip{z-index:2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:color-mix(in srgb,var(--surface) 80%,transparent)}
 .chip.a{left:-6%;top:30%;transform:translateZ(110px)}
 .chip.b{right:-4%;bottom:26%;transform:translateZ(90px)}
 .chip.c{left:2%;bottom:10%;transform:translateZ(130px)}
 [data-tilt]{transform-style:preserve-3d;transition:transform .18s ease-out,border-color .15s;will-change:transform}
-@media (max-width:900px){.portrait{width:min(78%,360px);margin-left:0;justify-self:center}.bigtxt{font-size:clamp(3rem,15vw,5rem)}}
+@media (max-width:900px){.portrait{width:min(78%,360px);margin-left:0;justify-self:center}}
 @media (max-width:520px){.chip.a{left:-2%}.chip.b{right:-2%}}
-@media (prefers-reduced-motion:reduce){.stage{animation:none}.disc::after{animation:none}}
 
 /* ---------- hero 3D stage (v2) ---------- */
 .portrait{position:relative;width:min(100%,470px);height:clamp(540px,76vh,700px);perspective:none;justify-self:center}
@@ -237,7 +227,7 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:13.5px;display:flex;flex
         <button type="button" id="l-en" aria-pressed="true">EN</button>
         <button type="button" id="l-bn" aria-pressed="false">বাংলা</button>
       </div>
-      <button type="button" class="tbtn" id="theme" aria-label="Switch light or dark theme">◐</button>
+      <button type="button" class="tbtn tbtn-icon" id="theme" aria-label="Switch light or dark theme" title="Light / dark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg></button>
     </div>
   </div>
 </header>
@@ -374,12 +364,10 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:13.5px;display:flex;flex
       <p class="lede"><span lang="en">Have an idea, a question or a project? Send me a message.</span><span lang="bn">কোনো আইডিয়া, প্রশ্ন বা প্রজেক্ট আছে? আমাকে মেসেজ দিন।</span></p>
       <div class="where">
         <div><small><span lang="en">Location</span><span lang="bn">ঠিকানা</span></small><span lang="en">Barguna Sadar, Barguna, Bangladesh</span><span lang="bn">বরগুনা সদর, বরগুনা, বাংলাদেশ</span></div>
-        <div><small><span lang="en">Best way to reach me</span><span lang="bn">সবচেয়ে সহজ উপায়</span></small><span lang="en">Email, WhatsApp or Telegram</span><span lang="bn">ইমেইল, হোয়াটসঅ্যাপ বা টেলিগ্রাম</span></div>
+        <div><small><span lang="en">Best way to reach me</span><span lang="bn">সবচেয়ে সহজ উপায়</span></small><span lang="en">Email or Telegram</span><span lang="bn">ইমেইল বা টেলিগ্রাম</span></div>
       </div>
       <div class="tiles">
         <a class="tile" href="mailto:shrihanrudrabiswas@gmail.com"><span class="ic">@</span><div><b><span lang="en">Email</span><span lang="bn">ইমেইল</span></b><span>shrihanrudrabiswas@gmail.com</span></div></a>
-        <a class="tile" href="https://wa.me/8801779990701" target="_blank" rel="noopener"><span class="ic">W</span><div><b>WhatsApp</b><span>+880 1779-990701</span></div></a>
-        <a class="tile" href="tel:+8801779990701"><span class="ic">☎</span><div><b><span lang="en">Phone</span><span lang="bn">ফোন</span></b><span>01779-990701</span></div></a>
         <a class="tile" href="https://t.me/SHRIHAN_RUDRA_BISWAS" target="_blank" rel="noopener"><span class="ic">T</span><div><b>Telegram</b><span>@SHRIHAN_RUDRA_BISWAS</span></div></a>
         <a class="tile" href="https://www.instagram.com/shrihan_rudra_biswas/" target="_blank" rel="noopener"><span class="ic">I</span><div><b>Instagram</b><span>@shrihan_rudra_biswas</span></div></a>
         <a class="tile" href="https://www.facebook.com/profile.php?id=61589290351002" target="_blank" rel="noopener"><span class="ic">f</span><div><b>Facebook</b><span>Shrihan Rudra Biswas</span></div></a>
@@ -491,7 +479,7 @@ try{
   function recolor(){
     accent=cssColor("--accent");accent2=cssColor("--accent2");
     const light=getComputedStyle(root).colorScheme.includes("light");
-    things.forEach((m,i)=>{const a=i%2?accent2:accent;m.material.color.copy(m.material.wireframe?a:a)});
+    things.forEach((m,i)=>m.material.color.copy(i%2?accent2:accent));
     pm.color.copy(accent2);pm.opacity=light?.9:.75;
     scene.children.forEach(c=>{if(c.isAmbientLight)c.intensity=light?.9:.55});
   }
@@ -529,8 +517,6 @@ try{
 </script>
 <script type="module">
 import * as THREE from "three";
-import {FontLoader} from "three/addons/loaders/FontLoader.js";
-import {TextGeometry} from "three/addons/geometries/TextGeometry.js";
 const root=document.documentElement,box=document.getElementById("portrait"),cv=document.getElementById("h3d");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 try{
@@ -561,7 +547,8 @@ try{
   const H=7.5,Wd=H*445/1259;
   const tex=new THREE.TextureLoader().load("me-full.webp",()=>{R.render(scene,cam);box.classList.add("gl-on")});
   tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
-  const fig=new THREE.Mesh(new THREE.PlaneGeometry(Wd,H),new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.4}));
+  // opaque pass + alpha cutout, so nothing behind the figure shows through its body
+  const fig=new THREE.Mesh(new THREE.PlaneGeometry(Wd,H),new THREE.MeshBasicMaterial({map:tex,alphaTest:.5}));
   fig.position.set(0,-.2,0);g.add(fig);
   /* soft contact shadow */
   const sc=document.createElement("canvas");sc.width=256;sc.height=64;const sx=sc.getContext("2d");
@@ -574,19 +561,13 @@ try{
   [[2.55,.028,A,0],[2.85,.02,B,1],[3.15,.014,A,2]].forEach(([r,t,c,i])=>{
     const m=new THREE.Mesh(new THREE.TorusGeometry(r,t,16,160),metal(c,{emissive:c,emissiveIntensity:.5}));
     m.rotation.set(1.1+i*.5,i*.9,i*.4);m.userData.s=[.004+i*.0015,.006-i*.001];rings.add(m)});
-  rings.position.y=.3;
+  rings.position.set(0,.3,-5);   // a ring whose plane holds the z-axis reaches its full radius (3.15) toward the camera; -5 keeps it behind the figure at z=0
 
-  /* floating 3D glyphs + big name */
-  const orbit=[];let big=null;
-  new FontLoader().load("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/fonts/helvetiker_bold.typeface.json",font=>{
-    const mk=(txt,size,depth)=>{const t=new TextGeometry(txt,{font,size,height:depth,curveSegments:6,bevelEnabled:true,bevelThickness:size*.06,bevelSize:size*.035,bevelSegments:3});t.center();return t};
-    big=new THREE.Mesh(mk("SHRIHAN",.82,.35),metal(A,{metalness:.85,roughness:.22,emissive:A,emissiveIntensity:.18}));
-    big.position.set(0,3.5,-2.4);g.add(big);
-    [["Py",2.7,.1,.0,.7],["</>",2.9,-1.3,.9,-.6],["{ }",2.6,1.5,2.2,.9],["AI",3,-.2,3.6,-.8],["HTML",2.8,.9,5,.55]].forEach(([t,r,y,ph,sp],i)=>{
-      const m=new THREE.Mesh(mk(t,.34,.14),metal(i%2?B:A,{emissive:i%2?B:A,emissiveIntensity:.25}));
-      m.userData={r,y,ph,sp};g.add(m);orbit.push(m)});
-    recolor();
-  },undefined,()=>{});
+  /* orbiting tokens: kept behind the figure (z<0) so they frame it, never cross it */
+  const orbit=[];
+  [[2.5,-.2,.7,.55],[2.8,-1.4,2.4,.42],[2.4,1.5,4.4,.36],[2.7,-2.6,5.6,.3]].forEach(([r,y,ph,sp],i)=>{
+    const m=new THREE.Mesh(new THREE.OctahedronGeometry(.2),metal(i%2?B:A,{emissive:i%2?B:A,emissiveIntensity:.3,roughness:.2}));
+    m.userData={r,y,ph,sp};g.add(m);orbit.push(m)});
 
   /* spheres */
   const spheres=[[-2.2,-2.3,1.3,.22],[2.3,-2.8,1.1,.3],[2.1,2.4,.8,.18]].map(([x,y,z,r],i)=>{
@@ -598,7 +579,6 @@ try{
     rings.children.forEach((m,i)=>{const c=i%2?B:A;m.material.color.copy(c);m.material.emissive.copy(c)});
     orbit.forEach((m,i)=>{const c=i%2?B:A;m.material.color.copy(c);m.material.emissive.copy(c)});
     spheres.forEach((m,i)=>m.material.color.copy(i%2?B:A));
-    if(big){big.material.color.copy(A);big.material.emissive.copy(A)}
     key.intensity=light?2.6:2.2;
   }
   new MutationObserver(recolor).observe(root,{attributes:true,attributeFilter:["data-theme"]});
@@ -619,9 +599,8 @@ try{
     ax+=((tx*.55)-ax)*.06;ay+=((ty*.22)-ay)*.06;
     g.rotation.y=ax;g.rotation.x=ay;
     rings.rotation.y+=.003;rings.children.forEach(m=>{m.rotation.x+=m.userData.s[0];m.rotation.z+=m.userData.s[1]});
-    orbit.forEach(m=>{const u=m.userData,a=t*u.sp*.55+u.ph;m.position.set(Math.sin(a)*u.r,u.y+Math.sin(a*1.3)*.25,Math.cos(a)*u.r*.75);m.rotation.y=Math.sin(a)*.35});
+    orbit.forEach(m=>{const u=m.userData,a=t*u.sp*.55+u.ph;m.position.set(Math.sin(a)*u.r,u.y+Math.sin(a*1.3)*.25,-2.2+Math.cos(a)*.9);m.rotation.y=t*.8});
     spheres.forEach(m=>{m.position.y=m.userData.y0+Math.sin(t+m.userData.ph)*.2});
-    if(big)big.position.x=Math.sin(t*.4)*.12;
     disc.rotation.z=t*.05;
     R.render(scene,cam);
   }
