@@ -225,6 +225,35 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:13.5px;display:flex;flex
 }
 @media (max-width:359px){ .brand span:last-child{display:none} }
 @media (prefers-reduced-motion:reduce){ .scroll-cue .mouse::after{animation:none} }
+
+/* ---- v4: mobile menu, active nav, filters, skill categories, cursor ---- */
+[hidden]{display:none!important}
+.menu-btn{display:none;width:44px;height:40px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--surface);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.menu-btn span{display:block;width:16px;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mnav{position:fixed;top:61px;left:0;right:0;z-index:19;display:grid;gap:4px;padding:10px max(16px,env(safe-area-inset-right,0px)) 18px max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 20px 40px -24px rgba(0,0,0,.5)}
+.mnav a{display:flex;justify-content:space-between;padding:14px 10px;border-radius:12px;border:1px solid transparent;text-decoration:none;font:600 16px/1.2 var(--font-head);color:var(--ink)}
+.mnav a:hover,.mnav a:focus-visible{border-color:var(--line);background:var(--surface)}
+.nav a{position:relative}
+.nav a.on{color:var(--ink)}
+.nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--accent)}
+.mnav a.on{border-color:var(--accent)}
+@media (max-width:900px){.menu-btn{display:inline-flex}}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:-6px 0 22px}
+.chipf{font:600 14px/1 var(--font-body);padding:11px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.chipf:hover{border-color:var(--accent);color:var(--ink)}
+.chipf.on{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.skgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.skcat{padding:22px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);min-width:0}
+.skcat h3{display:flex;align-items:center;gap:12px;font-size:1.08rem;margin-bottom:14px}
+.skcat .can{margin:0}
+.ico{display:inline-grid;place-items:center;min-width:40px;height:32px;padding:0 8px;border-radius:9px;background:var(--glow);color:var(--accent2);font:600 12px/1 var(--font-mono)}
+@media (max-width:700px){.skgrid{grid-template-columns:1fr}}
+.cursor{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:70;opacity:0;transition:width .2s,height .2s,margin .2s,background .2s,border-color .2s,opacity .2s;will-change:transform}
+html.fine-cursor .cursor{opacity:.9}
+.cursor.big{width:38px;height:38px;margin:-19px 0 0 -19px;background:transparent;border:1.5px solid var(--accent);opacity:.8}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -244,10 +273,17 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:13.5px;display:flex;flex
         <button type="button" id="l-en" aria-pressed="true">EN</button>
         <button type="button" id="l-bn" aria-pressed="false">বাংলা</button>
       </div>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
       <button type="button" class="tbtn tbtn-icon" id="theme" aria-label="Switch light or dark theme" title="Light / dark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg></button>
     </div>
   </div>
 </header>
+<nav class="mnav" id="mnav" aria-label="Sections" hidden>
+  <a href="#about"><span lang="en">About</span><span lang="bn">পরিচিতি</span></a>
+  <a href="#skills"><span lang="en">Skills</span><span lang="bn">দক্ষতা</span></a>
+  <a href="#projects"><span lang="en">Projects</span><span lang="bn">প্রজেক্ট</span></a>
+  <a href="#contact"><span lang="en">Contact</span><span lang="bn">যোগাযোগ</span></a>
+</nav>
 
 <main id="top" class="wrap">
   <div class="hero">
@@ -262,6 +298,7 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:13.5px;display:flex;flex
       <div class="cta">
         <a class="btn primary" href="#projects"><span lang="en">See my projects</span><span lang="bn">আমার প্রজেক্ট দেখুন</span></a>
         <a class="btn" href="#contact"><span lang="en">Contact me</span><span lang="bn">যোগাযোগ করুন</span></a>
+        <a class="btn" href="https://github.com/Ruidra" target="_blank" rel="noopener"><span lang="en">View GitHub ↗</span><span lang="bn">GitHub দেখুন ↗</span></a>
       </div>
       <div class="stats">
         <div class="stat"><b>6</b><span lang="en">Projects</span><span lang="bn">প্রজেক্ট</span></div>
@@ -309,53 +346,78 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:13.5px;display:flex;flex
   <section id="skills">
     <div class="sh"><span class="k"><span lang="en">Skills</span><span lang="bn">দক্ষতা</span></span><h2><span lang="en">What I can do</span><span lang="bn">আমি যা পারি</span></h2></div>
     <div class="card c-sk">
-      <div class="skills">
-        <div class="sk"><b>Python</b><p><span lang="en">Scripts, logic and small programs.</span><span lang="bn">স্ক্রিপ্ট, লজিক ও ছোট প্রোগ্রাম।</span></p></div>
-        <div class="sk"><b>HTML</b><p><span lang="en">Web pages and apps that work on phones.</span><span lang="bn">ফোনে ভালো চলে এমন ওয়েব পেজ ও অ্যাপ।</span></p></div>
-        <div class="sk"><b><span lang="en">Vibe coding</span><span lang="bn">ভাইব কোডিং</span></b><p><span lang="en">Turning an idea into a working app with AI tools.</span><span lang="bn">AI টুল দিয়ে আইডিয়াকে কাজের অ্যাপে রূপ দেওয়া।</span></p></div>
+      <div class="skgrid">
+        <div class="skcat">
+          <h3><span class="ico">{ }</span><span lang="en">Programming languages</span><span lang="bn">প্রোগ্রামিং ভাষা</span></h3>
+          <ul class="can"><li>Python</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Kotlin</li></ul>
+        </div>
+        <div class="skcat">
+          <h3><span class="ico">www</span><span lang="en">Web development</span><span lang="bn">ওয়েব ডেভেলপমেন্ট</span></h3>
+          <ul class="can">
+            <li><span lang="en">Responsive pages</span><span lang="bn">ফোনে ভালো চলে এমন পেজ</span></li>
+            <li><span lang="en">Installable apps (PWA)</span><span lang="bn">ইনস্টল করা যায় এমন অ্যাপ (PWA)</span></li>
+            <li><span lang="en">Offline-capable tools</span><span lang="bn">অফলাইনেও চলা টুল</span></li>
+            <li><span lang="en">Bangla and English interfaces</span><span lang="bn">বাংলা ও ইংরেজি ইন্টারফেস</span></li>
+          </ul>
+        </div>
+        <div class="skcat">
+          <h3><span class="ico">APK</span><span lang="en">Android development</span><span lang="bn">অ্যান্ড্রয়েড ডেভেলপমেন্ট</span></h3>
+          <ul class="can">
+            <li><span lang="en">Kotlin app screens</span><span lang="bn">Kotlin দিয়ে অ্যাপ স্ক্রিন</span></li>
+            <li><span lang="en">Chat, calls and voice notes</span><span lang="bn">চ্যাট, কল ও ভয়েস নোট</span></li>
+            <li><span lang="en">AI assistant integration</span><span lang="bn">AI সহকারী যুক্ত করা</span></li>
+          </ul>
+        </div>
+        <div class="skcat">
+          <h3><span class="ico">⚙</span><span lang="en">Tools &amp; technologies</span><span lang="bn">টুল ও প্রযুক্তি</span></h3>
+          <ul class="can">
+            <li>Supabase</li><li>Firebase</li><li>GitHub</li><li>Gemini · Groq · OpenRouter · Ollama</li>
+            <li><span lang="en">AI-assisted development</span><span lang="bn">AI-সহায়তায় ডেভেলপমেন্ট</span></li>
+          </ul>
+        </div>
       </div>
-      <ul class="can">
-        <li><span lang="en">Calculators, planners and trackers</span><span lang="bn">ক্যালকুলেটর, প্ল্যানার ও ট্র্যাকার</span></li>
-        <li><span lang="en">Simple websites and portfolio pages</span><span lang="bn">সহজ ওয়েবসাইট ও পোর্টফোলিও পেজ</span></li>
-        <li><span lang="en">Tools in Bangla and English</span><span lang="bn">বাংলা ও ইংরেজিতে টুল</span></li>
-      </ul>
     </div>
   </section>
 
   <section id="projects">
     <div class="sh"><span class="k"><span lang="en">Projects</span><span lang="bn">প্রজেক্ট</span></span><h2><span lang="en">Things I have built</span><span lang="bn">যা যা বানিয়েছি</span></h2></div>
     <p class="sub"><span lang="en">Tap a demo to try the app yourself. Swipe or use the arrows to see more.</span><span lang="bn">ডেমোতে ট্যাপ করে অ্যাপটা নিজেই চালিয়ে দেখুন। আরও দেখতে সোয়াইপ করুন বা তীর চাপুন।</span></p>
-    <div class="arrows"><button type="button" id="prev" aria-label="Previous projects">←</button><button type="button" id="next" aria-label="Next projects">→</button></div>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" class="chipf on" data-f="all" aria-pressed="true"><span lang="en">All</span><span lang="bn">সব</span></button>
+      <button type="button" class="chipf" data-f="web" aria-pressed="false"><span lang="en">Web apps</span><span lang="bn">ওয়েব অ্যাপ</span></button>
+      <button type="button" class="chipf" data-f="android" aria-pressed="false"><span lang="en">Android</span><span lang="bn">অ্যান্ড্রয়েড</span></button>
+    </div>
+    <div class="arrows" id="arrows"><button type="button" id="prev" aria-label="Previous projects">←</button><button type="button" id="next" aria-label="Next projects">→</button></div>
     <div class="rail" id="rail">
-      <article class="proj">
+      <article class="proj" data-cat="web">
         <a class="phone" href="p/savings/index.html" target="_blank" rel="noopener" aria-label="Open SaveSmart demo"><img src="img/savings.jpg" alt="SaveSmart savings tracker screenshot" loading="lazy" width="430" height="760"></a>
         <h3>SaveSmart</h3>
         <p><span lang="en">A two-year savings tracker in taka (৳) with totals, a progress chart, dark mode and a backup file.</span><span lang="bn">টাকায় (৳) দুই বছরের সঞ্চয় ট্র্যাকার। মোট জমা, অগ্রগতির চার্ট, ডার্ক মোড ও ব্যাকআপ ফাইল আছে।</span></p>
         <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
         <div class="links"><a href="p/savings/index.html" target="_blank" rel="noopener"><span lang="en">Live demo ↗</span><span lang="bn">লাইভ ডেমো ↗</span></a></div>
       </article>
-      <article class="proj">
+      <article class="proj" data-cat="web">
         <a class="phone" href="p/periodic/index.html" target="_blank" rel="noopener" aria-label="Open HSC Periodic Table demo"><img src="img/periodic.jpg" alt="HSC periodic table screenshot" loading="lazy" width="430" height="760"></a>
         <h3><span lang="en">HSC Periodic Table</span><span lang="bn">এইচএসসি পর্যায় সারণি</span></h3>
         <p><span lang="en">An interactive periodic table made for HSC chemistry, in Bangla and English.</span><span lang="bn">এইচএসসি রসায়নের জন্য বাংলা ও ইংরেজিতে ইন্টারেক্টিভ পর্যায় সারণি।</span></p>
         <div class="tags"><span>HTML</span><span>Bangla</span><span>HSC</span></div>
         <div class="links"><a href="p/periodic/index.html" target="_blank" rel="noopener"><span lang="en">Live demo ↗</span><span lang="bn">লাইভ ডেমো ↗</span></a></div>
       </article>
-      <article class="proj">
+      <article class="proj" data-cat="web">
         <a class="phone" href="p/radix/index.html" target="_blank" rel="noopener" aria-label="Open Radix Calculator demo"><img src="img/radix.jpg" alt="Radix Calculator screenshot" loading="lazy" width="430" height="760"></a>
         <h3>Radix Calculator</h3>
         <p><span lang="en">Converts numbers between bases 2 to 36 with exact fractions, a history tape and a phone-friendly keypad.</span><span lang="bn">২ থেকে ৩৬ বেসের মধ্যে সংখ্যা রূপান্তর করে। নির্ভুল ভগ্নাংশ, হিস্টরি টেপ ও ফোনের উপযোগী কীপ্যাড আছে।</span></p>
         <div class="tags"><span>HTML</span><span>JavaScript</span><span>BigInt</span></div>
         <div class="links"><a href="p/radix/index.html" target="_blank" rel="noopener"><span lang="en">Live demo ↗</span><span lang="bn">লাইভ ডেমো ↗</span></a></div>
       </article>
-      <article class="proj">
+      <article class="proj" data-cat="web">
         <a class="phone" href="p/bmi/index.html" target="_blank" rel="noopener" aria-label="Open BMI and BMR Calculator demo"><img src="img/bmi.jpg" alt="BMI and BMR calculator screenshot" loading="lazy" width="430" height="760"></a>
         <h3>BMI &amp; BMR Calculator</h3>
         <p><span lang="en">A health calculator that works as an installable app, even offline.</span><span lang="bn">ইনস্টল করা যায় এমন একটি হেলথ ক্যালকুলেটর, অফলাইনেও চলে।</span></p>
         <div class="tags"><span>PWA</span><span>HTML</span><span>JavaScript</span></div>
         <div class="links"><a href="p/bmi/index.html" target="_blank" rel="noopener"><span lang="en">Live demo ↗</span><span lang="bn">লাইভ ডেমো ↗</span></a></div>
       </article>
-      <article class="proj">
+      <article class="proj" data-cat="web">
         <a class="phone" href="p/routine/index.html" target="_blank" rel="noopener" aria-label="Open Tuition Routine demo"><img src="img/routine.jpg" alt="Tuition Routine planner screenshot" loading="lazy" width="430" height="760"></a>
         <h3>Tuition Routine</h3>
         <p><span lang="en">A planner for classes, exams, homework, tuition fees and attendance.</span><span lang="bn">ক্লাস, পরীক্ষা, হোমওয়ার্ক, টিউশন ফি ও উপস্থিতির প্ল্যানার।</span></p>
@@ -364,7 +426,7 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:13.5px;display:flex;flex
       </article>
     </div>
 
-    <article class="feat">
+    <article class="feat" data-cat="android">
       <div>
         <span class="badge2"><span lang="en">Biggest project</span><span lang="bn">সবচেয়ে বড় প্রজেক্ট</span></span>
         <h3>S.A.M-CHAT 2.0</h3>
@@ -630,6 +692,50 @@ try{
   if(reduce){setTimeout(frame,400)}
   else{const loop=()=>{if(vis&&!document.hidden)frame();requestAnimationFrame(loop)};loop()}
 }catch(err){console.warn("Hero 3D unavailable",err)}
+</script>
+<script>
+(function(){
+  /* mobile menu */
+  var mb=document.getElementById("menu-btn"),mn=document.getElementById("mnav");
+  function setMenu(open){mn.hidden=!open;mb.setAttribute("aria-expanded",String(open));mb.setAttribute("aria-label",open?"Close menu":"Open menu")}
+  mb.addEventListener("click",function(){setMenu(mn.hidden)});
+  mn.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){setMenu(false)})});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mn.hidden){setMenu(false);mb.focus()}});
+
+  /* active section highlight */
+  var links=[].slice.call(document.querySelectorAll(".nav a,.mnav a"));
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      links.forEach(function(a){var on=a.getAttribute("href")==="#"+e.target.id;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
+    })},{rootMargin:"-45% 0px -50% 0px"});
+    ["about","skills","projects","contact"].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+  }
+
+  /* project filter */
+  var chips=[].slice.call(document.querySelectorAll(".chipf"));
+  chips.forEach(function(b){b.addEventListener("click",function(){
+    var f=b.getAttribute("data-f");
+    chips.forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on))});
+    document.querySelectorAll(".proj[data-cat]").forEach(function(el){el.hidden=!(f==="all"||el.getAttribute("data-cat")===f)});
+    document.querySelector(".feat").hidden=!(f==="all"||f==="android");
+    var rail=document.getElementById("rail");rail.hidden=(f==="android");rail.scrollLeft=0;
+    document.getElementById("arrows").hidden=(f==="android");
+  })});
+
+  /* desktop-only cursor ring (skipped for touch and reduced motion) */
+  if(matchMedia("(pointer: fine)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    var c=document.createElement("div");c.className="cursor";c.setAttribute("aria-hidden","true");document.body.appendChild(c);
+    document.documentElement.classList.add("fine-cursor");
+    var raf=0,x=0,y=0;
+    window.addEventListener("pointermove",function(e){
+      x=e.clientX;y=e.clientY;
+      if(!raf)raf=requestAnimationFrame(function(){c.style.transform="translate("+x+"px,"+y+"px)";raf=0});
+      var t=e.target.closest&&e.target.closest("a,button,.proj,.tile,.card,.chipf");
+      c.classList.toggle("big",!!t);
+    },{passive:true});
+  }
+})();
 </script>
 </body>
 </html>
