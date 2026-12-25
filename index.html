@@ -6,545 +6,817 @@
 <title>Shrihan Rudra Biswas | Student and Vibe Coder, Barguna</title>
 <meta name="description" content="Shrihan Rudra Biswas - Student and vibe coder from Barguna, Bangladesh. Python, HTML, web apps and tools. Portfolio, projects and contact.">
 <meta name="theme-color" content="#070d17">
-<meta name="author" content="Shrihan Rudra Biswas">
-<meta property="og:url" content="https://ruidra.github.io/Shrihan_Rudra_Biswas/">
-<meta property="og:image:alt" content="Portrait of Shrihan Rudra Biswas">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shrihan Rudra Biswas","alternateName":"শ্রীহান রুদ্র বিশ্বাস","url":"https://ruidra.github.io/Shrihan_Rudra_Biswas/","image":"https://ruidra.github.io/Shrihan_Rudra_Biswas/me.jpg","jobTitle":"Student and vibe coder","address":{"@type":"PostalAddress","addressLocality":"Barguna Sadar","addressRegion":"Barguna","addressCountry":"BD"},"alumniOf":"Barguna Government College","knowsAbout":["Python","HTML","JavaScript","Kotlin","Three.js","Web development"],"sameAs":["https://www.instagram.com/shrihan_rudra_biswas/","https://www.facebook.com/profile.php?id=61589290351002","https://www.threads.com/@shrihan_rudra_biswas","https://t.me/SHRIHAN_RUDRA_BISWAS","https://github.com/Ruidra"]}</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234da3ff'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='700' text-anchor='middle' fill='%2304101f'%3ESRB%3C/text%3E%3C/svg%3E">
-<link rel="canonical" href="https://ruidra.github.io/Shrihan_Rudra_Biswas/">
-<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070d17'/%3E%3Ctext x='32' y='42' font-size='26' font-family='Arial,sans-serif' font-weight='800' text-anchor='middle' fill='%235eead4'%3ESRB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap">
 <meta property="og:title" content="Shrihan Rudra Biswas">
 <meta property="og:description" content="Student and vibe coder from Barguna, Bangladesh. Python, HTML, web apps and tools.">
 <meta property="og:image" content="https://ruidra.github.io/Shrihan_Rudra_Biswas/me.jpg">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://ruidra.github.io/Shrihan_Rudra_Biswas/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@media(max-width:560px){.logo span{display:none}nav{gap:8px;padding:10px 12px}.lang button{padding:5px 8px}}
 :root{
-  --bg:#070d17; --bg2:#0c1626; --card:rgba(18,30,52,.55); --line:rgba(120,170,255,.16);
-  --text:#e8f0ff; --muted:#94a6c4; --a:#5ab0ff; --b:#9a7bff; --c:#2de2c4;
-  --grad:linear-gradient(120deg,var(--a),var(--b) 55%,var(--c));
+  --bg:#070d17; --bg2:#0c1626; --card:rgba(255,255,255,.04); --line:rgba(255,255,255,.09);
+  --text:#e8eef8; --muted:#8fa0b8; --accent:#5eead4; --accent2:#818cf8; --warm:#fbbf24;
+  --radius:20px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Space Grotesk","Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
-body.bn{font-family:"Hind Siliguri","Space Grotesk",system-ui,sans-serif}
-#bg{position:fixed;inset:0;z-index:0;width:100%;height:100%;display:block}
-#aurora{position:fixed;inset:0;z-index:-1;width:100%;height:100%;opacity:.5;pointer-events:none}
-.fallback-bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 600px at 70% 20%,rgba(90,176,255,.18),transparent 60%),radial-gradient(800px 600px at 10% 80%,rgba(154,123,255,.16),transparent 60%),var(--bg)}
-main,header,footer{position:relative;z-index:1}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali","Hind Siliguri",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;
+}
+body.bn{font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-/* language switching */
-[data-l=bn]{display:none}
-body.bn [data-l=en]{display:none}
-body.bn [data-l=bn]{display:inline}
-body.bn div[data-l=bn],body.bn p[data-l=bn]{display:block}
+section{padding:110px 0;position:relative}
+.eyebrow{color:var(--accent);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4.5vw,3.1rem);margin:10px 0 18px}
+.lead{color:var(--muted);max-width:640px;font-size:1.05rem}
+.grad{background:linear-gradient(120deg,var(--accent),var(--accent2) 60%,var(--warm));-webkit-background-clip:text;background-clip:text;color:transparent}
+
 /* nav */
-nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;width:min(1060px,calc(100% - 24px));
-  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;
-  background:rgba(10,18,34,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:18px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700}
-.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--grad);color:#06101f;font-size:.8rem}
-.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0}
-.links::-webkit-scrollbar{display:none}
-.links a{white-space:nowrap}
-.links a.act{color:var(--text);background:rgba(120,170,255,.14)}
-.links a{padding:7px 12px;border-radius:10px;font-size:.92rem;color:var(--muted);transition:.2s}
-.links a:hover{color:var(--text);background:rgba(120,170,255,.1)}
-.lang{display:flex;background:rgba(120,170,255,.1);border-radius:10px;padding:3px}
-.lang button{border:0;background:none;color:var(--muted);font:inherit;font-size:.82rem;padding:5px 11px;border-radius:8px;cursor:pointer}
-.lang button.on{background:var(--grad);color:#06101f;font-weight:700}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(7,13,23,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-weight:800;font-size:1.15rem;letter-spacing:.02em}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:26px;font-size:.92rem;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.right{display:flex;align-items:center;gap:14px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);padding:7px 14px;cursor:pointer;font:inherit;font-size:.85rem}
+.lang button.on{background:var(--accent);color:#04201b;font-weight:700}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:6px 10px;cursor:pointer}
 
 /* hero */
-.hero{min-height:100svh;display:grid;align-items:center;padding:110px 0 60px}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-visual{order:-1;max-width:300px;margin:0 auto}}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-size:.85rem;color:var(--muted);background:var(--card)}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);animation:pulse 1.8s infinite}
-@keyframes pulse{50%{opacity:.35}}
-h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.05;margin:18px 0 12px;letter-spacing:-.02em}
-h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.role{font-size:1.25rem;color:var(--a);font-weight:500}
-.role span{color:var(--muted);margin:0 6px}
-.typed{margin-top:10px;font:500 1.05rem var(--font-mono);color:var(--c);min-height:1.6em}
-.caret{display:inline-block;width:2px;height:1.1em;background:var(--c);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.lead{margin:18px 0 26px;color:var(--muted);max-width:560px}
+#hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px}
+#stage{position:absolute;inset:0;z-index:0;pointer-events:none}
+#stage canvas{width:100%;height:100%;display:block}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);margin:16px 0 14px}
+.hero .role{font-size:1.2rem;color:var(--muted);margin-bottom:10px}
+.hero .loc{color:var(--muted);font-size:.95rem;margin-bottom:26px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.chip{border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:999px;font-size:.88rem;color:var(--muted);backdrop-filter:blur(6px)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{padding:12px 22px;border-radius:14px;font-weight:600;border:1px solid var(--line);background:var(--card);transition:transform .2s,box-shadow .2s;display:inline-block}
-.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(90,176,255,.2)}
-.btn.p{background:var(--grad);color:#06101f;border:0}
-.stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.stat{padding:14px 20px;border:1px solid var(--line);border-radius:16px;background:var(--card);backdrop-filter:blur(10px);min-width:110px}
-.stat b{display:block;font-size:1.8rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat small{color:var(--muted)}
-/* 3D portrait */
-.hero-visual{perspective:1000px;width:100%}
-.portrait{position:relative;width:100%;aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .15s ease-out;will-change:transform}
-.portrait .frame{position:absolute;inset:0;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(90,176,255,.18);background:var(--bg2);transform:translateZ(0)}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
-.portrait .glow{position:absolute;inset:-14px;border-radius:36px;background:var(--grad);filter:blur(34px);opacity:.28;transform:translateZ(-60px)}
-.chip{position:absolute;padding:8px 14px;border-radius:12px;font-weight:700;font-size:.85rem;background:rgba(10,18,34,.8);border:1px solid var(--line);backdrop-filter:blur(8px);animation:bob 5s ease-in-out infinite}
-.chip.c1{top:8%;left:-16%;transform:translateZ(90px);color:var(--a)}
-.chip.c2{top:44%;right:-14%;transform:translateZ(120px);color:var(--c);animation-delay:-1.5s}
-.chip.c3{bottom:8%;left:-8%;transform:translateZ(100px);color:var(--b);animation-delay:-3s}
-@keyframes bob{50%{margin-top:-10px}}
-@media(max-width:860px){.chip.c1{left:2%}.chip.c2{right:2%}.chip.c3{left:2%}}
-.scroll{margin-top:38px;color:var(--muted);font-size:.85rem}
-/* sections */
-section{padding:90px 0}
-.tag{color:var(--a);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
-h2{font-size:clamp(1.9rem,4.5vw,3rem);margin:8px 0 34px;letter-spacing:-.02em}
-.tilt{transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;will-change:transform;background:var(--card);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.tilt:hover{box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 40px rgba(90,176,255,.12)}
-.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
-@media(max-width:860px){.about-grid{grid-template-columns:1fr}}
-.pad{padding:26px}
-.pad h3{margin-bottom:10px;font-size:1.25rem}
-.pad p{color:var(--muted);margin-bottom:12px}
-.timeline{list-style:none;border-left:2px solid var(--line);margin-left:6px;padding-left:20px}
-.timeline li{position:relative;margin-bottom:18px}
-.timeline li:before{content:"";position:absolute;left:-27px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--a);box-shadow:0 0 14px var(--a)}
-.timeline small{color:var(--c);font-weight:600}
-.timeline h4{font-size:1.02rem}
-.timeline p{font-size:.9rem;margin:2px 0 0}
-.now{font-size:.7rem;background:var(--grad);color:#06101f;padding:2px 8px;border-radius:8px;margin-left:6px;font-weight:700}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.skills .ico{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--grad);color:#06101f;font-weight:700;font-size:.8rem;margin-bottom:14px;transform:translateZ(40px)}
-.skills ul{list-style:none}
-.skills li{padding:5px 0;color:var(--muted);font-size:.95rem}
-.skills li:before{content:"▹ ";color:var(--a)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:14px;font-weight:600;border:1px solid var(--line);transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#04111c;border:0}
+.btn.ghost{background:var(--card)}
+.stats{display:flex;gap:34px;margin-top:40px;flex-wrap:wrap}
+.stat b{display:block;font-size:2rem;color:var(--text)}
+.stat span{color:var(--muted);font-size:.85rem}
+
+/* 3D portrait card */
+.tilt-wrap{perspective:1200px;justify-self:center;width:min(380px,86vw)}
+.tilt{position:relative;border-radius:28px;transform-style:preserve-3d;transition:transform .15s ease-out;will-change:transform}
+.tilt .photo{border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(94,234,212,.35);aspect-ratio:4/5;background:var(--bg2)}
+.tilt .photo img{width:100%;height:100%;object-fit:cover}
+.tilt .float{position:absolute;transform:translateZ(60px);background:rgba(7,13,23,.8);border:1px solid var(--line);backdrop-filter:blur(10px);border-radius:16px;padding:12px 16px;font-size:.85rem}
+.tilt .f1{left:-24px;bottom:40px}
+.tilt .f2{right:-18px;top:30px;color:var(--warm)}
+.tilt .glare{position:absolute;inset:0;border-radius:28px;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.18),transparent 55%);pointer-events:none;transform:translateZ(1px)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:50px}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;backdrop-filter:blur(8px);transition:transform .35s,border-color .35s}
+.glass:hover{border-color:rgba(94,234,212,.35)}
+.glass p{color:var(--muted)}
+.glass p+p{margin-top:14px}
+.glass .bn-line{font-size:.97rem;color:#aebbd0;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.timeline{display:grid;gap:18px;margin-top:20px}
+.tl{display:flex;gap:18px}
+.tl .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);margin-top:8px;box-shadow:0 0 0 5px rgba(94,234,212,.15);flex:none}
+.tl .yr{color:var(--accent);font-weight:700;font-size:.9rem}
+.tl h4{font-size:1.05rem;margin:2px 0}
+.tl p{color:var(--muted);font-size:.93rem}
+.now{display:inline-block;margin-left:8px;font-size:.7rem;background:var(--warm);color:#1a1200;padding:2px 8px;border-radius:999px;font-weight:700;vertical-align:middle}
+
+/* skills */
+#skills{background:linear-gradient(180deg,transparent,rgba(12,22,38,.7),transparent)}
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:50px}
+.skill{padding:26px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .4s,border-color .3s}
+.skill:hover{border-color:rgba(129,140,248,.5)}
+.skill .ico{font-size:1.6rem;margin-bottom:12px}
+.skill h3{font-size:1.05rem;margin-bottom:12px}
+.skill ul{list-style:none;color:var(--muted);font-size:.92rem}
+.skill li{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.skill li:last-child{border:0}
+.bn-sub{display:block;color:#7d8ca3;font-size:.82rem}
+.tools{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+
 /* projects */
-.filters{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap;align-items:center}
-.filters button{font:inherit;font-size:.9rem;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;transition:.2s}
-.filters button.on{background:var(--grad);color:#06101f;border:0;font-weight:700}
-.arrows{display:none}
-.arrows button{width:42px;padding:8px 0}
-.track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:30px 0 40px;perspective:1200px}
-@media(max-width:960px){.track{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.track{grid-template-columns:minmax(0,1fr)}}
-.track::-webkit-scrollbar{display:none}
-.proj{overflow:hidden;display:flex;flex-direction:column}
-.proj .shot{aspect-ratio:16/10;background:var(--bg2);overflow:hidden;transform:translateZ(30px)}
-.proj .shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.proj:hover .shot img{transform:scale(1.08)}
-.proj .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.proj h3{font-size:1.2rem}
-.proj p{color:var(--muted);font-size:.92rem;flex:1}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.filters button{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:8px 16px;border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem}
+.filters button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transform-style:preserve-3d;transition:transform .35s ease-out,border-color .3s,box-shadow .3s}
+.proj:hover{border-color:rgba(94,234,212,.35);box-shadow:0 30px 60px -25px rgba(94,234,212,.25)}
+.proj .thumb{aspect-ratio:16/10;overflow:hidden;background:var(--bg2);position:relative}
+.proj .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.proj:hover .thumb img{transform:scale(1.06)}
+.proj .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.proj h3{font-size:1.15rem}
+.proj p{color:var(--muted);font-size:.93rem;flex:1}
+.bn-desc{color:#7d8ca3;font-size:.85rem}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font-size:.75rem;padding:3px 10px;border-radius:99px;background:rgba(90,176,255,.12);color:var(--a)}
-.plinks{display:flex;gap:14px;font-weight:600;font-size:.9rem}
-.plinks a{color:var(--c)}
-.plinks a:hover{text-decoration:underline}
-.big{background:linear-gradient(160deg,rgba(90,176,255,.14),rgba(154,123,255,.14));}
-.big .shot{display:grid;place-items:center;font-size:3.4rem;font-weight:700;background:linear-gradient(135deg,#0d1d38,#1a1440)}
-.big .shot span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.proj .shot.art{display:grid;place-items:center;background:linear-gradient(135deg,#0d1d38,#14204a 55%,#1a1440);font-size:1.7rem;font-weight:700;text-align:center;padding:12px}
-.proj .shot.art span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.badge{font-size:.72rem;font-weight:700;color:var(--c);letter-spacing:.08em;text-transform:uppercase}
+.tags span{font-size:.75rem;padding:3px 9px;border-radius:7px;background:rgba(129,140,248,.12);color:#c7cdfc}
+.proj-links{display:flex;gap:14px;margin-top:6px;font-size:.9rem;font-weight:600}
+.proj-links a{color:var(--accent)}
+.proj-links a:hover{text-decoration:underline}
+.proj.big{grid-column:span 2}
+.proj.big .thumb{aspect-ratio:auto;min-height:280px}
+.proj.big .row{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.proj.big .body{justify-content:center;padding:34px}
+.hidden{display:none !important}
+
 /* contact */
-.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.contact-grid a{display:flex;align-items:center;gap:14px;padding:18px}
-.contact-grid .i{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--grad);color:#06101f;font-weight:700;flex:none}
-.contact-grid b{display:block}
-.contact-grid small{color:var(--muted);word-break:break-all}
-footer{padding:36px 0 50px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;background:rgba(7,13,23,.7)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
-footer a:hover{color:var(--text)}
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+#contact{background:radial-gradient(ellipse at 50% 0%,rgba(94,234,212,.12),transparent 60%)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
+.c-card{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:transform .25s,border-color .25s}
+.c-card:hover{transform:translateY(-3px);border-color:rgba(94,234,212,.4)}
+.c-card .ci{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(94,234,212,.2),rgba(129,140,248,.2));font-weight:800;flex:none}
+.c-card small{color:var(--muted);display:block;font-size:.8rem}
+.c-card strong{font-size:1rem;word-break:break-all}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:var(--accent)}
+
+/* custom cursor (desktop with a fine pointer only) */
+.cursor-dot,.cursor-ring{display:none}
+@media (hover:hover) and (pointer:fine){
+  html.has-cursor, html.has-cursor *{cursor:none !important}
+  .cursor-dot,.cursor-ring{display:block;position:fixed;top:0;left:0;pointer-events:none;z-index:999;border-radius:50%;transform:translate3d(-100px,-100px,0)}
+  .cursor-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--accent)}
+  .cursor-ring{width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(94,234,212,.55);transition:width .25s,height .25s,margin .25s,background .25s}
+  .cursor-ring.hot{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(94,234,212,.08)}
+}
+.btn{will-change:transform}
+/* copy email */
+.copy-btn{margin-left:auto;background:var(--card);border:1px solid var(--line);color:var(--text);padding:6px 12px;border-radius:10px;font:inherit;font-size:.8rem;cursor:pointer;flex:none}
+.copy-btn:hover{border-color:rgba(94,234,212,.5)}
+.c-card.email{flex-wrap:wrap}
+/* status badges on projects */
+.status{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:999px;align-self:flex-start}
+.status.live{background:rgba(94,234,212,.14);color:var(--accent)}
+.status.src{background:rgba(255,255,255,.06);color:var(--muted)}
+/* smoother filter transitions */
+.proj{transition:opacity .35s ease,transform .35s ease-out,border-color .3s,box-shadow .3s}
+.proj.fx-out{opacity:0;transform:scale(.97)}
+.proj.hidden{display:none !important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+.fallback-3d{position:absolute;inset:0;background:radial-gradient(circle at 70% 40%,rgba(94,234,212,.15),transparent 50%),radial-gradient(circle at 20% 80%,rgba(129,140,248,.15),transparent 50%)}
+
+@media (max-width:980px){
+  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .tilt-wrap{order:-1}
+  .skill-grid{grid-template-columns:1fr 1fr}
+  .proj-grid{grid-template-columns:1fr 1fr}
+  .proj.big{grid-column:span 2}
+  .proj.big .row{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .links{display:none}
+  .menu-btn{display:block}
+  .links.open{display:flex;position:absolute;top:70px;left:0;right:0;flex-direction:column;background:rgba(7,13,23,.96);padding:20px 22px;border-bottom:1px solid var(--line)}
+  section{padding:80px 0}
+  .skill-grid,.proj-grid{grid-template-columns:1fr}
+  .proj.big{grid-column:auto}
+  .tilt .f1{left:-6px}.tilt .f2{right:-6px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  .rv{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<div class="fallback-bg"></div>
-<canvas id="aurora" aria-hidden="true"></canvas>
-<canvas id="bg" aria-hidden="true"></canvas>
 
-<nav>
-  <a class="logo" href="#top"><b>SRB</b><span>Shrihan</span></a>
-  <div class="links">
-    <a href="#about"><span data-l="en">About</span><span data-l="bn">পরিচিতি</span></a>
-    <a href="#skills"><span data-l="en">Skills</span><span data-l="bn">দক্ষতা</span></a>
-    <a href="#projects"><span data-l="en">Projects</span><span data-l="bn">প্রজেক্ট</span></a>
-    <a href="#contact"><span data-l="en">Contact</span><span data-l="bn">যোগাযোগ</span></a>
+<div class="cursor-ring" id="cRing" aria-hidden="true"></div>
+<div class="cursor-dot" id="cDot" aria-hidden="true"></div>
+
+<a href="#about" class="sr-only" style="position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden">Skip to content</a>
+<nav id="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo">SRB<span>.</span></a>
+    <div class="links" id="links">
+      <a href="#about" data-en="About" data-bn="পরিচিতি">About</a>
+      <a href="#skills" data-en="Skills" data-bn="দক্ষতা">Skills</a>
+      <a href="#projects" data-en="Projects" data-bn="প্রজেক্ট">Projects</a>
+      <a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
+    </div>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Language">
+        <button id="lang-en" class="on" data-lang="en">EN</button>
+        <button id="lang-bn" data-lang="bn">বাংলা</button>
+      </div>
+      <button class="menu-btn" id="menu" aria-label="Menu">☰</button>
+    </div>
   </div>
-  <div class="lang"><button id="le" class="on">EN</button><button id="lb">বাংলা</button></div>
 </nav>
 
-<header id="top" class="hero">
+<header id="hero" class="hero" data-top>
+  <div id="stage" aria-hidden="true"><div class="fallback-3d"></div></div>
   <div class="wrap hero-grid">
     <div>
-      <span class="pill"><i></i><span data-l="en">Barguna, Bangladesh</span><span data-l="bn">বরগুনা, বাংলাদেশ</span></span>
-      <h1><span data-l="en">Shrihan <em>Rudra Biswas</em></span><span data-l="bn">শ্রীহান <em>রুদ্র বিশ্বাস</em></span></h1>
-      <div class="role"><span data-l="en">Student</span><span data-l="bn">শিক্ষার্থী</span><span>/</span><span data-l="en">Vibe coder</span><span data-l="bn">ভাইব কোডার</span></div>
-      <div class="typed"><span id="typed"></span><i class="caret"></i></div>
-      <p class="lead">
-        <span data-l="en">I build small web apps and tools with Python, HTML and AI help. I like making things people can use every day, in English and in Bangla.</span>
-        <span data-l="bn">Python, HTML আর AI-এর সাহায্যে ছোট ওয়েব অ্যাপ ও টুল বানাই। ইংরেজি ও বাংলা দুই ভাষাতেই মানুষের রোজকার কাজে লাগে এমন জিনিস বানাতে ভালোবাসি।</span>
-      </p>
+      <div class="eyebrow" data-en="Barguna, Bangladesh" data-bn="বরগুনা, বাংলাদেশ">Barguna, Bangladesh</div>
+      <h1><span class="grad">Shrihan</span><br><span data-en="Rudra Biswas" data-bn="রুদ্র বিশ্বাস">Rudra Biswas</span></h1>
+      <p class="role" data-en="Student · Vibe coder" data-bn="শিক্ষার্থী · ভাইব কোডার">Student · Vibe coder</p>
+      <p class="loc" data-en="I build small web apps and tools with Python, HTML and AI help, in English and in Bangla." data-bn="Python, HTML আর AI-এর সাহায্যে ছোট ওয়েব অ্যাপ ও টুল বানাই। ইংরেজি ও বাংলা দুই ভাষাতেই।">I build small web apps and tools with Python, HTML and AI help, in English and in Bangla.</p>
+      <div class="chips">
+        <span class="chip">Python</span><span class="chip">HTML</span><span class="chip">JavaScript</span><span class="chip">Kotlin</span><span class="chip">AI · Vibe coding</span>
+      </div>
       <div class="btns">
-        <a class="btn p" href="#projects"><span data-l="en">See my projects</span><span data-l="bn">আমার প্রজেক্ট দেখুন</span></a>
-        <a class="btn" href="#contact"><span data-l="en">Contact me</span><span data-l="bn">যোগাযোগ করুন</span></a>
-        <a class="btn" href="https://github.com/Ruidra" target="_blank" rel="noopener"><span data-l="en">View GitHub ↗</span><span data-l="bn">GitHub দেখুন ↗</span></a>
+        <a class="btn pri" href="#projects" data-en="See my projects →" data-bn="আমার প্রজেক্ট দেখুন →">See my projects →</a>
+        <a class="btn ghost" href="#contact" data-en="Contact me" data-bn="যোগাযোগ করুন">Contact me</a>
+        <a class="btn ghost" href="https://github.com/Ruidra" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
       <div class="stats">
-        <div class="stat"><b data-count="9">0</b><small><span data-l="en">Projects</span><span data-l="bn">প্রজেক্ট</span></small></div>
-        <div class="stat"><b data-count="5">0</b><small><span data-l="en">Live demos</span><span data-l="bn">লাইভ ডেমো</span></small></div>
-        <div class="stat"><b data-count="2028">0</b><small>HSC</small></div>
-        <div class="stat"><b data-count="2">0</b><small><span data-l="en">Languages</span><span data-l="bn">ভাষা</span></small></div>
+        <div class="stat"><b data-count="6">0</b><span data-en="Projects" data-bn="প্রজেক্ট">Projects</span></div>
+        <div class="stat"><b data-count="4">0</b><span data-en="Live demos" data-bn="লাইভ ডেমো">Live demos</span></div>
+        <div class="stat"><b data-count="2">0</b><span data-en="Languages" data-bn="ভাষা">Languages</span></div>
       </div>
-      <p class="scroll"><span data-l="en">↓ Scroll to explore</span><span data-l="bn">↓ নিচে স্ক্রল করুন</span></p>
     </div>
-    <div class="hero-visual">
-      <div class="portrait" id="portrait">
-        <div class="glow"></div>
-        <div class="frame"><img src="me-full.webp" alt="Portrait of Shrihan Rudra Biswas wearing glasses and a blue jacket" onerror="this.src='me.jpg'"></div>
-        <span class="chip c1">Python</span>
-        <span class="chip c2">&lt;/&gt; HTML</span>
-        <span class="chip c3">AI Vibe coding</span>
+
+    <div class="tilt-wrap" id="tiltWrap">
+      <div class="tilt" id="tilt">
+        <div class="photo"><img src="https://ruidra.github.io/Shrihan_Rudra_Biswas/me-full.webp" alt="Portrait of Shrihan Rudra Biswas wearing glasses and a blue jacket"></div>
+        <div class="glare" id="glare"></div>
       </div>
     </div>
   </div>
 </header>
 
-<main>
-<section id="about"><div class="wrap">
-  <div class="reveal">
-    <span class="tag"><span data-l="en">About</span><span data-l="bn">পরিচিতি</span></span>
-    <h2><span data-l="en">Learning by building</span><span data-l="bn">বানাতে বানাতে শেখা</span></h2>
-  </div>
-  <div class="about-grid">
-    <div class="tilt pad reveal">
-      <h3><span data-l="en">Hello, I am Shrihan</span><span data-l="bn">হ্যালো, আমি শ্রীহান</span></h3>
-      <p><span data-l="en">I live in Barguna Sadar, Barguna, and I study at Barguna Government College. I passed SSC in 2026 and my HSC exam is in 2028.</span><span data-l="bn">আমি বরগুনা সদরে থাকি এবং বরগুনা সরকারি কলেজে পড়ি। ২০২৬ সালে এসএসসি পাস করেছি, এইচএসসি পরীক্ষা ২০২৮ সালে।</span></p>
-      <p><span data-l="en">I call myself a vibe coder: I describe an idea clearly, build it with AI tools, then test and fix it until it works well. My projects include a savings tracker, a chemistry periodic table for HSC students, calculators and a chat app.</span><span data-l="bn">আমি নিজেকে ভাইব কোডার বলি। আমি আইডিয়াটা পরিষ্কারভাবে লিখি, AI টুল দিয়ে বানাই, তারপর ঠিকঠাক কাজ না করা পর্যন্ত টেস্ট করে ঠিক করি। সঞ্চয় ট্র্যাকার, এইচএসসির রসায়ন পর্যায় সারণি, ক্যালকুলেটর আর একটি চ্যাট অ্যাপ আমার প্রজেক্টের মধ্যে আছে।</span></p>
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow rv" data-en="About" data-bn="পরিচিতি">About</div>
+    <h2 class="rv" data-en="Learning by building" data-bn="বানাতে বানাতে শেখা">Learning by building</h2>
+    <div class="about-grid">
+      <div class="glass rv">
+        <h3 data-en="Hello, I am Shrihan" data-bn="হ্যালো, আমি শ্রীহান">Hello, I am Shrihan</h3>
+        <p data-en="I live in Barguna Sadar and study at Barguna Government College. I passed SSC in 2026, and my HSC exam is in 2028."
+           data-bn="আমি বরগুনা সদরে থাকি এবং বরগুনা সরকারি কলেজে পড়ি। ২০২৬ সালে এসএসসি পাস করেছি, এইচএসসি পরীক্ষা ২০২৮ সালে।">I live in Barguna Sadar and study at Barguna Government College. I passed SSC in 2026, and my HSC exam is in 2028.</p>
+        <p data-en="I call myself a vibe coder: I describe an idea clearly, build it with AI tools, then test and fix it until it works well."
+           data-bn="আমি নিজেকে ভাইব কোডার বলি। আইডিয়াটা পরিষ্কারভাবে লিখি, AI টুল দিয়ে বানাই, তারপর ঠিকঠাক কাজ না করা পর্যন্ত টেস্ট করে ঠিক করি।">I call myself a vibe coder: I describe an idea clearly, build it with AI tools, then test and fix it until it works well.</p>
+      </div>
+      <div class="glass rv">
+        <h3 data-en="Education" data-bn="শিক্ষা">Education</h3>
+        <div class="timeline">
+          <div class="tl"><span class="dot"></span><div>
+            <div class="yr">2026 – 2028</div>
+            <h4><span data-en="HSC, Barguna Government College" data-bn="এইচএসসি, বরগুনা সরকারি কলেজ">HSC, Barguna Government College</span><span class="now" data-en="NOW" data-bn="বর্তমান">NOW</span></h4>
+            <p data-en="First year (Class 11). Final exam in 2028." data-bn="প্রথম বর্ষ (একাদশ শ্রেণি)। চূড়ান্ত পরীক্ষা ২০২৮ সালে।">First year (Class 11). Final exam in 2028.</p>
+          </div></div>
+          <div class="tl"><span class="dot" style="background:var(--accent2);box-shadow:0 0 0 5px rgba(129,140,248,.15)"></span><div>
+            <div class="yr">2026</div>
+            <h4 data-en="SSC passed" data-bn="এসএসসি উত্তীর্ণ">SSC passed</h4>
+            <p data-en="Secondary School Certificate, completed in 2026." data-bn="মাধ্যমিক স্কুল সার্টিফিকেট, ২০২৬ সালে সম্পন্ন।">Secondary School Certificate, completed in 2026.</p>
+          </div></div>
+        </div>
+      </div>
     </div>
-    <div class="tilt pad reveal">
-      <h3><span data-l="en">Education</span><span data-l="bn">শিক্ষা</span></h3>
-      <ol class="timeline">
-        <li><small>2026 – 2028</small>
-          <h4><span data-l="en">HSC, Barguna Government College</span><span data-l="bn">এইচএসসি, বরগুনা সরকারি কলেজ</span><span class="now"><span data-l="en">Now</span><span data-l="bn">বর্তমান</span></span></h4>
-          <p><span data-l="en">First year (Class 11). Final exam in 2028.</span><span data-l="bn">প্রথম বর্ষ (একাদশ শ্রেণি)। চূড়ান্ত পরীক্ষা ২০২৮ সালে।</span></p></li>
-        <li><small>2026</small>
-          <h4><span data-l="en">SSC passed</span><span data-l="bn">এসএসসি উত্তীর্ণ</span></h4>
-          <p><span data-l="en">Secondary School Certificate, completed in 2026.</span><span data-l="bn">মাধ্যমিক স্কুল সার্টিফিকেট, ২০২৬ সালে সম্পন্ন।</span></p></li>
-      </ol>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow rv" data-en="Skills" data-bn="দক্ষতা">Skills</div>
+    <h2 class="rv" data-en="What I can do" data-bn="আমি যা পারি">What I can do</h2>
+    <p class="lead rv" data-en="The tools I reach for, from a quick Python script to a full Android app." data-bn="ছোট Python স্ক্রিপ্ট থেকে পূর্ণাঙ্গ অ্যান্ড্রয়েড অ্যাপ পর্যন্ত—যে টুলগুলো আমি ব্যবহার করি।">The tools I reach for, from a quick Python script to a full Android app.</p>
+    <div class="skill-grid">
+      <div class="skill rv" data-tilt>
+        <div class="ico">{ }</div>
+        <h3 data-en="Programming languages" data-bn="প্রোগ্রামিং ভাষা">Programming languages</h3>
+        <ul><li>Python</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Kotlin</li></ul>
+      </div>
+      <div class="skill rv" data-tilt>
+        <div class="ico">🌐</div>
+        <h3 data-en="Web development" data-bn="ওয়েব ডেভেলপমেন্ট">Web development</h3>
+        <ul>
+          <li data-en="Responsive pages" data-bn="ফোনে ভালো চলে এমন পেজ">Responsive pages</li>
+          <li data-en="Installable apps (PWA)" data-bn="ইনস্টল করা যায় এমন অ্যাপ (PWA)">Installable apps (PWA)</li>
+          <li data-en="Offline-capable tools" data-bn="অফলাইনেও চলা টুল">Offline-capable tools</li>
+          <li data-en="Bangla & English UI" data-bn="বাংলা ও ইংরেজি ইন্টারফেস">Bangla & English UI</li>
+        </ul>
+      </div>
+      <div class="skill rv" data-tilt>
+        <div class="ico">📱</div>
+        <h3 data-en="Android development" data-bn="অ্যান্ড্রয়েড ডেভেলপমেন্ট">Android development</h3>
+        <ul>
+          <li data-en="Kotlin app screens" data-bn="Kotlin দিয়ে অ্যাপ স্ক্রিন">Kotlin app screens</li>
+          <li data-en="Chat, calls and voice notes" data-bn="চ্যাট, কল ও ভয়েস নোট">Chat, calls and voice notes</li>
+          <li data-en="AI assistant integration" data-bn="AI সহকারী যুক্ত করা">AI assistant integration</li>
+        </ul>
+      </div>
+      <div class="skill rv" data-tilt>
+        <div class="ico">⚙️</div>
+        <h3 data-en="Tools & tech" data-bn="টুল ও প্রযুক্তি">Tools & tech</h3>
+        <ul>
+          <li>Supabase · Firebase</li>
+          <li>GitHub</li>
+          <li>Gemini · Groq · OpenRouter · Ollama</li>
+          <li data-en="AI-assisted development" data-bn="AI-সহায়তায় ডেভেলপমেন্ট">AI-assisted development</li>
+        </ul>
+      </div>
     </div>
   </div>
-</div></section>
+</section>
 
-<section id="skills"><div class="wrap">
-  <div class="reveal">
-    <span class="tag"><span data-l="en">Skills</span><span data-l="bn">দক্ষতা</span></span>
-    <h2><span data-l="en">What I can do</span><span data-l="bn">আমি যা পারি</span></h2>
-  </div>
-  <div class="skills">
-    <div class="tilt pad reveal"><div class="ico">{ }</div><h3><span data-l="en">Programming languages</span><span data-l="bn">প্রোগ্রামিং ভাষা</span></h3>
-      <ul><li>Python</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Kotlin</li></ul></div>
-    <div class="tilt pad reveal"><div class="ico">www</div><h3><span data-l="en">Web development</span><span data-l="bn">ওয়েব ডেভেলপমেন্ট</span></h3>
-      <ul><li><span data-l="en">Responsive pages</span><span data-l="bn">ফোনে ভালো চলে এমন পেজ</span></li><li><span data-l="en">Installable apps (PWA)</span><span data-l="bn">ইনস্টল করা যায় এমন অ্যাপ (PWA)</span></li><li><span data-l="en">Offline-capable tools</span><span data-l="bn">অফলাইনেও চলা টুল</span></li><li><span data-l="en">Bangla and English interfaces</span><span data-l="bn">বাংলা ও ইংরেজি ইন্টারফেস</span></li></ul></div>
-    <div class="tilt pad reveal"><div class="ico">APK</div><h3><span data-l="en">Android development</span><span data-l="bn">অ্যান্ড্রয়েড ডেভেলপমেন্ট</span></h3>
-      <ul><li><span data-l="en">Kotlin app screens</span><span data-l="bn">Kotlin দিয়ে অ্যাপ স্ক্রিন</span></li><li><span data-l="en">Chat, calls and voice notes</span><span data-l="bn">চ্যাট, কল ও ভয়েস নোট</span></li><li><span data-l="en">AI assistant integration</span><span data-l="bn">AI সহকারী যুক্ত করা</span></li></ul></div>
-    <div class="tilt pad reveal"><div class="ico">⚙</div><h3><span data-l="en">Tools &amp; technologies</span><span data-l="bn">টুল ও প্রযুক্তি</span></h3>
-      <ul><li>Supabase</li><li>Firebase</li><li>GitHub</li><li>Gemini · Groq · OpenRouter · Ollama</li><li><span data-l="en">AI-assisted development</span><span data-l="bn">AI-সহায়তায় ডেভেলপমেন্ট</span></li></ul></div>
-  </div>
-</div></section>
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow rv" data-en="Projects" data-bn="প্রজেক্ট">Projects</div>
+    <h2 class="rv" data-en="Things I have built" data-bn="যা যা বানিয়েছি">Things I have built</h2>
+    <p class="lead rv" data-en="Tap a demo to try the app yourself." data-bn="ডেমোতে ক্লিক করে অ্যাপটি নিজেই চালিয়ে দেখুন।">Tap a demo to try the app yourself.</p>
 
-<section id="projects"><div class="wrap">
-  <div class="reveal">
-    <span class="tag"><span data-l="en">Projects</span><span data-l="bn">প্রজেক্ট</span></span>
-    <h2><span data-l="en">Things I have built</span><span data-l="bn">যা যা বানিয়েছি</span></h2>
-    <p style="color:var(--muted);margin:-18px 0 22px"><span data-l="en">Tap a demo to try the app yourself. Swipe or use the arrows to see more.</span><span data-l="bn">ডেমোতে ট্যাপ করে অ্যাপটা নিজেই চালিয়ে দেখুন। আরও দেখতে সোয়াইপ করুন বা তীর চাপুন।</span></p>
-  </div>
-  <div class="filters">
-    <button class="on" data-f="all"><span data-l="en">All</span><span data-l="bn">সব</span></button>
-    <button data-f="web"><span data-l="en">Web apps</span><span data-l="bn">ওয়েব অ্যাপ</span></button>
-    <button data-f="android"><span data-l="en">Android</span><span data-l="bn">অ্যান্ড্রয়েড</span></button>
-    <div class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
-  </div>
-  <div class="track" id="track">
-    <article class="tilt proj" data-t="web"><a class="shot" href="p/savings/index.html"><img loading="lazy" src="img/savings.jpg" alt="SaveSmart savings tracker screenshot"></a>
-      <div class="body"><h3>SaveSmart</h3><p><span data-l="en">A two-year savings tracker in taka (৳) with totals, a progress chart, dark mode and a backup file.</span><span data-l="bn">টাকায় (৳) দুই বছরের সঞ্চয় ট্র্যাকার। মোট জমা, অগ্রগতির চার্ট, ডার্ক মোড ও ব্যাকআপ ফাইল আছে।</span></p>
-      <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-      <div class="plinks"><a href="p/savings/index.html"><span data-l="en">Live demo ↗</span><span data-l="bn">লাইভ ডেমো ↗</span></a></div></div></article>
-    <article class="tilt proj" data-t="web"><a class="shot" href="p/periodic/index.html"><img loading="lazy" src="img/periodic.jpg" alt="HSC periodic table screenshot"></a>
-      <div class="body"><h3><span data-l="en">HSC Periodic Table</span><span data-l="bn">এইচএসসি পর্যায় সারণি</span></h3><p><span data-l="en">An interactive periodic table made for HSC chemistry, in Bangla and English.</span><span data-l="bn">এইচএসসি রসায়নের জন্য বাংলা ও ইংরেজিতে ইন্টারেক্টিভ পর্যায় সারণি।</span></p>
-      <div class="tags"><span>HTML</span><span>Bangla</span><span>HSC</span></div>
-      <div class="plinks"><a href="p/periodic/index.html"><span data-l="en">Live demo ↗</span><span data-l="bn">লাইভ ডেমো ↗</span></a></div></div></article>
-    <article class="tilt proj" data-t="web"><a class="shot" href="p/radix/index.html"><img loading="lazy" src="img/radix.jpg" alt="Radix Calculator screenshot"></a>
-      <div class="body"><h3>Radix Calculator</h3><p><span data-l="en">Converts numbers between bases 2 to 36 with exact fractions, a history tape and a phone-friendly keypad.</span><span data-l="bn">২ থেকে ৩৬ বেসের মধ্যে সংখ্যা রূপান্তর করে। নির্ভুল ভগ্নাংশ, হিস্টরি টেপ ও ফোনের উপযোগী কীপ্যাড আছে।</span></p>
-      <div class="tags"><span>HTML</span><span>JavaScript</span><span>BigInt</span></div>
-      <div class="plinks"><a href="p/radix/index.html"><span data-l="en">Live demo ↗</span><span data-l="bn">লাইভ ডেমো ↗</span></a></div></div></article>
-    <article class="tilt proj" data-t="web"><a class="shot" href="p/bmi/index.html"><img loading="lazy" src="img/bmi.jpg" alt="BMI and BMR calculator screenshot"></a>
-      <div class="body"><h3>BMI &amp; BMR Calculator</h3><p><span data-l="en">A health calculator that works as an installable app, even offline.</span><span data-l="bn">ইনস্টল করা যায় এমন একটি হেলথ ক্যালকুলেটর, অফলাইনেও চলে।</span></p>
-      <div class="tags"><span>PWA</span><span>HTML</span><span>JavaScript</span></div>
-      <div class="plinks"><a href="p/bmi/index.html"><span data-l="en">Live demo ↗</span><span data-l="bn">লাইভ ডেমো ↗</span></a></div></div></article>
-    <article class="tilt proj" data-t="web"><a class="shot" href="p/routine/index.html"><img loading="lazy" src="img/routine.jpg" alt="Tuition Routine planner screenshot"></a>
-      <div class="body"><h3>Tuition Routine</h3><p><span data-l="en">A planner for classes, exams, homework, tuition fees and attendance.</span><span data-l="bn">ক্লাস, পরীক্ষা, হোমওয়ার্ক, টিউশন ফি ও উপস্থিতির প্ল্যানার।</span></p>
-      <div class="tags"><span>HTML</span><span>JavaScript</span><span>Planner</span></div>
-      <div class="plinks"><a href="p/routine/index.html"><span data-l="en">Live demo ↗</span><span data-l="bn">লাইভ ডেমো ↗</span></a><a href="https://github.com/Ruidra/Tuition-Routine" target="_blank" rel="noopener"><span data-l="en">Code ↗</span><span data-l="bn">কোড ↗</span></a></div></div></article>
-    <article class="tilt proj big" data-t="android"><a class="shot" href="https://github.com/Ruidra/S.A.M-CHAT-2.0" target="_blank" rel="noopener"><img loading="lazy" src="img/sam.jpg" alt="S.A.M-CHAT 2.0 chat list, AI assistant and sign-up screens"></a>
-      <div class="body"><span class="badge"><span data-l="en">Biggest project</span><span data-l="bn">সবচেয়ে বড় প্রজেক্ট</span></span><h3>S.A.M-CHAT 2.0</h3><p><span data-l="en">A WhatsApp-style Android chat app with contact discovery, voice notes, a calls screen and a built-in AI assistant that can switch between Gemini, Groq, OpenRouter and Ollama.</span><span data-l="bn">হোয়াটসঅ্যাপের মতো একটি অ্যান্ড্রয়েড চ্যাট অ্যাপ। এতে কন্টাক্ট খোঁজা, ভয়েস নোট, কল স্ক্রিন এবং Gemini, Groq, OpenRouter ও Ollama-র মধ্যে বদলানো যায় এমন একটি AI সহকারী আছে।</span></p>
-      <div class="tags"><span>Android</span><span>Kotlin</span><span>Supabase</span><span>Firebase</span><span>AI</span></div>
-      <div class="plinks"><a href="https://github.com/Ruidra/S.A.M-CHAT-2.0" target="_blank" rel="noopener"><span data-l="en">View code on GitHub ↗</span><span data-l="bn">GitHub-এ কোড দেখুন ↗</span></a></div></div></article>
-    <article class="tilt proj" data-t="web"><a class="shot" href="https://project-terra-topaz.vercel.app/" target="_blank" rel="noopener"><img loading="lazy" src="img/terra.jpg" alt="PROJECT TERRA game start screen"></a>
-      <div class="body"><h3>PROJECT TERRA</h3><p><span data-l="en">An open-world 3D survival and base-building game that runs in the browser, with physics, crafting and mobile controls.</span><span data-l="bn">ব্রাউজারে চলা একটি ওপেন-ওয়ার্ল্ড 3D সার্ভাইভাল ও বেস-বিল্ডিং গেম। ফিজিক্স, ক্রাফটিং ও মোবাইল কন্ট্রোল আছে।</span></p>
-      <div class="tags"><span>TypeScript</span><span>Three.js</span><span>Rapier3D</span><span>React</span><span>Vite</span></div>
-      <div class="plinks"><a href="https://project-terra-topaz.vercel.app/" target="_blank" rel="noopener"><span data-l="en">Live demo ↗</span><span data-l="bn">লাইভ ডেমো ↗</span></a><a href="https://github.com/Ruidra/PROJECT-TERRA" target="_blank" rel="noopener"><span data-l="en">Code ↗</span><span data-l="bn">কোড ↗</span></a></div></div></article>
-    <article class="tilt proj" data-t="web"><a class="shot" href="https://github.com/Ruidra/Weather" target="_blank" rel="noopener"><img loading="lazy" src="img/weather.jpg" alt="Weather and Sky app screenshot"></a>
-      <div class="body"><h3>Weather &amp; Sky</h3><p><span data-l="en">Local weather, hourly forecast, UV and air quality, moon phase and nearby earthquake alerts, as an installable app.</span><span data-l="bn">স্থানীয় আবহাওয়া, ঘণ্টাভিত্তিক পূর্বাভাস, UV ও বায়ুর মান, চাঁদের দশা এবং কাছাকাছি ভূমিকম্পের খবর। ইনস্টল করা যায়।</span></p>
-      <div class="tags"><span>PWA</span><span>JavaScript</span><span>Open-Meteo API</span></div>
-      <div class="plinks"><a href="https://github.com/Ruidra/Weather" target="_blank" rel="noopener"><span data-l="en">Code ↗</span><span data-l="bn">কোড ↗</span></a></div></div></article>
-    <article class="tilt proj" data-t="android"><a class="shot" href="https://github.com/Ruidra/Focus-Guard" target="_blank" rel="noopener"><img loading="lazy" src="img/focus.jpg" alt="Focus Guard home, deep study and app rules screens"></a>
-      <div class="body"><h3>Focus Guard</h3><p><span data-l="en">An Android study-focus app that blocks distracting apps and YouTube Shorts, with timers and privacy-first local statistics.</span><span data-l="bn">পড়াশোনার ফোকাসের জন্য অ্যান্ড্রয়েড অ্যাপ। বিভ্রান্তিকর অ্যাপ ও YouTube Shorts ব্লক করে, টাইমার ও শুধু ফোনে থাকা পরিসংখ্যান আছে।</span></p>
-      <div class="tags"><span>Android</span><span>Kotlin</span><span>Gradle</span></div>
-      <div class="plinks"><a href="https://github.com/Ruidra/Focus-Guard" target="_blank" rel="noopener"><span data-l="en">Code ↗</span><span data-l="bn">কোড ↗</span></a></div></div></article>
-  </div>
-</div></section>
+    <div class="filters rv" id="filters">
+      <button class="on" data-filter="all" data-en="All" data-bn="সব">All</button>
+      <button data-filter="web" data-en="Web apps" data-bn="ওয়েব অ্যাপ">Web apps</button>
+      <button data-filter="android" data-en="Android" data-bn="অ্যান্ড্রয়েড">Android</button>
+      <button data-filter="3d" data-en="3D" data-bn="3D">3D</button>
+    </div>
 
-<section id="contact"><div class="wrap">
-  <div class="reveal">
-    <span class="tag"><span data-l="en">Contact</span><span data-l="bn">যোগাযোগ</span></span>
-    <h2><span data-l="en">Let us build something together</span><span data-l="bn">চলুন একসাথে কিছু বানাই</span></h2>
-    <p style="color:var(--muted);margin:-18px 0 26px"><span data-l="en">Have an idea, a question or a project? Send me a message. Best way: Email or Telegram.</span><span data-l="bn">কোনো আইডিয়া, প্রশ্ন বা প্রজেক্ট আছে? আমাকে মেসেজ দিন। সবচেয়ে সহজ উপায়: ইমেইল বা টেলিগ্রাম।</span></p>
-  </div>
-  <div class="contact-grid">
-    <a class="tilt reveal" href="mailto:shrihanrudrabiswas@gmail.com"><span class="i">@</span><span><b><span data-l="en">Email</span><span data-l="bn">ইমেইল</span></b><small>shrihanrudrabiswas@gmail.com</small></span></a>
-    <a class="tilt reveal" href="https://t.me/SHRIHAN_RUDRA_BISWAS" target="_blank" rel="noopener"><span class="i">T</span><span><b>Telegram</b><small>@SHRIHAN_RUDRA_BISWAS</small></span></a>
-    <a class="tilt reveal" href="https://www.instagram.com/shrihan_rudra_biswas/" target="_blank" rel="noopener"><span class="i">I</span><span><b>Instagram</b><small>@shrihan_rudra_biswas</small></span></a>
-    <a class="tilt reveal" href="https://www.facebook.com/profile.php?id=61589290351002" target="_blank" rel="noopener"><span class="i">f</span><span><b>Facebook</b><small>Shrihan Rudra Biswas</small></span></a>
-    <a class="tilt reveal" href="https://www.threads.com/@shrihan_rudra_biswas" target="_blank" rel="noopener"><span class="i">@</span><span><b>Threads</b><small>@shrihan_rudra_biswas</small></span></a>
-    <a class="tilt reveal" href="https://github.com/Ruidra" target="_blank" rel="noopener"><span class="i">G</span><span><b>GitHub</b><small>Ruidra</small></span></a>
-  </div>
-</div></section>
-</main>
+    <div class="proj-grid" id="projGrid">
 
-<footer><div class="wrap">
-  <span>© 2026 Shrihan Rudra Biswas · Barguna Sadar, Barguna, Bangladesh</span>
-  <span><a href="https://github.com/Ruidra">GitHub</a> · <a href="https://t.me/SHRIHAN_RUDRA_BISWAS">Telegram</a> · <a href="https://www.instagram.com/shrihan_rudra_biswas/">Instagram</a> · <a href="#top">↑ <span data-l="en">Back to top</span><span data-l="bn">উপরে ফিরুন</span></a></span>
-</div></footer>
+      <article class="proj big rv" data-cat="android web">
+        <div class="row" style="display:grid;grid-template-columns:1fr 1fr;height:100%">
+          <a class="thumb" href="https://github.com/Ruidra/S.A.M-CHAT-2.0" target="_blank" rel="noopener"><img src="https://ruidra.github.io/Shrihan_Rudra_Biswas/img/sam.jpg" alt="S.A.M-CHAT 2.0 screens" loading="lazy"></a>
+          <div class="body">
+            <span class="eyebrow" data-en="Biggest project" data-bn="সবচেয়ে বড় প্রজেক্ট">Biggest project</span>
+            <h3>S.A.M-CHAT 2.0</h3>
+            <p data-en="A WhatsApp-style Android chat app with contact discovery, voice notes, a calls screen and a built-in AI assistant that can switch between Gemini, Groq, OpenRouter and Ollama."
+               data-bn="হোয়াটসঅ্যাপের মতো একটি অ্যান্ড্রয়েড চ্যাট অ্যাপ। এতে কন্টাক্ট খোঁজা, ভয়েস নোট, কল স্ক্রিন এবং Gemini, Groq, OpenRouter ও Ollama-র মধ্যে বদলানো যায় এমন AI সহকারী আছে।">A WhatsApp-style Android chat app with contact discovery, voice notes, a calls screen and a built-in AI assistant that can switch between Gemini, Groq, OpenRouter and Ollama.</p>
+            <div class="tags"><span>Android</span><span>Kotlin</span><span>Supabase</span><span>Firebase</span><span>AI</span></div>
+            <div class="proj-links"><a href="https://github.com/Ruidra/S.A.M-CHAT-2.0" target="_blank" rel="noopener">GitHub ↗</a></div>
+          </div>
+        </div>
+      </article>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+      <article class="proj rv" data-cat="3d web" data-tilt>
+        <a class="thumb" href="https://project-terra-topaz.vercel.app/" target="_blank" rel="noopener"><img src="https://ruidra.github.io/Shrihan_Rudra_Biswas/img/terra.jpg" alt="PROJECT TERRA game start screen" loading="lazy"></a>
+        <div class="body">
+          <h3>PROJECT TERRA</h3>
+          <p data-en="An open-world 3D survival and base-building game that runs in the browser, with physics, crafting and mobile controls."
+             data-bn="ব্রাউজারে চলা একটি ওপেন-ওয়ার্ল্ড 3D সার্ভাইভাল ও বেস-বিল্ডিং গেম। ফিজিক্স, ক্রাফটিং ও মোবাইল কন্ট্রোল আছে।">An open-world 3D survival and base-building game that runs in the browser, with physics, crafting and mobile controls.</p>
+          <div class="tags"><span>TypeScript</span><span>Three.js</span><span>Rapier3D</span><span>React</span><span>Vite</span></div>
+          <div class="proj-links"><a href="https://project-terra-topaz.vercel.app/" target="_blank" rel="noopener" data-en="Live demo ↗" data-bn="লাইভ ডেমো ↗">Live demo ↗</a><a href="https://github.com/Ruidra/PROJECT-TERRA" target="_blank" rel="noopener" data-en="Code ↗" data-bn="কোড ↗">Code ↗</a></div>
+        </div>
+      </article>
+
+      <article class="proj rv" data-cat="web" data-tilt>
+        <a class="thumb" href="https://ruidra.github.io/Shrihan_Rudra_Biswas/p/savings/index.html" target="_blank" rel="noopener"><img src="https://ruidra.github.io/Shrihan_Rudra_Biswas/img/savings.jpg" alt="SaveSmart screenshot" loading="lazy"></a>
+        <div class="body">
+          <h3>SaveSmart</h3>
+          <p data-en="A two-year savings tracker in taka (৳) with totals, a progress chart, dark mode and a backup file."
+             data-bn="টাকায় (৳) দুই বছরের সঞ্চয় ট্র্যাকার। মোট জমা, অগ্রগতির চার্ট, ডার্ক মোড ও ব্যাকআপ ফাইল আছে।">A two-year savings tracker in taka (৳) with totals, a progress chart, dark mode and a backup file.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          <div class="proj-links"><a href="https://ruidra.github.io/Shrihan_Rudra_Biswas/p/savings/index.html" target="_blank" rel="noopener" data-en="Live demo ↗" data-bn="লাইভ ডেমো ↗">Live demo ↗</a></div>
+        </div>
+      </article>
+
+      <article class="proj rv" data-cat="web" data-tilt>
+        <a class="thumb" href="https://ruidra.github.io/Shrihan_Rudra_Biswas/p/periodic/index.html" target="_blank" rel="noopener"><img src="https://ruidra.github.io/Shrihan_Rudra_Biswas/img/periodic.jpg" alt="HSC periodic table screenshot" loading="lazy"></a>
+        <div class="body">
+          <h3 data-en="HSC Periodic Table" data-bn="এইচএসসি পর্যায় সারণি">HSC Periodic Table</h3>
+          <p data-en="An interactive periodic table made for HSC chemistry, in Bangla and English." data-bn="এইচএসসি রসায়নের জন্য বাংলা ও ইংরেজিতে ইন্টারেক্টিভ পর্যায় সারণি।">An interactive periodic table made for HSC chemistry, in Bangla and English.</p>
+          <div class="tags"><span>HTML</span><span>Bangla</span><span>HSC</span></div>
+          <div class="proj-links"><a href="https://ruidra.github.io/Shrihan_Rudra_Biswas/p/periodic/index.html" target="_blank" rel="noopener" data-en="Live demo ↗" data-bn="লাইভ ডেমো ↗">Live demo ↗</a></div>
+        </div>
+      </article>
+
+      <article class="proj rv" data-cat="web" data-tilt>
+        <a class="thumb" href="https://ruidra.github.io/Shrihan_Rudra_Biswas/p/radix/index.html" target="_blank" rel="noopener"><img src="https://ruidra.github.io/Shrihan_Rudra_Biswas/img/radix.jpg" alt="Radix Calculator screenshot" loading="lazy"></a>
+        <div class="body">
+          <h3>Radix Calculator</h3>
+          <p data-en="Converts numbers between bases 2 to 36 with exact fractions, a history tape and a phone-friendly keypad."
+             data-bn="২ থেকে ৩৬ বেসের মধ্যে সংখ্যা রূপান্তর করে। নির্ভুল ভগ্নাংশ, হিস্টরি টেপ ও ফোনের উপযোগী কীপ্যাড আছে।">Converts numbers between bases 2 to 36 with exact fractions, a history tape and a phone-friendly keypad.</p>
+          <div class="tags"><span>HTML</span><span>JavaScript</span><span>BigInt</span></div>
+          <div class="proj-links"><a href="https://ruidra.github.io/Shrihan_Rudra_Biswas/p/radix/index.html" target="_blank" rel="noopener" data-en="Live demo ↗" data-bn="লাইভ ডেমো ↗">Live demo ↗</a></div>
+        </div>
+      </article>
+
+      <article class="proj rv" data-cat="web" data-tilt>
+        <a class="thumb" href="https://ruidra.github.io/Shrihan_Rudra_Biswas/p/bmi/index.html" target="_blank" rel="noopener"><img src="https://ruidra.github.io/Shrihan_Rudra_Biswas/img/bmi.jpg" alt="BMI and BMR calculator screenshot" loading="lazy"></a>
+        <div class="body">
+          <h3>BMI & BMR Calculator</h3>
+          <p data-en="A health calculator that works as an installable app, even offline." data-bn="ইনস্টল করা যায় এমন একটি হেলথ ক্যালকুলেটর, অফলাইনেও চলে।">A health calculator that works as an installable app, even offline.</p>
+          <div class="tags"><span>PWA</span><span>HTML</span><span>JavaScript</span></div>
+          <div class="proj-links"><a href="https://ruidra.github.io/Shrihan_Rudra_Biswas/p/bmi/index.html" target="_blank" rel="noopener" data-en="Live demo ↗" data-bn="লাইভ ডেমো ↗">Live demo ↗</a></div>
+        </div>
+      </article>
+
+      <article class="proj rv" data-cat="web" data-tilt>
+        <a class="thumb" href="https://ruidra.github.io/Shrihan_Rudra_Biswas/p/routine/index.html" target="_blank" rel="noopener"><img src="https://ruidra.github.io/Shrihan_Rudra_Biswas/img/routine.jpg" alt="Tuition Routine planner screenshot" loading="lazy"></a>
+        <div class="body">
+          <h3>Tuition Routine</h3>
+          <p data-en="A planner for classes, exams, homework, tuition fees and attendance." data-bn="ক্লাস, পরীক্ষা, হোমওয়ার্ক, টিউশন ফি ও উপস্থিতির প্ল্যানার।">A planner for classes, exams, homework, tuition fees and attendance.</p>
+          <div class="tags"><span>HTML</span><span>JavaScript</span><span>Planner</span></div>
+          <div class="proj-links"><a href="https://ruidra.github.io/Shrihan_Rudra_Biswas/p/routine/index.html" target="_blank" rel="noopener" data-en="Live demo ↗" data-bn="লাইভ ডেমো ↗">Live demo ↗</a><a href="https://github.com/Ruidra/Tuition-Routine" target="_blank" rel="noopener" data-en="Code ↗" data-bn="কোড ↗">Code ↗</a></div>
+        </div>
+      </article>
+
+      <article class="proj rv" data-cat="android" data-tilt>
+        <a class="thumb" href="https://github.com/Ruidra/Focus-Guard" target="_blank" rel="noopener"><img src="https://ruidra.github.io/Shrihan_Rudra_Biswas/img/focus.jpg" alt="Focus Guard screens" loading="lazy"></a>
+        <div class="body">
+          <h3>Focus Guard</h3>
+          <p data-en="An Android study-focus app that blocks distracting apps and YouTube Shorts, with timers and privacy-first local statistics."
+             data-bn="পড়াশোনার ফোকাসের জন্য অ্যান্ড্রয়েড অ্যাপ। বিভ্রান্তিকর অ্যাপ ও YouTube Shorts ব্লক করে, টাইমার ও শুধু ফোনে থাকা পরিসংখ্যান আছে।">An Android study-focus app that blocks distracting apps and YouTube Shorts, with timers and privacy-first local statistics.</p>
+          <div class="tags"><span>Android</span><span>Kotlin</span><span>Gradle</span></div>
+          <div class="proj-links"><a href="https://github.com/Ruidra/Focus-Guard" target="_blank" rel="noopener" data-en="Code ↗" data-bn="কোড ↗">Code ↗</a></div>
+        </div>
+      </article>
+
+      <article class="proj rv" data-cat="web" data-tilt>
+        <a class="thumb" href="https://github.com/Ruidra/Weather" target="_blank" rel="noopener"><img src="https://ruidra.github.io/Shrihan_Rudra_Biswas/img/weather.jpg" alt="Weather and Sky app screenshot" loading="lazy"></a>
+        <div class="body">
+          <h3>Weather & Sky</h3>
+          <p data-en="Local weather, hourly forecast, UV and air quality, moon phase and nearby earthquake alerts, as an installable app."
+             data-bn="স্থানীয় আবহাওয়া, ঘণ্টাভিত্তিক পূর্বাভাস, UV ও বায়ুর মান, চাঁদের দশা এবং কাছাকাছি ভূমিকম্পের খবর। ইনস্টল করা যায়।">Local weather, hourly forecast, UV and air quality, moon phase and nearby earthquake alerts, as an installable app.</p>
+          <div class="tags"><span>PWA</span><span>JavaScript</span><span>Open-Meteo</span></div>
+          <div class="proj-links"><a href="https://github.com/Ruidra/Weather" target="_blank" rel="noopener" data-en="Code ↗" data-bn="কোড ↗">Code ↗</a></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="eyebrow rv" data-en="Contact" data-bn="যোগাযোগ">Contact</div>
+    <h2 class="rv" data-en="Let us build something together" data-bn="চলুন একসাথে কিছু বানাই">Let us build something together</h2>
+    <p class="lead rv" data-en="Have an idea, a question or a project? Send me a message. Best way: Email or Telegram." data-bn="কোনো আইডিয়া, প্রশ্ন বা প্রজেক্ট আছে? আমাকে মেসেজ দিন। সবচেয়ে সহজ উপায়: ইমেইল বা টেলিগ্রাম।">Have an idea, a question or a project? Send me a message. Best way: Email or Telegram.</p>
+    <div class="contact-grid">
+      <div class="c-card email rv"><a href="mailto:shrihanrudrabiswas@gmail.com" style="display:flex;align-items:center;gap:16px;flex:1;min-width:0"><div class="ci">@</div><div><small data-en="Email" data-bn="ইমেইল">Email</small><strong>shrihanrudrabiswas@gmail.com</strong></div></a><button class="copy-btn" id="copyEmail" type="button" data-en="Copy" data-bn="কপি">Copy</button></div>
+      <a class="c-card rv" href="https://t.me/SHRIHAN_RUDRA_BISWAS" target="_blank" rel="noopener"><div class="ci">T</div><div><small>Telegram</small><strong>@SHRIHAN_RUDRA_BISWAS</strong></div></a>
+      <a class="c-card rv" href="https://www.instagram.com/shrihan_rudra_biswas/" target="_blank" rel="noopener"><div class="ci">I</div><div><small>Instagram</small><strong>@shrihan_rudra_biswas</strong></div></a>
+      <a class="c-card rv" href="https://www.facebook.com/profile.php?id=61589290351002" target="_blank" rel="noopener"><div class="ci">f</div><div><small>Facebook</small><strong>Shrihan Rudra Biswas</strong></div></a>
+      <a class="c-card rv" href="https://www.threads.com/@shrihan_rudra_biswas" target="_blank" rel="noopener"><div class="ci">@</div><div><small>Threads</small><strong>@shrihan_rudra_biswas</strong></div></a>
+      <a class="c-card rv" href="https://github.com/Ruidra" target="_blank" rel="noopener"><div class="ci">G</div><div><small>GitHub</small><strong>Ruidra</strong></div></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Shrihan Rudra Biswas · Barguna Sadar, Barguna, Bangladesh</span>
+    <span><a href="#top" data-en="↑ Back to top" data-bn="↑ উপরে ফিরুন">↑ Back to top</a></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-/* ---------- language ---------- */
 (function(){
-  var b=document.body,le=document.getElementById('le'),lb=document.getElementById('lb');
-  function set(l){
-    b.classList.toggle('bn',l==='bn');
-    document.documentElement.lang=l;
-    le.classList.toggle('on',l==='en');lb.classList.toggle('on',l==='bn');
-    try{localStorage.setItem('srb-lang',l)}catch(e){}
-  }
-  le.onclick=function(){set('en')};lb.onclick=function(){set('bn')};
-  var s='en';try{s=localStorage.getItem('srb-lang')||'en'}catch(e){}
-  set(s);
-})();
+  /* ---------- nav scroll state + mobile menu ---------- */
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 30);
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  const menu = document.getElementById('menu'), links = document.getElementById('links');
+  menu.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
 
-/* ---------- aurora background (raw GLSL fragment shader) ---------- */
-(function(){
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var c=document.getElementById('aurora');
-  var gl=c.getContext('webgl');if(!gl)return;
-  var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  var fs='precision mediump float;uniform vec2 r;uniform float t;'+
-  'void main(){vec2 uv=gl_FragCoord.xy/r;vec3 col=vec3(0.);'+
-  'for(float i=0.;i<3.;i++){'+
-    'float y=uv.y+sin(uv.x*3.+t*.2+i*1.7)*.15+i*.12;'+
-    'float band=exp(-pow((y-.55)*5.,2.));'+
-    'col+=band*mix(vec3(.35,.69,1.),vec3(.6,.48,1.),i/2.)*.6;}'+
-  'col+=vec3(.18,.88,.77)*exp(-pow((uv.x-.8+sin(t*.1)*.1)*3.,2.))*exp(-pow((uv.y-.2)*4.,2.))*.25;'+
-  'gl_FragColor=vec4(col,min(1.,length(col)*1.6));}';
-  function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s}
-  var pr=gl.createProgram();
-  gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));
-  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
-  gl.useProgram(pr);
-  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
-  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-  var loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-  var ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t');
-  function size(){var d=Math.min(devicePixelRatio,1.5);c.width=innerWidth*d;c.height=innerHeight*d;gl.viewport(0,0,c.width,c.height)}
-  addEventListener('resize',size);size();
-  var t0=performance.now();
-  (function f(){
-    if(!document.hidden){
-      gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform2f(ur,c.width,c.height);gl.uniform1f(ut,(performance.now()-t0)/1000);
-      gl.drawArrays(gl.TRIANGLES,0,3);
+  /* ---------- language toggle (EN / বাংলা) ---------- */
+  const setLang = (lang) => {
+    document.documentElement.lang = lang === 'bn' ? 'bn' : 'en';
+    document.body.classList.toggle('bn', lang === 'bn');
+    document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+      const v = el.getAttribute('data-' + lang);
+      if (v !== null && v !== '') el.textContent = v;
+    });
+    document.getElementById('lang-en').classList.toggle('on', lang === 'en');
+    document.getElementById('lang-bn').classList.toggle('on', lang === 'bn');
+    try { localStorage.setItem('srb-lang', lang); } catch(e){}
+  };
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  let saved = 'en';
+  try { saved = localStorage.getItem('srb-lang') || 'en'; } catch(e){}
+  if (saved === 'bn') setLang('bn');
+
+  /* ---------- project filters ---------- */
+  let filterTimer = null;
+  document.querySelectorAll('#filters button').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('#filters button').forEach(b => {
+      b.classList.toggle('on', b === btn);
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+    const f = btn.dataset.filter;
+    const cards = document.querySelectorAll('#projGrid .proj');
+    cards.forEach(p => p.classList.add('fx-out'));
+    clearTimeout(filterTimer);
+    filterTimer = setTimeout(() => {
+      cards.forEach(p => {
+        const show = f === 'all' || p.dataset.cat.split(' ').includes(f);
+        p.classList.toggle('hidden', !show);
+      });
+      requestAnimationFrame(() => requestAnimationFrame(() => cards.forEach(p => p.classList.remove('fx-out'))));
+    }, 220);
+  }));
+
+  /* ---------- scroll reveal ---------- */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  /* ---------- count-up stats ---------- */
+  const counted = new WeakSet();
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting || counted.has(e.target)) return;
+      counted.add(e.target);
+      const end = +e.target.dataset.count; let n = 0;
+      const step = () => { n++; e.target.textContent = n; if (n < end) setTimeout(step, 120); };
+      step();
+    });
+  }, {threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+  /* ---------- 3D portrait tilt + glare ---------- */
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tilt = document.getElementById('tilt'), glare = document.getElementById('glare');
+  const wrap = document.getElementById('tiltWrap');
+  if (!reduce && tilt && wrap) {
+    wrap.addEventListener('mousemove', (e) => {
+      const r = wrap.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      tilt.style.transform = `rotateY(${(x-.5)*22}deg) rotateX(${(.5-y)*18}deg)`;
+      glare.style.setProperty('--gx', (x*100)+'%'); glare.style.setProperty('--gy', (y*100)+'%');
+    });
+    wrap.addEventListener('mouseleave', () => { tilt.style.transform = 'rotateY(0) rotateX(0)'; });
+  }
+
+  /* ---------- card tilt for skills and projects ---------- */
+  if (!reduce) {
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+        card.style.transform = `perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateZ(0)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+  }
+
+  /* ---------- project case studies + tech icons ---------- */
+  const ICONS = {"python":"M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088","javascript":"M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z","html":"M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z","css":"M0 0v20.16A3.84 3.84 0 0 0 3.84 24h16.32A3.84 3.84 0 0 0 24 20.16V3.84A3.84 3.84 0 0 0 20.16 0Zm14.256 13.08c1.56 0 2.28 1.08 2.304 2.64h-1.608c.024-.288-.048-.6-.144-.84-.096-.192-.288-.264-.552-.264-.456 0-.696.264-.696.84-.024.576.288.888.768 1.08.72.288 1.608.744 1.92 1.296q.432.648.432 1.656c0 1.608-.912 2.592-2.496 2.592-1.656 0-2.4-1.032-2.424-2.688h1.68c0 .792.264 1.176.792 1.176.264 0 .456-.072.552-.24.192-.312.24-1.176-.048-1.512-.312-.408-.912-.6-1.32-.816q-.828-.396-1.224-.936c-.24-.36-.36-.888-.36-1.536 0-1.44.936-2.472 2.424-2.448m5.4 0c1.584 0 2.304 1.08 2.328 2.64h-1.608c0-.288-.048-.6-.168-.84-.096-.192-.264-.264-.528-.264-.48 0-.72.264-.72.84s.288.888.792 1.08c.696.288 1.608.744 1.92 1.296.264.432.408.984.408 1.656.024 1.608-.888 2.592-2.472 2.592-1.68 0-2.424-1.056-2.448-2.688h1.68c0 .744.264 1.176.792 1.176.264 0 .456-.072.552-.24.216-.312.264-1.176-.048-1.512-.288-.408-.888-.6-1.32-.816-.552-.264-.96-.576-1.2-.936s-.36-.888-.36-1.536c-.024-1.44.912-2.472 2.4-2.448m-11.031.018c.711-.006 1.419.198 1.839.63.432.432.672 1.128.648 1.992H9.336c.024-.456-.096-.792-.432-.96-.312-.144-.768-.048-.888.24-.12.264-.192.576-.168.864v3.504c0 .744.264 1.128.768 1.128a.65.65 0 0 0 .552-.264c.168-.24.192-.552.168-.84h1.776c.096 1.632-.984 2.712-2.568 2.688-1.536 0-2.496-.864-2.472-2.472v-4.032c0-.816.24-1.44.696-1.848.432-.408 1.146-.624 1.857-.63","kotlin":"M24 24H0V0h24L12 12Z","react":"M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z","threejs":"M.38 0a.268.268 0 0 0-.256.332l2.894 11.716a.268.268 0 0 0 .01.04l2.89 11.708a.268.268 0 0 0 .447.128L23.802 7.15a.268.268 0 0 0-.112-.45l-5.784-1.667a.268.268 0 0 0-.123-.035L6.38 1.715a.268.268 0 0 0-.144-.04L.456.01A.268.268 0 0 0 .38 0zm.374.654L5.71 2.08 1.99 5.664zM6.61 2.34l4.864 1.4-3.65 3.515zm-.522.12l1.217 4.926-4.877-1.4zm6.28 1.538l4.878 1.404-3.662 3.53zm-.52.13l1.208 4.9-4.853-1.392zm6.3 1.534l4.947 1.424-3.715 3.574zm-.524.12l1.215 4.926-4.876-1.398zm-15.432.696l4.964 1.424-3.726 3.586zM8.047 8.15l4.877 1.4-3.66 3.527zm-.518.137l1.236 5.017-4.963-1.432zm6.274 1.535l4.965 1.425-3.73 3.586zm-.52.127l1.235 5.012-4.958-1.43zm-9.63 2.438l4.873 1.406-3.656 3.523zm5.854 1.687l4.863 1.403-3.648 3.51zm-.54.04l1.214 4.927-4.875-1.4zm-3.896 4.02l5.037 1.442-3.782 3.638z","vite":"M13.056 23.238a.57.57 0 0 1-1.02-.355v-5.202c0-.63-.512-1.143-1.144-1.143H5.148a.57.57 0 0 1-.464-.903l3.777-5.29c.54-.753 0-1.804-.93-1.804H.57a.574.574 0 0 1-.543-.746.6.6 0 0 1 .08-.157L5.008.78a.57.57 0 0 1 .467-.24h14.589a.57.57 0 0 1 .466.903l-3.778 5.29c-.54.755 0 1.806.93 1.806h5.745c.238 0 .424.138.513.322a.56.56 0 0 1-.063.603z","typescript":"M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z","supabase":"M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z","firebase":"M19.455 8.369c-.538-.748-1.778-2.285-3.681-4.569-.826-.991-1.535-1.832-1.884-2.245a146 146 0 0 0-.488-.576l-.207-.245-.113-.133-.022-.032-.01-.005L12.57 0l-.609.488c-1.555 1.246-2.828 2.851-3.681 4.64-.523 1.064-.864 2.105-1.043 3.176-.047.241-.088.489-.121.738-.209-.017-.421-.028-.632-.033-.018-.001-.035-.002-.059-.003a7.46 7.46 0 0 0-2.28.274l-.317.089-.163.286c-.765 1.342-1.198 2.869-1.252 4.416-.07 2.01.477 3.954 1.583 5.625 1.082 1.633 2.61 2.882 4.42 3.611l.236.095.071.025.003-.001a9.59 9.59 0 0 0 2.941.568q.171.006.342.006c1.273 0 2.513-.249 3.69-.742l.008.004.313-.145a9.63 9.63 0 0 0 3.927-3.335c1.01-1.49 1.577-3.234 1.641-5.042.075-2.161-.643-4.304-2.133-6.371m-7.083 6.695c.328 1.244.264 2.44-.191 3.558-1.135-1.12-1.967-2.352-2.475-3.665-.543-1.404-.87-2.74-.974-3.975.48.157.922.366 1.315.622 1.132.737 1.914 1.902 2.325 3.461zm.207 6.022c.482.368.99.712 1.513 1.028-.771.21-1.565.302-2.369.273a8 8 0 0 1-.373-.022c.458-.394.869-.823 1.228-1.279zm1.347-6.431c-.516-1.957-1.527-3.437-3.002-4.398-.647-.421-1.385-.741-2.194-.95.011-.134.026-.268.043-.4.014-.113.03-.216.046-.313.133-.689.332-1.37.589-2.025.099-.25.206-.499.321-.74l.004-.008c.177-.358.376-.719.61-1.105l.092-.152-.003-.001c.544-.851 1.197-1.627 1.942-2.311l.288.341c.672.796 1.304 1.548 1.878 2.237 1.291 1.549 2.966 3.583 3.612 4.48 1.277 1.771 1.893 3.579 1.83 5.375-.049 1.395-.461 2.755-1.195 3.933-.694 1.116-1.661 2.05-2.8 2.708-.636-.318-1.559-.839-2.539-1.599.79-1.575.952-3.28.479-5.072zm-2.575 5.397c-.725.939-1.587 1.55-2.09 1.856-.081-.029-.163-.06-.243-.093l-.065-.026c-1.49-.616-2.747-1.656-3.635-3.01-.907-1.384-1.356-2.993-1.298-4.653.041-1.19.338-2.327.882-3.379.316-.07.638-.114.96-.131l.084-.002c.162-.003.324-.003.478 0 .227.011.454.035.677.07.073 1.513.445 3.145 1.105 4.852.637 1.644 1.694 3.162 3.144 4.515z","github":"M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12","gemini":"M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81","ollama":"M16.361 10.26a.894.894 0 0 0-.558.47l-.072.148.001.207c0 .193.004.217.059.353.076.193.152.312.291.448.24.238.51.3.872.205a.86.86 0 0 0 .517-.436.752.752 0 0 0 .08-.498c-.064-.453-.33-.782-.724-.897a1.06 1.06 0 0 0-.466 0zm-9.203.005c-.305.096-.533.32-.65.639a1.187 1.187 0 0 0-.06.52c.057.309.31.59.598.667.362.095.632.033.872-.205.14-.136.215-.255.291-.448.055-.136.059-.16.059-.353l.001-.207-.072-.148a.894.894 0 0 0-.565-.472 1.02 1.02 0 0 0-.474.007Zm4.184 2c-.131.071-.223.25-.195.383.031.143.157.288.353.407.105.063.112.072.117.136.004.038-.01.146-.029.243-.02.094-.036.194-.036.222.002.074.07.195.143.253.064.052.076.054.255.059.164.005.198.001.264-.03.169-.082.212-.234.15-.525-.052-.243-.042-.28.087-.355.137-.08.281-.219.324-.314a.365.365 0 0 0-.175-.48.394.394 0 0 0-.181-.033c-.126 0-.207.03-.355.124l-.085.053-.053-.032c-.219-.13-.259-.145-.391-.143a.396.396 0 0 0-.193.032zm.39-2.195c-.373.036-.475.05-.654.086-.291.06-.68.195-.951.328-.94.46-1.589 1.226-1.787 2.114-.04.176-.045.234-.045.53 0 .294.005.357.043.524.264 1.16 1.332 2.017 2.714 2.173.3.033 1.596.033 1.896 0 1.11-.125 2.064-.727 2.493-1.571.114-.226.169-.372.22-.602.039-.167.044-.23.044-.523 0-.297-.005-.355-.045-.531-.288-1.29-1.539-2.304-3.072-2.497a6.873 6.873 0 0 0-.855-.031zm.645.937a3.283 3.283 0 0 1 1.44.514c.223.148.537.458.671.662.166.251.26.508.303.82.02.143.01.251-.043.482-.08.345-.332.705-.672.957a3.115 3.115 0 0 1-.689.348c-.382.122-.632.144-1.525.138-.582-.006-.686-.01-.853-.042-.57-.107-1.022-.334-1.35-.68-.264-.28-.385-.535-.45-.946-.03-.192.025-.509.137-.776.136-.326.488-.73.836-.963.403-.269.934-.46 1.422-.512.187-.02.586-.02.773-.002zm-5.503-11a1.653 1.653 0 0 0-.683.298C5.617.74 5.173 1.666 4.985 2.819c-.07.436-.119 1.04-.119 1.503 0 .544.064 1.24.155 1.721.02.107.031.202.023.208a8.12 8.12 0 0 1-.187.152 5.324 5.324 0 0 0-.949 1.02 5.49 5.49 0 0 0-.94 2.339 6.625 6.625 0 0 0-.023 1.357c.091.78.325 1.438.727 2.04l.13.195-.037.064c-.269.452-.498 1.105-.605 1.732-.084.496-.095.629-.095 1.294 0 .67.009.803.088 1.266.095.555.288 1.143.503 1.534.071.128.243.393.264.407.007.003-.014.067-.046.141a7.405 7.405 0 0 0-.548 1.873c-.062.417-.071.552-.071.991 0 .56.031.832.148 1.279L3.42 24h1.478l-.05-.091c-.297-.552-.325-1.575-.068-2.597.117-.472.25-.819.498-1.296l.148-.29v-.177c0-.165-.003-.184-.057-.293a.915.915 0 0 0-.194-.25 1.74 1.74 0 0 1-.385-.543c-.424-.92-.506-2.286-.208-3.451.124-.486.329-.918.544-1.154a.787.787 0 0 0 .223-.531c0-.195-.07-.355-.224-.522a3.136 3.136 0 0 1-.817-1.729c-.14-.96.114-2.005.69-2.834.563-.814 1.353-1.336 2.237-1.475.199-.033.57-.028.776.01.226.04.367.028.512-.041.179-.085.268-.19.374-.431.093-.215.165-.333.36-.576.234-.29.46-.489.822-.729.413-.27.884-.467 1.352-.561.17-.035.25-.04.569-.04.319 0 .398.005.569.04a4.07 4.07 0 0 1 1.914.997c.117.109.398.457.488.602.034.057.095.177.132.267.105.241.195.346.374.43.14.068.286.082.503.045.343-.058.607-.053.943.016 1.144.23 2.14 1.173 2.581 2.437.385 1.108.276 2.267-.296 3.153-.097.15-.193.27-.333.419-.301.322-.301.722-.001 1.053.493.539.801 1.866.708 3.036-.062.772-.26 1.463-.533 1.854a2.096 2.096 0 0 1-.224.258.916.916 0 0 0-.194.25c-.054.109-.057.128-.057.293v.178l.148.29c.248.476.38.823.498 1.295.253 1.008.231 2.01-.059 2.581a.845.845 0 0 0-.044.098c0 .006.329.009.732.009h.73l.02-.074.036-.134c.019-.076.057-.3.088-.516.029-.217.029-1.016 0-1.258-.11-.875-.295-1.57-.597-2.226-.032-.074-.053-.138-.046-.141.008-.005.057-.074.108-.152.376-.569.607-1.284.724-2.228.031-.26.031-1.378 0-1.628-.083-.645-.182-1.082-.348-1.525a6.083 6.083 0 0 0-.329-.7l-.038-.064.131-.194c.402-.604.636-1.262.727-2.04a6.625 6.625 0 0 0-.024-1.358 5.512 5.512 0 0 0-.939-2.339 5.325 5.325 0 0 0-.95-1.02 8.097 8.097 0 0 1-.186-.152.692.692 0 0 1 .023-.208c.208-1.087.201-2.443-.017-3.503-.19-.924-.535-1.658-.98-2.082-.354-.338-.716-.482-1.15-.455-.996.059-1.8 1.205-2.116 3.01a6.805 6.805 0 0 0-.097.726c0 .036-.007.066-.015.066a.96.96 0 0 1-.149-.078A4.857 4.857 0 0 0 12 3.03c-.832 0-1.687.243-2.456.698a.958.958 0 0 1-.148.078c-.008 0-.015-.03-.015-.066a6.71 6.71 0 0 0-.097-.725C8.997 1.392 8.337.319 7.46.048a2.096 2.096 0 0 0-.585-.041Zm.293 1.402c.248.197.523.759.682 1.388.03.113.06.244.069.292.007.047.026.152.041.233.067.365.098.76.102 1.24l.002.475-.12.175-.118.178h-.278c-.324 0-.646.041-.954.124l-.238.06c-.033.007-.038-.003-.057-.144a8.438 8.438 0 0 1 .016-2.323c.124-.788.413-1.501.696-1.711.067-.05.079-.049.157.013zm9.825-.012c.17.126.358.46.498.888.28.854.36 2.028.212 3.145-.019.14-.024.151-.057.144l-.238-.06a3.693 3.693 0 0 0-.954-.124h-.278l-.119-.178-.119-.175.002-.474c.004-.669.066-1.19.214-1.772.157-.623.434-1.185.68-1.382.078-.062.09-.063.159-.012z","android":"M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z","electron":"M12.0111 0c-.85 0-1.5392.6891-1.5392 1.5392 0 .8501.6891 1.5393 1.5392 1.5393.595 0 1.11-.338 1.3662-.832 2.2208 1.2675 3.847 5.4728 3.847 10.3623 0 2.0715-.2891 4.056-.825 5.7685a.3215.3215 0 0 0 .2107.403.322.322 0 0 0 .4033-.2111c.5558-1.7763.8542-3.8251.8542-5.9604 0-5.1927-1.7717-9.686-4.3206-11.0027.001-.0223.0035-.0443.0035-.0669 0-.85-.6891-1.5392-1.5393-1.5392zm0 .6432a.896.896 0 1 1 0 1.792.896.896 0 1 1 0-1.792zm-5.486 4.3052c-2.067.0074-3.6473.6646-4.3885 1.9485-.7375 1.2774-.5267 2.971.5113 4.7813a.3217.3217 0 0 0 .558-.32C2.271 9.7274 2.089 8.266 2.6938 7.2185c.821-1.422 3.033-1.9552 5.9321-1.4271a.3216.3216 0 0 0 .1153-.6329c-.784-.1428-1.5271-.2125-2.216-.21zm11.0522.0176a.3216.3216 0 0 0-.0084.6432c1.8337.0239 3.1556.5956 3.7502 1.6256.8192 1.419.1798 3.5947-1.7182 5.837a.322.322 0 0 0 .0377.4535.3215.3215 0 0 0 .4532-.0377c2.0535-2.426 2.7708-4.8661 1.7845-6.5744-.7257-1.257-2.26-1.9207-4.299-1.9472zm-2.6984.2924a.3225.3225 0 0 0-.0647.0072c-1.8568.3979-3.8333 1.1755-5.7314 2.2714-4.5699 2.6384-7.5924 6.4948-7.3601 9.3717-.4726.2628-.7928.7664-.7928 1.3455 0 .85.6892 1.5392 1.5393 1.5392.85 0 1.5392-.6891 1.5392-1.5392 0-.8501-.6891-1.5393-1.5392-1.5393-.038 0-.0754.003-.1128.0057-.1002-2.5597 2.7434-6.1412 7.048-8.6265 1.8413-1.063 3.7551-1.8163 5.5445-2.1997a.3217.3217 0 0 0-.07-.636zm-2.8787 6.2364a1.1192 1.1192 0 0 0-.2243.0255c-.6012.1301-.983.7225-.8533 1.3238.1302.6012.7226.9832 1.3238.8533.6012-.1302.9832-.7226.8533-1.3238-.1139-.526-.5816-.8844-1.0995-.8788zM4.532 13.341a.321.321 0 0 0-.2318.0835.3214.3214 0 0 0-.0214.4542c1.2682 1.3936 2.9157 2.701 4.7946 3.7857 4.4146 2.5489 9.1056 3.2849 11.5608 1.8392a1.53 1.53 0 0 0 .8966.2899c.8501 0 1.5392-.6891 1.5392-1.5392 0-.8501-.689-1.5393-1.5392-1.5393-.85 0-1.5392.6892-1.5392 1.5393 0 .276.0737.5344.201.7584-2.2448 1.214-6.631.5002-10.7976-1.9054-1.8228-1.0524-3.418-2.3181-4.6404-3.6614a.3206.3206 0 0 0-.2226-.1049zm-2.0628 4.0172a.896.896 0 1 1 0 1.792.896.896 0 1 1 0-1.792zm19.0616 0a.896.896 0 1 1 0 1.792.891.891 0 0 1-.5864-.2194c-.0025-.004-.0039-.0083-.0066-.0123a.3195.3195 0 0 0-.0957-.0914.896.896 0 0 1 .6887-1.4689zm-14.0045 1.368a.3215.3215 0 0 0-.3207.4296C8.2793 22.154 10.036 24 12.0111 24c1.4406 0 2.7735-.9822 3.8128-2.711a.3215.3215 0 0 0-.11-.4413.3219.3219 0 0 0-.4415.11c-.934 1.5537-2.0812 2.399-3.2613 2.399-1.6407 0-3.2075-1.6465-4.2-4.4179a.3216.3216 0 0 0-.2848-.2126z","openrouter":"M16.778 1.844v1.919q-.569-.026-1.138-.032-.708-.008-1.415.037c-1.93.126-4.023.728-6.149 2.237-2.911 2.066-2.731 1.95-4.14 2.75-.396.223-1.342.574-2.185.798-.841.225-1.753.333-1.751.333v4.229s.768.108 1.61.333c.842.224 1.789.575 2.185.799 1.41.798 1.228.683 4.14 2.75 2.126 1.509 4.22 2.11 6.148 2.236.88.058 1.716.041 2.555.005v1.918l7.222-4.168-7.222-4.17v2.176c-.86.038-1.611.065-2.278.021-1.364-.09-2.417-.357-3.979-1.465-2.244-1.593-2.866-2.027-3.68-2.508.889-.518 1.449-.906 3.822-2.59 1.56-1.109 2.614-1.377 3.978-1.466.667-.044 1.418-.017 2.278.02v2.176L24 6.014Z"};
+  const ICON_MAP = {Python:'python',JavaScript:'javascript',HTML:'html',CSS:'css',Kotlin:'kotlin',React:'react','Three.js':'threejs',Vite:'vite',TypeScript:'typescript',Supabase:'supabase',Firebase:'firebase',GitHub:'github',Gemini:'gemini',Ollama:'ollama',Android:'android',Electron:'electron',OpenRouter:'openrouter'};
+  const CASES = {
+    'https://github.com/Ruidra/S.A.M-CHAT-2.0': {
+      problem: ['Messaging apps and AI tools usually live in separate places. S.A.M-CHAT puts a chat app and an AI assistant in one Android app, and the assistant can switch between AI providers.',
+                'মেসেজিং অ্যাপ আর AI টুল সাধারণত আলাদা জায়গায় থাকে। S.A.M-CHAT একটি অ্যান্ড্রয়েড অ্যাপে চ্যাট ও একটি AI সহকারী একসাথে রাখে, আর সহকারী AI প্রোভাইডার বদলাতে পারে।'],
+      features: [['Find contacts by phone number, with rate-limited discovery on the server','ফোন নম্বর দিয়ে কন্ট্যাক্ট খোঁজা, সার্ভারে রেট-লিমিটসহ'],
+                 ['Direct chats, voice notes and a calls screen','সরাসরি চ্যাট, ভয়েস নোট ও কল স্ক্রিন'],
+                 ['AI assistant that falls back to another provider if one fails (Gemini, Groq, OpenRouter, Ollama)','AI সহকারী, একটি প্রোভাইডার ব্যর্থ হলে অন্যটিতে চলে যায় (Gemini, Groq, OpenRouter, Ollama)'],
+                 ['AI API keys stay on a Supabase Edge Function, not in the app','AI API কী অ্যাপে নয়, Supabase Edge Function-এ থাকে']]
+    },
+    'https://project-terra-topaz.vercel.app/': {
+      problem: ['A 3D survival and base-building game that runs in a browser, with desktop and mobile controls.',
+                'ব্রাউজারে চলা একটি 3D সার্ভাইভাল ও বেস-বিল্ডিং গেম, ডেস্কটপ ও মোবাইল কন্ট্রোলসহ।'],
+      features: [['Five regions of The Green Valley: forest, lake, mountains, ruins and a research station','The Green Valley-এর পাঁচটি অঞ্চল: বন, হ্রদ, পাহাড়, প্রাচীন ধ্বংসাবশেষ ও গবেষণা কেন্দ্র'],
+                 ['Crafting, building, farming, animals and creatures','ক্রাফটিং, বিল্ডিং, চাষাবাদ, প্রাণী ও ক্রিচার'],
+                 ['Rapier3D physics, season and weather systems, and a save system','Rapier3D ফিজিক্স, ঋতু ও আবহাওয়া, এবং সেভ সিস্টেম'],
+                 ['A multiplayer client and an Electron build for desktop','মাল্টিপ্লেয়ার ক্লায়েন্ট ও ডেস্কটপের জন্য Electron বিল্ড']]
+    },
+    'https://github.com/Ruidra/focus-guard': {
+      problem: ['Phone distractions during study. Focus Guard blocks distracting apps and YouTube Shorts during study sessions.',
+                'পড়ার সময় ফোনের বিভ্রান্তি। Focus Guard পড়ার সেশনে বিভ্রান্তিকর অ্যাপ ও YouTube Shorts ব্লক করে।'],
+      features: [['Focus sessions with timers, and scheduled sessions','টাইমার সহ ফোকাস সেশন ও আগে থেকে সাজানো সেশন'],
+                 ['Detects YouTube Shorts and Instagram and Facebook reels through an accessibility service','অ্যাক্সেসিবিলিটি সার্ভিসের মাধ্যমে YouTube Shorts ও Instagram/Facebook রিল শনাক্ত করা'],
+                 ['Statistics with CSV export, kept on the phone','পরিসংখ্যান, CSV এক্সপোর্টসহ, শুধু ফোনে সংরক্ষিত'],
+                 ['Study soundscapes and a check for conflicting schedules','পড়ার সময়ের শব্দ (soundscape) ও সময়সূচির সংঘাত শনাক্তকরণ']]
+    },
+    'https://ruidra.github.io/Shrihan_Rudra_Biswas/p/routine/index.html': {
+      problem: ['Tuition classes, exams, homework and fees are hard to track in one place. Tuition Routine keeps them together and sends reminders.',
+                'টিউশনের ক্লাস, পরীক্ষা, হোমওয়ার্ক ও ফি এক জায়গায় রাখা কঠিন। Tuition Routine সব একসাথে রাখে এবং রিমাইন্ডার পাঠায়।'],
+      features: [['Class routine, exam and homework lists','ক্লাস রুটিন, পরীক্ষা ও হোমওয়ার্কের তালিকা'],
+                 ['Teacher list, monthly fees and payment history','শিক্ষকদের তালিকা, মাসিক ফি ও পেমেন্টের ইতিহাস'],
+                 ['Reminders with snooze and dismiss, rescheduled after the phone restarts','স্নুজ ও ডিসমিস সহ রিমাইন্ডার; ফোন রিস্টার্টের পরেও আবার সেট হয়'],
+                 ['Works offline','অফলাইনে চলে']]
+    },
+    'https://ruidra.github.io/Shrihan_Rudra_Biswas/p/savings/index.html': {
+      problem: ['Saving toward a goal over two years is easy to lose track of. SaveSmart shows totals and progress in taka.',
+                'দুই বছরের সঞ্চয়ের লক্ষ্য সহজে হারিয়ে যায়। SaveSmart টাকায় মোট জমা ও অগ্রগতি দেখায়।'],
+      features: [['730-day view with the total collected and a progress bar toward a goal','৭৩০ দিনের হিসাব, মোট জমা ও লক্ষ্যের অগ্রগতি বার'],
+                 ['Progress chart and dark mode','অগ্রগতির চার্ট ও ডার্ক মোড'],
+                 ['Backup export and reset','ব্যাকআপ এক্সপোর্ট ও রিসেট']]
+    },
+    'https://ruidra.github.io/Shrihan_Rudra_Biswas/p/periodic/index.html': {
+      problem: ['HSC chemistry students need a quick periodic table with Bangla and English labels that works offline.',
+                'এইচএসসি রসায়নের শিক্ষার্থীদের বাংলা ও ইংরেজি লেবেলসহ দ্রুত, অফলাইনে চলা পর্যায় সারণি দরকার।'],
+      features: [['Interactive table with element details in a popup','ইন্টারেক্টিভ টেবিল, মৌলের তথ্য পপআপে'],
+                 ['Search for elements','মৌল খোঁজার সুবিধা'],
+                 ['Bangla and English, works offline','বাংলা ও ইংরেজি, অফলাইনে চলে']]
+    },
+    'https://ruidra.github.io/Shrihan_Rudra_Biswas/p/radix/index.html': {
+      problem: ['Converting numbers between bases such as binary, octal, decimal and hexadecimal, including fractions.',
+                'বাইনারি, অক্টাল, দশমিক ও হেক্সাডেসিমালের মতো বেসের মধ্যে সংখ্যা রূপান্তর, ভগ্নাংশসহ।'],
+      features: [['Bases 2 to 36','বেস ২ থেকে ৩৬'],
+                 ['Exact fractions using BigInt','BigInt দিয়ে নির্ভুল ভগ্নাংশ'],
+                 ['History tape and a phone-friendly keypad','হিস্টরি টেপ ও ফোন-বান্ধব কীপ্যাড']]
+    },
+    'https://ruidra.github.io/Shrihan_Rudra_Biswas/p/bmi/index.html': {
+      problem: ['Checking body mass index and resting calorie needs privately, on your own device.',
+                'নিজের ফোনেই, ব্যক্তিগতভাবে BMI ও বিশ্রামে ক্যালরির চাহিদা দেখা।'],
+      features: [['BMI, BMR and a daily calorie estimate','BMI, BMR ও দৈনিক ক্যালরির অনুমান'],
+                 ['Works offline and can be installed to the home screen','অফলাইনে চলে, হোম স্ক্রিনে ইনস্টল করা যায়'],
+                 ['Nothing leaves the device','কোনো তথ্য ডিভাইসের বাইরে যায় না']]
+    },
+    'https://github.com/Ruidra/Weather': {
+      problem: ['One place for local weather, air and UV conditions, the moon, and recent nearby earthquake activity.',
+                'স্থানীয় আবহাওয়া, বায়ু ও UV, চাঁদের দশা এবং কাছাকাছি সাম্প্রতিক ভূমিকম্পের খবর এক জায়গায়।'],
+      features: [['Current conditions, hourly and 7-day forecast, and a precipitation radar','বর্তমান অবস্থা, ঘণ্টাভিত্তিক ও ৭-দিনের পূর্বাভাস, বৃষ্টির রাডার'],
+                 ['UV index, air quality and moon phase','UV সূচক, বায়ুর মান ও চাঁদের দশা'],
+                 ['Earthquakes of magnitude 3.5 and above in the last 7 days, with an alert banner','গত ৭ দিনের ৩.৫ ও তার বেশি মাত্রার ভূমিকম্প, সতর্কতা ব্যানারসহ'],
+                 ['Data from Open-Meteo and USGS; installable as an app','তথ্য Open-Meteo ও USGS থেকে; অ্যাপ হিসেবে ইনস্টল করা যায়']]
     }
-    requestAnimationFrame(f);
-  })();
-})();
+  };
+  const bnOn = () => document.body.classList.contains('bn');
+  const iconSvg = (key) => `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="${ICONS[key]}"/></svg>`;
+  const caseStyle = document.createElement('style');
+  caseStyle.textContent = `
+    .case{margin-top:4px;border-top:1px solid var(--line);padding-top:12px}
+    .case summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.9rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
+    .case summary::-webkit-details-marker{display:none}
+    .case summary::after{content:'+';font-size:1.2rem;line-height:1}
+    .case[open] summary::after{content:'−'}
+    .case-body{margin-top:10px;display:grid;gap:8px;font-size:.92rem;color:var(--muted)}
+    .case-body .cs-label{color:var(--text);font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+    .case-body ul{padding-left:18px;display:grid;gap:5px}
+    .tags span{display:inline-flex;align-items:center;gap:6px}
+  `;
+  document.head.appendChild(caseStyle);
+  const setTxt = (el, en, bn) => { el.dataset.en = en; el.dataset.bn = bn; el.textContent = bnOn() ? bn : en; };
 
-/* ---------- reveal on scroll ---------- */
-(function(){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
-})();
+  document.querySelectorAll('#projGrid .proj').forEach(p => {
+    const thumb = p.querySelector('a.thumb');
+    const key = thumb ? thumb.getAttribute('href') : '';
+    const match = Object.keys(CASES).find(k => k.toLowerCase() === key.toLowerCase());
+    const c = match ? CASES[match] : null;
 
-/* ---------- count up ---------- */
-(function(){
-  var els=document.querySelectorAll('[data-count]');
-  els.forEach(function(el){
-    var to=+el.dataset.count,t0=performance.now(),d=1400;
-    function tick(t){var p=Math.min((t-t0)/d,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(tick)}
-    requestAnimationFrame(tick);
-  });
-})();
-
-/* ---------- 3D tilt on cards + portrait ---------- */
-(function(){
-  if(matchMedia('(hover:none)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  function bind(el,max){
-    el.addEventListener('pointermove',function(e){
-      var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-      el.style.transform='perspective(900px) rotateY('+(x*max)+'deg) rotateX('+(-y*max)+'deg) translateZ(8px)';
+    // technology chips with recognisable icons
+    p.querySelectorAll('.tags span').forEach(s => {
+      const label = s.textContent.trim();
+      const iconKey = ICON_MAP[label];
+      if (iconKey && ICONS[iconKey]) {
+        s.innerHTML = iconSvg(iconKey);
+        s.append(document.createTextNode(label));
+      }
     });
-    el.addEventListener('pointerleave',function(){el.style.transform=''});
-  }
-  document.querySelectorAll('.tilt').forEach(function(el){bind(el,9)});
-  bind(document.getElementById('portrait'),16);
-})();
 
-/* ---------- project filter + arrows ---------- */
-(function(){
-  var track=document.getElementById('track');
-  document.querySelectorAll('.filters [data-f]').forEach(function(btn){
-    btn.onclick=function(){
-      document.querySelectorAll('.filters [data-f]').forEach(function(x){x.classList.remove('on')});
-      btn.classList.add('on');
-      var f=btn.dataset.f;
-      track.querySelectorAll('.proj').forEach(function(c){c.style.display=(f==='all'||c.dataset.t===f)?'':'none'});
-      track.scrollTo({left:0,behavior:'smooth'});
+    if (!c) return;
+    const det = document.createElement('details');
+    det.className = 'case';
+    const sum = document.createElement('summary');
+    setTxt(sum, 'Case study', 'বিস্তারিত');
+    const body = document.createElement('div');
+    body.className = 'case-body';
+    const l1 = document.createElement('p'); l1.className = 'cs-label'; setTxt(l1, 'Problem it solves', 'কোন সমস্যার সমাধান');
+    const pr = document.createElement('p'); setTxt(pr, c.problem[0], c.problem[1]);
+    const l2 = document.createElement('p'); l2.className = 'cs-label'; setTxt(l2, 'Key features', 'মূল বৈশিষ্ট্য');
+    const ul = document.createElement('ul');
+    c.features.forEach(([en, bn]) => { const li = document.createElement('li'); setTxt(li, en, bn); ul.appendChild(li); });
+    body.append(l1, pr, l2, ul);
+    det.append(sum, body);
+    const links = p.querySelector('.proj-links');
+    const after = p.querySelector('.body');
+    if (links) links.before(det); else if (after) after.appendChild(det);
+  });
+
+  /* ---------- live vs source-only labels ---------- */
+  document.querySelectorAll('#projGrid .proj').forEach(p => {
+    const links = p.querySelector('.proj-links');
+    const isLive = links && /Live demo/.test(links.textContent);
+    const tag = document.createElement('span');
+    tag.className = 'status ' + (isLive ? 'live' : 'src');
+    const bnTxt = isLive ? 'লাইভ ডেমো' : 'শুধু সোর্স কোড';
+    tag.dataset.en = isLive ? 'Live demo' : 'Source code only';
+    tag.dataset.bn = bnTxt;
+    tag.textContent = tag.dataset.en;
+    const body = p.querySelector('.body');
+    if (body) body.insertBefore(tag, body.firstChild);
+    if (document.body.classList.contains('bn')) tag.textContent = bnTxt;
+  });
+
+  /* ---------- copy email ---------- */
+  const copyBtn = document.getElementById('copyEmail');
+  if (copyBtn) copyBtn.addEventListener('click', async () => {
+    const mail = 'shrihanrudrabiswas@gmail.com';
+    let ok = false;
+    try { await navigator.clipboard.writeText(mail); ok = true; } catch(e) {
+      const t = document.createElement('textarea'); t.value = mail; document.body.appendChild(t);
+      t.select(); try { ok = document.execCommand('copy'); } catch(e2){} t.remove();
+    }
+    const isBn = document.body.classList.contains('bn');
+    copyBtn.textContent = ok ? (isBn ? 'কপি হয়েছে ✓' : 'Copied ✓') : (isBn ? 'ব্যর্থ' : 'Failed');
+    setTimeout(() => { copyBtn.textContent = isBn ? 'কপি' : 'Copy'; }, 1800);
+  });
+
+  /* ---------- magnetic buttons (fine pointer, motion allowed) ---------- */
+  if (!reduce && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    document.querySelectorAll('.btn').forEach(b => {
+      b.addEventListener('mousemove', (e) => {
+        const r = b.getBoundingClientRect();
+        const x = e.clientX - (r.left + r.width/2), y = e.clientY - (r.top + r.height/2);
+        b.style.transform = `translate(${x*.18}px, ${y*.25}px)`;
+      });
+      b.addEventListener('mouseleave', () => { b.style.transform = ''; });
+    });
+  }
+
+  /* ---------- custom cursor ---------- */
+  if (!reduce && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    document.documentElement.classList.add('has-cursor');
+    const dot = document.getElementById('cDot'), ring = document.getElementById('cRing');
+    let rx = -100, ry = -100, dx = -100, dy = -100;
+    window.addEventListener('pointermove', (e) => { dx = e.clientX; dy = e.clientY; }, {passive:true});
+    const follow = () => {
+      rx += (dx - rx) * .18; ry += (dy - ry) * .18;
+      dot.style.transform = `translate3d(${dx}px,${dy}px,0)`;
+      ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+      requestAnimationFrame(follow);
     };
-  });
-  document.getElementById('prev').onclick=function(){track.scrollBy({left:-360,behavior:'smooth'})};
-  document.getElementById('next').onclick=function(){track.scrollBy({left:360,behavior:'smooth'})};
-})();
-/* ---------- active nav section ---------- */
-(function(){
-  var links=[].slice.call(document.querySelectorAll('.links a[href^="#"]'));
-  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.isIntersecting){links.forEach(function(a){a.classList.remove('act')});var a=map[e.target.id];if(a)a.classList.add('act');}
-  })},{rootMargin:'-45% 0px -50% 0px'});
-  ['about','skills','projects','contact'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
-})();
-
-/* ---------- typing line ---------- */
-(function(){
-  var el=document.getElementById('typed');if(!el)return;
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent='Vibe coder · Python · 3D web';return}
-  var en=['I build web apps with Python.','I make Android apps in Kotlin.','I build 3D worlds with Three.js.','I turn ideas into working tools.'];
-  var bn=['আমি Python দিয়ে ওয়েব অ্যাপ বানাই।','আমি Kotlin দিয়ে অ্যান্ড্রয়েড অ্যাপ বানাই।','আমি Three.js দিয়ে 3D জগত বানাই।','আমি আইডিয়াকে কাজের টুলে বদলাই।'];
-  var i=0,k=0,del=false;
-  function step(){
-    var list=document.body.classList.contains('bn')?bn:en, w=list[i];
-    if(!del){k++;el.textContent=w.slice(0,k);if(k>=w.length){del=true;return setTimeout(step,1600)}}
-    else{k--;el.textContent=w.slice(0,k);if(k<=0){del=false;i=(i+1)%list.length;return setTimeout(step,300)}}
-    setTimeout(step,del?28:55);
-  }
-  step();
-})();
-
-/* ---------- cursor glow (pointer devices only) ---------- */
-(function(){
-  if(matchMedia('(hover:none)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var g=document.createElement('div');
-  g.style.cssText='position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(90,176,255,.13),transparent 62%);transition:opacity .4s';
-  document.body.appendChild(g);
-  addEventListener('pointermove',function(e){g.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';g.style.opacity='1'},{passive:true});
-  document.addEventListener('pointerleave',function(){g.style.opacity='0'});
-})();
-</script>
-
-<script type="module">
-/* ---------- 3D background (Three.js) ---------- */
-import * as THREE from 'three';
-try{
-  const canvas=document.getElementById('bg');
-  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'low-power'});
-  const small=innerWidth<760;
-  renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));
-  const scene=new THREE.Scene();
-  scene.fog=new THREE.FogExp2(0x070d17,.045);
-  const camera=new THREE.PerspectiveCamera(55,1,.1,200);
-  camera.position.set(0,0,9);
-
-  scene.add(new THREE.AmbientLight(0x6688ff,.6));
-  const l1=new THREE.PointLight(0x5ab0ff,60,40);l1.position.set(6,5,6);scene.add(l1);
-  const l2=new THREE.PointLight(0x9a7bff,60,40);l2.position.set(-6,-4,5);scene.add(l2);
-  const l3=new THREE.PointLight(0x2de2c4,40,40);l3.position.set(0,-6,-2);scene.add(l3);
-
-  /* hero crystal: solid core + wireframe shell */
-  const hero=new THREE.Group();hero.position.set(small?0:4.2,small?3.2:.4,-2);scene.add(hero);
-  const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.5,1),new THREE.MeshStandardMaterial({color:0x1a3a7a,metalness:.85,roughness:.22,flatShading:true,emissive:0x0a1a3a}));
-  const shell=new THREE.Mesh(new THREE.IcosahedronGeometry(2.1,1),new THREE.MeshBasicMaterial({color:0x5ab0ff,wireframe:true,transparent:true,opacity:.35}));
-  const ring1=new THREE.Mesh(new THREE.TorusGeometry(2.9,.02,12,160),new THREE.MeshBasicMaterial({color:0x9a7bff,transparent:true,opacity:.8}));
-  const ring2=new THREE.Mesh(new THREE.TorusGeometry(3.4,.02,12,160),new THREE.MeshBasicMaterial({color:0x2de2c4,transparent:true,opacity:.6}));
-  ring1.rotation.x=1.2;ring2.rotation.y=1.1;
-  hero.add(core,shell,ring1,ring2);
-
-  /* floating code blocks */
-  const cubes=[];
-  const geos=[new THREE.BoxGeometry(.5,.5,.5),new THREE.OctahedronGeometry(.4),new THREE.TetrahedronGeometry(.45),new THREE.TorusGeometry(.3,.1,10,24)];
-  const cols=[0x5ab0ff,0x9a7bff,0x2de2c4];
-  const n=small?14:26;
-  for(let i=0;i<n;i++){
-    const m=new THREE.Mesh(geos[i%geos.length],new THREE.MeshStandardMaterial({color:cols[i%3],metalness:.6,roughness:.3,flatShading:true,transparent:true,opacity:.85}));
-    m.position.set((Math.random()-.5)*26,(Math.random()-.5)*34-6,(Math.random()-.5)*14-4);
-    m.userData={sx:Math.random()*.6+.1,sy:Math.random()*.6+.1,ph:Math.random()*6.28,y0:m.position.y};
-    scene.add(m);cubes.push(m);
-  }
-
-  /* star particles */
-  const pc=small?600:1400,pos=new Float32Array(pc*3);
-  for(let i=0;i<pc;i++){pos[i*3]=(Math.random()-.5)*50;pos[i*3+1]=(Math.random()-.5)*70;pos[i*3+2]=(Math.random()-.5)*40-6}
-  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
-  const stars=new THREE.Points(pg,new THREE.PointsMaterial({color:0x9fc4ff,size:.05,transparent:true,opacity:.8,sizeAttenuation:true}));
-  scene.add(stars);
-
-  function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
-  addEventListener('resize',resize);resize();
-
-  let mx=0,my=0,sy=0,tsy=0;
-  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-  addEventListener('scroll',()=>{tsy=scrollY},{passive:true});
-
-  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const clock=new THREE.Clock();
-  let visible=true;
-  document.addEventListener('visibilitychange',()=>{visible=!document.hidden});
-
-  function frame(){
-    requestAnimationFrame(frame);
-    if(!visible)return;
-    const t=reduce?0:clock.getElapsedTime();
-    sy+=(tsy-sy)*.08;
-    const depth=sy*.006;
-    hero.rotation.y=t*.22+mx*.8;hero.rotation.x=t*.12+my*.5;
-    shell.rotation.y=-t*.3;ring1.rotation.z=t*.4;ring2.rotation.x=-t*.3;
-    hero.position.y=(small?3.2:.4)+Math.sin(t*.8)*.25+depth*.9;
-    hero.scale.setScalar(Math.max(.35,1-sy*.0006));
-    cubes.forEach(c=>{
-      const d=c.userData;
-      c.rotation.x=t*d.sx;c.rotation.y=t*d.sy;
-      c.position.y=d.y0+Math.sin(t*.6+d.ph)*.6+depth*(1.4+d.sx);
+    follow();
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => ring.classList.add('hot'));
+      el.addEventListener('mouseleave', () => ring.classList.remove('hot'));
     });
-    stars.rotation.y=t*.01;stars.position.y=depth*.5;
-    camera.position.x+=(mx*1.4-camera.position.x)*.04;
-    camera.position.y+=(-my*1-camera.position.y-depth*.15)*.04;
-    camera.lookAt(0,-depth*.15,0);
-    l1.position.x=6+Math.sin(t)*3;l2.position.x=-6+Math.cos(t*.8)*3;
-    renderer.render(scene,camera);
   }
-  frame();
-}catch(err){console.warn('3D background disabled:',err)}
+
+  /* ---------- 3D background (Three.js) ---------- */
+  const stage = document.getElementById('stage');
+  if (!reduce && window.THREE && stage) {
+    try {
+      const W = () => stage.clientWidth, H = () => stage.clientHeight;
+      const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(W(), H());
+      stage.innerHTML = ''; stage.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(55, W()/H(), .1, 100);
+      camera.position.set(0, 0, 9);
+
+      const mat = (color, op) => new THREE.MeshBasicMaterial({color, wireframe:true, transparent:true, opacity:op});
+      const core = new THREE.Mesh(new THREE.IcosahedronGeometry(2.1, 1), mat(0x5eead4, .45));
+      const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(3.1, 0), mat(0x818cf8, .22));
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(4.2, .015, 8, 160), new THREE.MeshBasicMaterial({color:0xfbbf24, transparent:true, opacity:.5}));
+      ring.rotation.x = Math.PI/2.6;
+      scene.add(core, shell, ring);
+
+      // particle field
+      const N = 900, pos = new Float32Array(N*3);
+      for (let i=0;i<N;i++){
+        const r = 5 + Math.random()*6, t = Math.random()*Math.PI*2, p = Math.acos(2*Math.random()-1);
+        pos[i*3]=r*Math.sin(p)*Math.cos(t); pos[i*3+1]=r*Math.sin(p)*Math.sin(t); pos[i*3+2]=r*Math.cos(p);
+      }
+      const pg = new THREE.BufferGeometry();
+      pg.setAttribute('position', new THREE.BufferAttribute(pos,3));
+      const pts = new THREE.Points(pg, new THREE.PointsMaterial({color:0x5eead4, size:.035, transparent:true, opacity:.7}));
+      scene.add(pts);
+
+      let mx = 0, my = 0;
+      window.addEventListener('pointermove', (e) => {
+        mx = (e.clientX / window.innerWidth - .5);
+        my = (e.clientY / window.innerHeight - .5);
+      }, {passive:true});
+
+      let visible = true;
+      new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(stage);
+
+      const clock = new THREE.Clock();
+      const loop = () => {
+        requestAnimationFrame(loop);
+        if (!visible) return;
+        const t = clock.getElapsedTime();
+        core.rotation.y = t*.25 + mx*.8; core.rotation.x = t*.15 + my*.6;
+        shell.rotation.y = -t*.12; shell.rotation.z = t*.08;
+        ring.rotation.z = t*.1;
+        pts.rotation.y = t*.03 + mx*.2; pts.rotation.x = my*.15;
+        camera.position.x += (mx*1.2 - camera.position.x)*.04;
+        camera.position.y += (-my*1.2 - camera.position.y)*.04;
+        camera.lookAt(0,0,0);
+        renderer.render(scene, camera);
+      };
+      loop();
+
+      window.addEventListener('resize', () => {
+        renderer.setSize(W(), H());
+        camera.aspect = W()/H(); camera.updateProjectionMatrix();
+      });
+    } catch (err) {
+      /* WebGL unavailable: the CSS gradient fallback stays visible */
+    }
+  }
+})();
 </script>
 </body>
 </html>
