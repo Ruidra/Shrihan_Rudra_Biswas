@@ -207,6 +207,16 @@ footer a{color:var(--accent)}
   .rv{opacity:1;transform:none}
 }
 .skip-link{position:absolute;left:-9999px;top:8px;background:#5eead4;color:#070d17;padding:8px 14px;border-radius:8px;z-index:999}.skip-link:focus{left:12px}
+
+/* ---------- 3D project gallery ---------- */
+.gallery3d{padding-top:40px}
+.orbit{position:relative;height:min(80vh,680px);width:100%;overflow:hidden;border-radius:28px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 40%,#12233d 0%,#070d17 72%);margin-top:30px;touch-action:none;box-shadow:0 40px 100px -40px rgba(94,234,212,.25)}
+.orbit canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.orbit canvas.grabbing{cursor:grabbing}
+.orbit canvas.hot{cursor:pointer}
+.orbit-name{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);padding:10px 20px;border-radius:999px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .25s;white-space:nowrap;color:var(--text)}
+.orbit-name.show{opacity:1}
+.orbit-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);padding:20px;text-align:center}
 </style>
 </head>
 <body>
@@ -338,6 +348,17 @@ footer a{color:var(--accent)}
           <li data-en="AI-assisted development" data-bn="AI-সহায়তায় ডেভেলপমেন্ট">AI-assisted development</li>
         </ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery3d" class="gallery3d">
+  <div class="wrap">
+    <div class="eyebrow rv" data-en="3D gallery" data-bn="৩ডি গ্যালারি">3D gallery</div>
+    <h2 class="rv" data-en="Step inside my projects" data-bn="আমার প্রজেক্টের ভেতরে ঢুকুন">Step inside my projects</h2>
+    <p class="lead rv" data-en="Drag to spin the ring. Click a card to open the project." data-bn="ঘোরাতে টেনে ধরুন। কার্ডে ক্লিক করে প্রজেক্ট খুলুন।">Drag to spin the ring. Click a card to open the project.</p>
+    <div class="orbit rv" id="orbit" aria-label="3D project gallery">
+      <p class="orbit-fallback" data-en="Your browser cannot show 3D here. All projects are listed below." data-bn="এই ব্রাউজারে ৩ডি দেখানো যাচ্ছে না। নিচে সব প্রজেক্ট আছে।">Your browser cannot show 3D here. All projects are listed below.</p>
     </div>
   </div>
 </section>
@@ -826,6 +847,151 @@ footer a{color:var(--accent)}
       /* WebGL unavailable: the CSS gradient fallback stays visible */
     }
   }
+})();
+</script>
+
+<script>
+/* 3D project gallery: cards form a ring around the viewer, drag to spin, click to open */
+(function(){
+  const host = document.getElementById('orbit');
+  if (!host || !window.THREE) return;
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); } catch (e) { return; }
+  const fallback = host.querySelector('.orbit-fallback'); if (fallback) fallback.remove();
+
+  const PROJECTS = [
+    {name:'S.A.M-CHAT 2.0', tag:'Android · AI', img:'img/sam.jpg', url:'https://github.com/Ruidra/S.A.M-CHAT-2.0'},
+    {name:'PROJECT TERRA', tag:'3D game', img:'img/terra.jpg', url:'https://project-terra-topaz.vercel.app/'},
+    {name:'SaveSmart', tag:'Web app', img:'img/savings.jpg', url:'p/savings/index.html'},
+    {name:'HSC Periodic Table', tag:'Web app', img:'img/periodic.jpg', url:'p/periodic/index.html'},
+    {name:'Radix Calculator', tag:'Web app', img:'img/radix.jpg', url:'p/radix/index.html'},
+    {name:'BMI & BMR', tag:'Web app', img:'img/bmi.jpg', url:'p/bmi/index.html'},
+    {name:'Tuition Routine', tag:'Web app', img:'img/routine.jpg', url:'p/routine/index.html'},
+    {name:'Focus Guard', tag:'Android', img:'img/focus.jpg', url:'https://github.com/Ruidra/Focus-Guard'},
+    {name:'Weather & Sky', tag:'App', img:'img/weather.jpg', url:'https://github.com/Ruidra/Weather'}
+  ];
+
+  const CW = 512, CH = 320, IMGH = 236;
+  function paint(g, p, img){
+    g.fillStyle = '#0b1424'; g.fillRect(0, 0, CW, CH);
+    if (img && img.complete && img.naturalWidth){
+      const s = Math.max(CW / img.naturalWidth, IMGH / img.naturalHeight);
+      const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+      g.drawImage(img, (CW - dw) / 2, (IMGH - dh) / 2, dw, dh);
+    }
+    g.fillStyle = 'rgba(7,13,23,.94)'; g.fillRect(0, IMGH, CW, CH - IMGH);
+    g.fillStyle = '#5eead4'; g.fillRect(0, IMGH, CW, 3);
+    g.fillStyle = '#e8f1ff'; g.font = 'bold 30px Arial, sans-serif'; g.fillText(p.name, 22, IMGH + 48);
+    g.fillStyle = '#8fa3bf'; g.font = '22px Arial, sans-serif'; g.fillText(p.tag, 22, IMGH + 80);
+  }
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const canvas = renderer.domElement;
+  host.appendChild(canvas);
+  const nameEl = document.createElement('div');
+  nameEl.className = 'orbit-name';
+  host.appendChild(nameEl);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(62, 1, 0.1, 100);
+  camera.position.set(0, 0, 0);
+  const group = new THREE.Group();
+  scene.add(group);
+
+  const R = 8;
+  const geo = new THREE.PlaneGeometry(3.6, 2.25);
+  const cards = [];
+  PROJECTS.forEach((p, i) => {
+    const c = document.createElement('canvas');
+    c.width = CW; c.height = CH;
+    const g = c.getContext('2d');
+    const tex = new THREE.CanvasTexture(c);
+    paint(g, p, null);
+    const img = new Image();
+    img.onload = () => { paint(g, p, img); tex.needsUpdate = true; };
+    img.src = p.img;
+    const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({map: tex}));
+    const a = (i / PROJECTS.length) * Math.PI * 2;
+    const tier = (i % 2 ? 0.9 : -0.9);
+    mesh.position.set(Math.sin(a) * R, tier, Math.cos(a) * R);
+    mesh.lookAt(0, tier, 0);
+    mesh.userData = {url: p.url, name: p.name, tag: p.tag};
+    group.add(mesh);
+    cards.push(mesh);
+  });
+
+  function size(){
+    const w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  size();
+  window.addEventListener('resize', size);
+
+  const ray = new THREE.Raycaster();
+  const ndc = new THREE.Vector2();
+  let hovered = null, dragging = false, moved = 0, lastX = 0, vel = 0, visible = true;
+
+  function hit(e){
+    const r = canvas.getBoundingClientRect();
+    ndc.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    ndc.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+    ray.setFromCamera(ndc, camera);
+    const found = ray.intersectObjects(cards, false);
+    return found.length ? found[0].object : null;
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    dragging = true; moved = 0; lastX = e.clientX; vel = 0;
+    canvas.setPointerCapture(e.pointerId);
+    canvas.classList.add('grabbing');
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (dragging){
+      const dx = e.clientX - lastX; lastX = e.clientX;
+      moved += Math.abs(dx);
+      vel = dx * 0.004;
+      group.rotation.y += vel;
+      return;
+    }
+    const m = hit(e);
+    hovered = m;
+    canvas.classList.toggle('hot', !!m);
+    if (m){ nameEl.textContent = m.userData.name + '  ·  ' + m.userData.tag; nameEl.classList.add('show'); }
+    else nameEl.classList.remove('show');
+  });
+  canvas.addEventListener('pointerup', (e) => {
+    dragging = false;
+    canvas.classList.remove('grabbing');
+    if (moved < 6){
+      const m = hit(e);
+      if (m) window.open(m.userData.url, '_blank', 'noopener');
+    }
+  });
+  canvas.addEventListener('pointerleave', () => {
+    hovered = null; nameEl.classList.remove('show'); canvas.classList.remove('hot');
+  });
+
+  const io = new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; });
+  io.observe(host);
+
+  function tick(){
+    requestAnimationFrame(tick);
+    if (!visible) return;
+    if (!dragging){
+      if (Math.abs(vel) > 0.0001){ group.rotation.y += vel; vel *= 0.94; }
+      else if (!reduce) group.rotation.y += 0.0015;
+    }
+    cards.forEach((c) => {
+      const t = c === hovered ? 1.08 : 1;
+      c.scale.x += (t - c.scale.x) * 0.15;
+      c.scale.y = c.scale.x;
+    });
+    renderer.render(scene, camera);
+  }
+  tick();
 })();
 </script>
 </body>
