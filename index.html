@@ -217,6 +217,44 @@ footer a{color:var(--accent)}
 .orbit-name{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);padding:10px 20px;border-radius:999px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .25s;white-space:nowrap;color:var(--text)}
 .orbit-name.show{opacity:1}
 .orbit-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);padding:20px;text-align:center}
+
+/* ---------- cinematic 3D sections ---------- */
+[hidden]{display:none!important}
+.galaxy,.holo,.orbit{position:relative;height:min(78vh,640px);width:100%;overflow:hidden;border-radius:28px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 45%,#131c38 0%,#05070f 75%);margin-top:28px;box-shadow:0 40px 100px -40px rgba(94,234,212,.22)}
+.holo{height:min(70vh,560px)}
+.galaxy .hud,.holo .hud{position:absolute;left:18px;top:16px;z-index:2;font-size:.85rem;color:var(--muted);pointer-events:none}
+.galaxy canvas,.holo canvas{cursor:default}
+.glass{background:rgba(12,18,34,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(94,234,212,.25);border-radius:20px;color:var(--text)}
+.gx-panel{position:absolute;right:16px;top:16px;z-index:3;width:min(340px,calc(100% - 32px));padding:22px}
+.gx-panel small{color:#5eead4;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+.gx-panel h3{margin:6px 0 8px;font-size:1.5rem}
+.gx-panel p{color:var(--muted);line-height:1.6;margin:0 0 10px}
+.gx-panel .gx-exp b{color:var(--text);display:block;margin-bottom:4px}
+.gx-panel .x,.pp-card .x{position:absolute;right:12px;top:10px;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer;line-height:1}
+.gx-reset{position:absolute;left:16px;bottom:16px;z-index:3;background:var(--card);border:1px solid var(--line);color:var(--text);padding:9px 18px;border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem}
+.ex-filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.ex-filters button{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:8px 16px;border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem}
+.ex-filters button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.orbit{cursor:grab}
+.orbit canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.orbit canvas.grabbing{cursor:grabbing}
+.orbit canvas.hot{cursor:pointer}
+.orbit-name{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;background:var(--card);border:1px solid var(--line);padding:10px 20px;border-radius:999px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .25s;white-space:nowrap;color:var(--text)}
+.orbit-name.show{opacity:1}
+.orbit-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);padding:20px;text-align:center}
+.pp{position:fixed;inset:0;z-index:1000;background:rgba(3,6,12,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}
+.pp-card{position:relative;width:min(900px,100%);max-height:92vh;overflow:auto;padding:22px}
+.pp-grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:760px){.pp-grid{grid-template-columns:1.15fr 1fr;align-items:start}}
+.pp-img{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0b1424}
+.pp-img img{width:100%;display:block}
+.pp-info h3{margin:0 0 10px;font-size:1.6rem;padding-right:30px}
+.pp-info p{color:var(--muted);line-height:1.6}
+.pp-info .tags{margin:8px 0 12px}
+.pp-nav{display:flex;gap:10px;margin-top:16px}
+.pp-nav button{background:var(--card);border:1px solid var(--line);color:var(--text);padding:9px 16px;border-radius:999px;cursor:pointer;font:inherit}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:rgba(12,18,34,.95);border:1px solid rgba(94,234,212,.35);color:var(--text);padding:11px 20px;border-radius:999px;opacity:0;transition:opacity .3s,transform .3s;z-index:1100;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -313,6 +351,17 @@ footer a{color:var(--accent)}
     <div class="eyebrow rv" data-en="Skills" data-bn="দক্ষতা">Skills</div>
     <h2 class="rv" data-en="What I can do" data-bn="আমি যা পারি">What I can do</h2>
     <p class="lead rv" data-en="The tools I reach for, from a quick Python script to a full Android app." data-bn="ছোট Python স্ক্রিপ্ট থেকে পূর্ণাঙ্গ অ্যান্ড্রয়েড অ্যাপ পর্যন্ত—যে টুলগুলো আমি ব্যবহার করি।">The tools I reach for, from a quick Python script to a full Android app.</p>
+    <div class="galaxy rv" id="galaxy" aria-label="3D skills galaxy">
+      <div class="hud" data-en="Click any object to explore it" data-bn="যেকোনো অবজেক্টে ক্লিক করে জানুন">Click any object to explore it</div>
+      <button class="gx-reset" id="gxReset" hidden data-en="Reset view" data-bn="আগের ভিউ">Reset view</button>
+      <div class="gx-panel glass" id="gxPanel" hidden>
+        <button class="x" id="gxClose" aria-label="Close">×</button>
+        <small id="gxCat"></small>
+        <h3 id="gxName"></h3>
+        <p id="gxDesc"></p>
+        <p class="gx-exp"><b data-en="My experience" data-bn="আমার অভিজ্ঞতা">My experience</b><span id="gxExp"></span></p>
+      </div>
+    </div>
     <div class="skill-grid">
       <div class="skill rv" data-tilt>
         <div class="ico">{ }</div>
@@ -354,14 +403,39 @@ footer a{color:var(--accent)}
 
 <section id="gallery3d" class="gallery3d">
   <div class="wrap">
-    <div class="eyebrow rv" data-en="3D gallery" data-bn="৩ডি গ্যালারি">3D gallery</div>
-    <h2 class="rv" data-en="Step inside my projects" data-bn="আমার প্রজেক্টের ভেতরে ঢুকুন">Step inside my projects</h2>
-    <p class="lead rv" data-en="Drag to spin the ring. Click a card to open the project." data-bn="ঘোরাতে টেনে ধরুন। কার্ডে ক্লিক করে প্রজেক্ট খুলুন।">Drag to spin the ring. Click a card to open the project.</p>
+    <div class="eyebrow rv" data-en="3D exhibition" data-bn="৩ডি প্রদর্শনী">3D exhibition</div>
+    <h2 class="rv" data-en="Project exhibition" data-bn="প্রজেক্ট প্রদর্শনী">Project exhibition</h2>
+    <p class="lead rv" data-en="Drag to spin. Click a screen to open the project panel, then use Previous and Next." data-bn="ঘোরাতে টেনে ধরুন। স্ক্রিনে ক্লিক করে প্রজেক্ট দেখুন, তারপর আগের ও পরের বোতাম ব্যবহার করুন।">Drag to spin. Click a screen to open the project panel, then use Previous and Next.</p>
+    <div class="ex-filters rv" id="exFilters">
+      <button class="on" data-filter="all" data-en="All" data-bn="সব">All</button>
+      <button data-filter="web" data-en="Web apps" data-bn="ওয়েব অ্যাপ">Web apps</button>
+      <button data-filter="android" data-en="Android" data-bn="অ্যান্ড্রয়েড">Android</button>
+      <button data-filter="3d" data-en="3D" data-bn="3D">3D</button>
+    </div>
     <div class="orbit rv" id="orbit" aria-label="3D project gallery">
       <p class="orbit-fallback" data-en="Your browser cannot show 3D here. All projects are listed below." data-bn="এই ব্রাউজারে ৩ডি দেখানো যাচ্ছে না। নিচে সব প্রজেক্ট আছে।">Your browser cannot show 3D here. All projects are listed below.</p>
     </div>
   </div>
 </section>
+
+<div class="pp" id="pp" hidden>
+  <div class="pp-card glass">
+    <button class="x" id="ppClose" aria-label="Close">×</button>
+    <div class="pp-grid">
+      <div class="pp-img"><img id="ppImg" alt="" loading="lazy"></div>
+      <div class="pp-info">
+        <h3 id="ppName"></h3>
+        <div class="tags" id="ppTags"></div>
+        <p id="ppDesc"></p>
+        <div class="proj-links" id="ppLinks"></div>
+        <div class="pp-nav">
+          <button id="ppPrev" data-en="← Previous" data-bn="← আগের">← Previous</button>
+          <button id="ppNext" data-en="Next →" data-bn="পরের →">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <section id="projects">
   <div class="wrap">
@@ -486,6 +560,9 @@ footer a{color:var(--accent)}
     <div class="eyebrow rv" data-en="Contact" data-bn="যোগাযোগ">Contact</div>
     <h2 class="rv" data-en="Let us build something together" data-bn="চলুন একসাথে কিছু বানাই">Let us build something together</h2>
     <p class="lead rv" data-en="Have an idea, a question or a project? Send me a message. Best way: Email or Telegram." data-bn="কোনো আইডিয়া, প্রশ্ন বা প্রজেক্ট আছে? আমাকে মেসেজ দিন। সবচেয়ে সহজ উপায়: ইমেইল বা টেলিগ্রাম।">Have an idea, a question or a project? Send me a message. Best way: Email or Telegram.</p>
+    <div class="holo rv" id="holo" aria-label="Contact hub">
+      <div class="hud" data-en="Click a node to connect. Email copies my address." data-bn="নোডে ক্লিক করে যোগাযোগ করুন। ইমেইলে ক্লিক করলে ঠিকানা কপি হবে।">Click a node to connect. Email copies my address.</div>
+    </div>
     <div class="contact-grid">
       <div class="c-card email rv"><a href="mailto:shrihanrudrabiswas@gmail.com" style="display:flex;align-items:center;gap:16px;flex:1;min-width:0"><div class="ci">@</div><div><small data-en="Email" data-bn="ইমেইল">Email</small><strong>shrihanrudrabiswas@gmail.com</strong></div></a><button class="copy-btn" id="copyEmail" type="button" data-en="Copy" data-bn="কপি">Copy</button></div>
       <a class="c-card rv" href="https://t.me/SHRIHAN_RUDRA_BISWAS" target="_blank" rel="noopener"><div class="ci">T</div><div><small>Telegram</small><strong>@SHRIHAN_RUDRA_BISWAS</strong></div></a>
@@ -851,29 +928,262 @@ footer a{color:var(--accent)}
 </script>
 
 <script>
-/* 3D project gallery: cards form a ring around the viewer, drag to spin, click to open */
+/* ===== Cinematic 3D upgrade: skills galaxy, project exhibition, contact hub ===== */
 (function(){
-  const host = document.getElementById('orbit');
-  if (!host || !window.THREE) return;
-  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let renderer;
-  try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); } catch (e) { return; }
-  const fallback = host.querySelector('.orbit-fallback'); if (fallback) fallback.remove();
+  const $ = (s) => document.querySelector(s);
+  const isBn = () => document.body.classList.contains('bn');
+  const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const mobile = !!(window.matchMedia && matchMedia('(max-width: 768px)').matches);
+  const hasThree = !!window.THREE;
+  const TAU = Math.PI * 2;
+  const wrap = (a) => ((a % TAU) + TAU + Math.PI) % TAU - Math.PI;
 
-  const PROJECTS = [
-    {name:'S.A.M-CHAT 2.0', tag:'Android · AI', img:'img/sam.jpg', url:'https://github.com/Ruidra/S.A.M-CHAT-2.0'},
-    {name:'PROJECT TERRA', tag:'3D game', img:'img/terra.jpg', url:'https://project-terra-topaz.vercel.app/'},
-    {name:'SaveSmart', tag:'Web app', img:'img/savings.jpg', url:'p/savings/index.html'},
-    {name:'HSC Periodic Table', tag:'Web app', img:'img/periodic.jpg', url:'p/periodic/index.html'},
-    {name:'Radix Calculator', tag:'Web app', img:'img/radix.jpg', url:'p/radix/index.html'},
-    {name:'BMI & BMR', tag:'Web app', img:'img/bmi.jpg', url:'p/bmi/index.html'},
-    {name:'Tuition Routine', tag:'Web app', img:'img/routine.jpg', url:'p/routine/index.html'},
-    {name:'Focus Guard', tag:'Android', img:'img/focus.jpg', url:'https://github.com/Ruidra/Focus-Guard'},
-    {name:'Weather & Sky', tag:'App', img:'img/weather.jpg', url:'https://github.com/Ruidra/Weather'}
+  function webgl(){
+    try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); }
+    catch (e) { return false; }
+  }
+
+  /* GSAP + ScrollTrigger are loaded only when a 3D section is about to appear */
+  let gsapP = null;
+  function loadGsap(){
+    if (window.gsap) return Promise.resolve();
+    if (gsapP) return gsapP;
+    gsapP = new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js';
+      s.onload = () => {
+        const t = document.createElement('script');
+        t.src = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js';
+        t.onload = () => { if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger); resolve(); };
+        t.onerror = () => resolve();
+        document.head.appendChild(t);
+      };
+      s.onerror = () => resolve();
+      document.head.appendChild(s);
+    });
+    return gsapP;
+  }
+
+  function glow(rgba){
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    const g = c.getContext('2d');
+    const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gr.addColorStop(0, rgba); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    return new THREE.Sprite(new THREE.SpriteMaterial({map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending}));
+  }
+
+  function label(text){
+    const c = document.createElement('canvas'); c.width = 256; c.height = 64;
+    const g = c.getContext('2d');
+    g.font = 'bold 30px Arial, sans-serif'; g.fillStyle = '#e8f1ff';
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 128, 34);
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false}));
+    sp.scale.set(2.2, 0.55, 1);
+    return sp;
+  }
+
+  function toast(msg){
+    const t = $('#toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1900);
+  }
+
+  /* Shared Three.js scene factory. Rendering pauses while the host is off-screen. */
+  function makeScene(host, opt){
+    const renderer = new THREE.WebGLRenderer({antialias: !mobile, alpha: true, powerPreference: 'low-power'});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2));
+    const canvas = renderer.domElement;
+    canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none';
+    host.appendChild(canvas);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(opt.fov, 1, 0.1, 200);
+    if (opt.pos) camera.position.set(opt.pos[0], opt.pos[1], opt.pos[2]);
+    if (opt.look) camera.lookAt(opt.look[0], opt.look[1], opt.look[2]);
+    const size = () => {
+      const w = host.clientWidth, h = host.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+    };
+    size();
+    window.addEventListener('resize', size);
+    const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+    const hit = (e, objs) => {
+      const r = canvas.getBoundingClientRect();
+      ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      const f = ray.intersectObjects(objs, false);
+      return f.length ? f[0].object : null;
+    };
+    const frames = [];
+    let visible = false;
+    const vio = new IntersectionObserver((es) => { visible = es[0].isIntersecting; });
+    vio.observe(host);
+    const loop = () => {
+      requestAnimationFrame(loop);
+      if (!visible) return;
+      const t = performance.now() / 1000;
+      for (let i = 0; i < frames.length; i++) frames[i](t);
+      renderer.render(scene, camera);
+    };
+    return {
+      scene, camera, canvas, hit, size,
+      frame: (fn) => frames.push(fn),
+      start: () => requestAnimationFrame(loop)
+    };
+  }
+
+  /* Start a 3D scene only once it is close to the viewport (lazy load) */
+  function lazyInit(host, fn){
+    if (!host || !hasThree || !webgl()) return;
+    const o = new IntersectionObserver((es) => {
+      if (es[0].isIntersecting){
+        o.disconnect();
+        loadGsap();
+        fn();
+      }
+    }, {rootMargin: '250px'});
+    o.observe(host);
+  }
+
+  /* ---------- 1. Skills galaxy ---------- */
+  const TECH = [
+    {n:'Python', cat:0, desc:['A clear, readable language I use for scripts and small tools.','ছোট স্ক্রিপ্ট ও টুল বানানোর জন্য ব্যবহার করি এমন একটি সহজ ভাষা।'], exp:['Listed among my core languages. Used for small scripts and tools.','আমার মূল ভাষাগুলোর একটি। ছোট স্ক্রিপ্ট ও টুলে ব্যবহার করি।']},
+    {n:'JavaScript', cat:0, desc:['The logic behind my interactive web apps.','আমার ইন্টারঅ্যাকটিভ ওয়েব অ্যাপের যুক্তি এই ভাষায় লেখা।'], exp:['Used in SaveSmart, Radix Calculator, BMI & BMR, Tuition Routine and Weather & Sky.','SaveSmart, Radix Calculator, BMI & BMR, Tuition Routine ও Weather & Sky-তে ব্যবহার করা হয়েছে।']},
+    {n:'HTML', cat:0, desc:['The structure of every page I build.','আমার প্রতিটি পেজের কাঠামো।'], exp:['Used in every web app on this site.','এই সাইটের প্রতিটি ওয়েব অ্যাপে ব্যবহার করা হয়েছে।']},
+    {n:'CSS', cat:0, desc:['Layout, colour and the look of each app.','লেআউট, রং ও প্রতিটি অ্যাপের চেহারা।'], exp:['Used to style SaveSmart and the other web apps here.','SaveSmart ও এখানকার অন্যান্য ওয়েব অ্যাপের স্টাইলে ব্যবহার করা হয়েছে।']},
+    {n:'Kotlin', cat:0, desc:['The language for my Android apps.','আমার অ্যান্ড্রয়েড অ্যাপের ভাষা।'], exp:['Used for Focus Guard and S.A.M-CHAT 2.0.','Focus Guard ও S.A.M-CHAT 2.0-এ ব্যবহার করা হয়েছে।']},
+    {n:'Firebase', cat:1, desc:['Backend services for real-time features.','রিয়েল-টাইম ফিচারের জন্য ব্যাকএন্ড সার্ভিস।'], exp:['Used in S.A.M-CHAT 2.0.','S.A.M-CHAT 2.0-এ ব্যবহার করা হয়েছে।']},
+    {n:'Supabase', cat:1, desc:['An open-source database and login backend.','ওপেন-সোর্স ডেটাবেস ও লগইন ব্যাকএন্ড।'], exp:['Used in S.A.M-CHAT 2.0.','S.A.M-CHAT 2.0-এ ব্যবহার করা হয়েছে।']},
+    {n:'GitHub', cat:1, desc:['Where my code lives and where this site is hosted.','আমার কোড থাকে এখানে, এই সাইটও এখান থেকেই হোস্ট হয়।'], exp:['Hosts my repositories and serves this site with GitHub Pages.','আমার রিপোজিটরি রাখি এবং GitHub Pages দিয়ে এই সাইট চালাই।']},
+    {n:'Gemini AI', cat:2, desc:['Google\'s AI models, used for assistant features.','Google-এর AI মডেল, সহকারী ফিচারে ব্যবহার করি।'], exp:['The AI assistant in S.A.M-CHAT 2.0 can switch between Gemini, Groq, OpenRouter and Ollama.','S.A.M-CHAT 2.0-এর AI সহকারী Gemini, Groq, OpenRouter ও Ollama-র মধ্যে বদলাতে পারে।']},
+    {n:'Three.js', cat:2, desc:['A 3D library for the browser.','ব্রাউজারের জন্য একটি 3D লাইব্রেরি।'], exp:['Used in PROJECT TERRA and in the 3D parts of this site.','PROJECT TERRA ও এই সাইটের 3D অংশে ব্যবহার করা হয়েছে।']}
   ];
+  const CATN = [['Programming languages','প্রোগ্রামিং ভাষা'], ['Tools & platforms','টুল ও প্ল্যাটফর্ম'], ['AI & 3D','AI ও 3D']];
+  const CATC = [0x5eead4, 0x818cf8, 0xfbbf24];
+  const CATR = [3.1, 5, 6.8];
+  const CATS = [0.22, 0.15, 0.1];
 
+  function initGalaxy(){
+    const host = $('#galaxy');
+    if (!host) return;
+    const S = makeScene(host, {fov: 50, pos: [0, 4, 15], look: [0, 0, 0]});
+    const scene = S.scene, camera = S.camera, cv = S.canvas;
+    scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+    const core = new THREE.PointLight(0x8b5cf6, 2.4, 40); scene.add(core);
+
+    const coreG = new THREE.Group(); scene.add(coreG);
+    const wire = new THREE.Mesh(new THREE.IcosahedronGeometry(1.25, 1), new THREE.MeshBasicMaterial({color: 0x8b5cf6, wireframe: true, transparent: true, opacity: 0.6}));
+    const orb = new THREE.Mesh(new THREE.SphereGeometry(0.75, 32, 32), new THREE.MeshStandardMaterial({color: 0x5eead4, emissive: 0x5eead4, emissiveIntensity: 1.1, roughness: 0.2, metalness: 0.1}));
+    const halo = glow('rgba(94,234,212,1)'); halo.scale.set(5.5, 5.5, 1);
+    coreG.add(wire, orb, halo);
+
+    CATR.forEach((r, i) => {
+      const ring = new THREE.Mesh(new THREE.RingGeometry(r - 0.012, r + 0.012, 180), new THREE.MeshBasicMaterial({color: CATC[i], transparent: true, opacity: 0.22, side: THREE.DoubleSide}));
+      ring.rotation.x = Math.PI / 2 + i * 0.16;
+      scene.add(ring);
+    });
+
+    const N = mobile ? 600 : 1500;
+    const pos = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++){
+      const r = 18 + Math.random() * 22, th = Math.random() * TAU, ph = Math.acos(2 * Math.random() - 1);
+      pos[i*3] = r * Math.sin(ph) * Math.cos(th); pos[i*3+1] = r * Math.cos(ph); pos[i*3+2] = r * Math.sin(ph) * Math.sin(th);
+    }
+    const sg = new THREE.BufferGeometry();
+    sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const stars = new THREE.Points(sg, new THREE.PointsMaterial({color: 0xcfe8ff, size: 0.06, transparent: true, opacity: 0.75}));
+    scene.add(stars);
+
+    const geos = [
+      () => new THREE.OctahedronGeometry(0.42),
+      () => new THREE.IcosahedronGeometry(0.46, 0),
+      () => new THREE.TorusGeometry(0.36, 0.13, 16, 40)
+    ];
+    const counts = [0, 0, 0];
+    const totals = [0, 0, 0];
+    TECH.forEach((t) => totals[t.cat]++);
+    const objs = TECH.map((t) => {
+      const k = counts[t.cat]++;
+      const mat = new THREE.MeshStandardMaterial({color: CATC[t.cat], emissive: CATC[t.cat], emissiveIntensity: 0.25, roughness: 0.35, metalness: 0.4});
+      const mesh = new THREE.Mesh(geos[t.cat](), mat);
+      const lb = label(t.n); lb.position.y = 0.95; mesh.add(lb);
+      scene.add(mesh);
+      return {mesh, t, r: CATR[t.cat], speed: CATS[t.cat], angle: (k / totals[t.cat]) * TAU + t.cat * 0.6, y: (t.cat - 1) * 0.5};
+    });
+
+    const meshes = objs.map((o) => o.mesh);
+    const camGoal = new THREE.Vector3(0, 4, 15), lookGoal = new THREE.Vector3(0, 0, 0);
+    const camNow = camGoal.clone(), lookNow = lookGoal.clone();
+    let selected = null, hovered = null;
+    const panel = $('#gxPanel'), reset = $('#gxReset');
+
+    function select(o){
+      selected = o;
+      if (!o){
+        panel.hidden = true; reset.hidden = true;
+        return;
+      }
+      const t = o.t, bn = isBn();
+      $('#gxCat').textContent = bn ? CATN[t.cat][1] : CATN[t.cat][0];
+      $('#gxName').textContent = t.n;
+      $('#gxDesc').textContent = bn ? t.desc[1] : t.desc[0];
+      $('#gxExp').textContent = bn ? t.exp[1] : t.exp[0];
+      panel.hidden = false; reset.hidden = false;
+      if (window.gsap) gsap.fromTo(panel, {opacity: 0, x: 24}, {opacity: 1, x: 0, duration: 0.6, ease: 'power2.out'});
+    }
+    $('#gxClose').addEventListener('click', () => select(null));
+    reset.addEventListener('click', () => select(null));
+
+    S.frame((t) => {
+      objs.forEach((o) => {
+        if (!reduce) o.angle += o.speed * 0.016;
+        o.mesh.position.set(Math.cos(o.angle) * o.r, o.y + Math.sin(o.angle * 2) * 0.25, Math.sin(o.angle) * o.r);
+        o.mesh.rotation.y += 0.012;
+        const s = o === selected ? 1.5 : (o === hovered ? 1.25 : 1);
+        o.mesh.scale.lerp(new THREE.Vector3(s, s, s), 0.12);
+      });
+      wire.rotation.y += reduce ? 0 : 0.003; wire.rotation.x += reduce ? 0 : 0.001;
+      halo.material.opacity = 0.75 + Math.sin(t * 2) * 0.15;
+      stars.rotation.y += reduce ? 0 : 0.0002;
+      core.intensity = 2.2 + Math.sin(t * 1.5) * 0.3;
+
+      let goal = camGoal, look = lookGoal;
+      if (selected){
+        const p = selected.mesh.position;
+        goal = new THREE.Vector3(p.x * 0.6, p.y + 1.1, p.z * 0.6 + 4.4);
+        look = p;
+      }
+      camNow.lerp(goal, 0.06);
+      lookNow.lerp(look, 0.06);
+      camera.position.copy(camNow);
+      camera.lookAt(lookNow);
+    });
+
+    let moved = 0, down = false, lx = 0;
+    cv.addEventListener('pointerdown', (e) => { down = true; moved = 0; lx = e.clientX; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', (e) => {
+      if (down){ moved += Math.abs(e.clientX - lx); lx = e.clientX; return; }
+      const m = S.hit(e, meshes);
+      hovered = objs.find((o) => o.mesh === m) || null;
+      cv.style.cursor = hovered ? 'pointer' : 'default';
+    });
+    cv.addEventListener('pointerup', (e) => {
+      down = false;
+      if (moved < 6){
+        const m = S.hit(e, meshes);
+        const o = objs.find((x) => x.mesh === m);
+        if (o) select(o); else if (selected) select(null);
+      }
+    });
+    cv.addEventListener('pointerleave', () => { hovered = null; });
+    S.start();
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && selected) select(null); });
+  }
+
+  /* ---------- 2. Project exhibition (ring of real screenshots, data read from the project cards) ---------- */
   const CW = 512, CH = 320, IMGH = 236;
-  function paint(g, p, img){
+  function paint(g, name, tag, img){
     g.fillStyle = '#0b1424'; g.fillRect(0, 0, CW, CH);
     if (img && img.complete && img.naturalWidth){
       const s = Math.max(CW / img.naturalWidth, IMGH / img.naturalHeight);
@@ -882,117 +1192,245 @@ footer a{color:var(--accent)}
     }
     g.fillStyle = 'rgba(7,13,23,.94)'; g.fillRect(0, IMGH, CW, CH - IMGH);
     g.fillStyle = '#5eead4'; g.fillRect(0, IMGH, CW, 3);
-    g.fillStyle = '#e8f1ff'; g.font = 'bold 30px Arial, sans-serif'; g.fillText(p.name, 22, IMGH + 48);
-    g.fillStyle = '#8fa3bf'; g.font = '22px Arial, sans-serif'; g.fillText(p.tag, 22, IMGH + 80);
+    g.fillStyle = '#e8f1ff'; g.font = 'bold 30px Arial, sans-serif'; g.fillText(name, 22, IMGH + 48);
+    g.fillStyle = '#8fa3bf'; g.font = '22px Arial, sans-serif'; g.fillText(tag, 22, IMGH + 80);
   }
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  const canvas = renderer.domElement;
-  host.appendChild(canvas);
-  const nameEl = document.createElement('div');
-  nameEl.className = 'orbit-name';
-  host.appendChild(nameEl);
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(62, 1, 0.1, 100);
-  camera.position.set(0, 0, 0);
-  const group = new THREE.Group();
-  scene.add(group);
-
-  const R = 8;
-  const geo = new THREE.PlaneGeometry(3.6, 2.25);
-  const cards = [];
-  PROJECTS.forEach((p, i) => {
-    const c = document.createElement('canvas');
-    c.width = CW; c.height = CH;
-    const g = c.getContext('2d');
-    const tex = new THREE.CanvasTexture(c);
-    paint(g, p, null);
-    const img = new Image();
-    img.onload = () => { paint(g, p, img); tex.needsUpdate = true; };
-    img.src = p.img;
-    const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({map: tex}));
-    const a = (i / PROJECTS.length) * Math.PI * 2;
-    const tier = (i % 2 ? 0.9 : -0.9);
-    mesh.position.set(Math.sin(a) * R, tier, Math.cos(a) * R);
-    mesh.lookAt(0, tier, 0);
-    mesh.userData = {url: p.url, name: p.name, tag: p.tag};
-    group.add(mesh);
-    cards.push(mesh);
-  });
-
-  function size(){
-    const w = host.clientWidth, h = host.clientHeight;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-  }
-  size();
-  window.addEventListener('resize', size);
-
-  const ray = new THREE.Raycaster();
-  const ndc = new THREE.Vector2();
-  let hovered = null, dragging = false, moved = 0, lastX = 0, vel = 0, visible = true;
-
-  function hit(e){
-    const r = canvas.getBoundingClientRect();
-    ndc.x = ((e.clientX - r.left) / r.width) * 2 - 1;
-    ndc.y = -((e.clientY - r.top) / r.height) * 2 + 1;
-    ray.setFromCamera(ndc, camera);
-    const found = ray.intersectObjects(cards, false);
-    return found.length ? found[0].object : null;
-  }
-
-  canvas.addEventListener('pointerdown', (e) => {
-    dragging = true; moved = 0; lastX = e.clientX; vel = 0;
-    canvas.setPointerCapture(e.pointerId);
-    canvas.classList.add('grabbing');
-  });
-  canvas.addEventListener('pointermove', (e) => {
-    if (dragging){
-      const dx = e.clientX - lastX; lastX = e.clientX;
-      moved += Math.abs(dx);
-      vel = dx * 0.004;
-      group.rotation.y += vel;
-      return;
-    }
-    const m = hit(e);
-    hovered = m;
-    canvas.classList.toggle('hot', !!m);
-    if (m){ nameEl.textContent = m.userData.name + '  ·  ' + m.userData.tag; nameEl.classList.add('show'); }
-    else nameEl.classList.remove('show');
-  });
-  canvas.addEventListener('pointerup', (e) => {
-    dragging = false;
-    canvas.classList.remove('grabbing');
-    if (moved < 6){
-      const m = hit(e);
-      if (m) window.open(m.userData.url, '_blank', 'noopener');
-    }
-  });
-  canvas.addEventListener('pointerleave', () => {
-    hovered = null; nameEl.classList.remove('show'); canvas.classList.remove('hot');
-  });
-
-  const io = new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; });
-  io.observe(host);
-
-  function tick(){
-    requestAnimationFrame(tick);
-    if (!visible) return;
-    if (!dragging){
-      if (Math.abs(vel) > 0.0001){ group.rotation.y += vel; vel *= 0.94; }
-      else if (!reduce) group.rotation.y += 0.0015;
-    }
-    cards.forEach((c) => {
-      const t = c === hovered ? 1.08 : 1;
-      c.scale.x += (t - c.scale.x) * 0.15;
-      c.scale.y = c.scale.x;
+  function initExhibition(){
+    const host = $('#orbit');
+    if (!host) return;
+    const arts = [...document.querySelectorAll('#projGrid > article.proj')];
+    if (!arts.length) return;
+    const S = makeScene(host, {fov: 62});
+    const scene = S.scene, camera = S.camera, cv = S.canvas;
+    const group = new THREE.Group(); scene.add(group);
+    const R = 8;
+    const geo = new THREE.PlaneGeometry(3.6, 2.25);
+    const n = arts.length;
+    const cards = arts.map((art, i) => {
+      const name = art.querySelector('h3').textContent.trim();
+      const tag = [...art.querySelectorAll('.tags span')].slice(0, 2).map((s) => s.textContent).join(' · ');
+      const imgEl = art.querySelector('.thumb img');
+      const c = document.createElement('canvas'); c.width = CW; c.height = CH;
+      const g = c.getContext('2d');
+      const tex = new THREE.CanvasTexture(c);
+      paint(g, name, tag, null);
+      if (imgEl){
+        const im = new Image();
+        im.onload = () => { paint(g, name, tag, im); tex.needsUpdate = true; };
+        im.src = imgEl.getAttribute('src');
+      }
+      const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({map: tex}));
+      group.add(mesh);
+      const base = (i / n) * TAU;
+      return {mesh, art, name, cat: art.dataset.cat || '', ang: base, tgt: base, scale: 1, want: true};
     });
-    renderer.render(scene, camera);
+
+    let filter = 'all', visList = cards.slice();
+    function applyFilter(f){
+      filter = f;
+      cards.forEach((c) => { c.want = (f === 'all') || c.cat.split(' ').includes(f); });
+      visList = cards.filter((c) => c.want);
+      visList.forEach((c, k) => { c.tgt = (k / Math.max(visList.length, 1)) * TAU; });
+      if (selected && !selected.want) select(null);
+      document.querySelectorAll('#exFilters button').forEach((b) => b.classList.toggle('on', b.dataset.filter === f));
+    }
+    document.querySelectorAll('#exFilters button').forEach((b) => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
+
+    let selected = null, rotCur = 0, rotGoal = 0, vel = 0, dragging = false, moved = 0, lx = 0, hovered = null;
+    const pp = $('#pp');
+
+    function fillPanel(c){
+      const bn = isBn(), art = c.art;
+      $('#ppName').textContent = c.name;
+      const img = art.querySelector('.thumb img');
+      const ppImg = $('#ppImg');
+      if (img){ ppImg.src = img.getAttribute('src'); ppImg.alt = img.getAttribute('alt') || c.name; }
+      const p = art.querySelector('.body p');
+      $('#ppDesc').textContent = p ? (bn ? (p.dataset.bn || p.textContent) : (p.dataset.en || p.textContent)) : '';
+      const tags = $('#ppTags'); tags.innerHTML = '';
+      art.querySelectorAll('.tags span').forEach((s) => { const e = document.createElement('span'); e.textContent = s.textContent; tags.appendChild(e); });
+      const links = $('#ppLinks'); links.innerHTML = '';
+      art.querySelectorAll('.proj-links a').forEach((a) => {
+        const x = a.cloneNode(true);
+        x.textContent = bn ? (a.dataset.bn || a.textContent) : (a.dataset.en || a.textContent);
+        links.appendChild(x);
+      });
+    }
+
+    function select(c){
+      selected = c;
+      if (!c){ pp.hidden = true; return; }
+      rotGoal = Math.PI - c.tgt;
+      fillPanel(c);
+      pp.hidden = false;
+      if (window.gsap) gsap.fromTo('#pp .pp-card', {y: 30, opacity: 0, scale: 0.97}, {y: 0, opacity: 1, scale: 1, duration: 0.7, ease: 'power3.out'});
+    }
+    function step(dir){
+      if (!selected || !visList.length) return;
+      const idx = visList.indexOf(selected);
+      const next = visList[(idx + dir + visList.length) % visList.length];
+      select(next);
+    }
+    $('#ppClose').addEventListener('click', () => select(null));
+    $('#ppPrev').addEventListener('click', () => step(-1));
+    $('#ppNext').addEventListener('click', () => step(1));
+    window.addEventListener('keydown', (e) => {
+      if (!selected) return;
+      if (e.key === 'Escape') select(null);
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
+    });
+
+    S.frame(() => {
+      if (!dragging && !selected){
+        rotGoal += vel; vel *= 0.94;
+        if (!reduce && Math.abs(vel) < 0.00005) rotGoal += 0.0012;
+      }
+      rotCur += wrap(rotGoal - rotCur) * 0.08;
+      group.rotation.y = rotCur;
+      cards.forEach((c) => {
+        c.ang += wrap(c.tgt - c.ang) * 0.08;
+        c.scale += ((c.want ? 1 : 0) - c.scale) * 0.12;
+        c.mesh.scale.setScalar(Math.max(c.scale, 0.0001));
+        c.mesh.visible = c.scale > 0.02;
+        c.mesh.position.set(Math.sin(c.ang) * R, 0, Math.cos(c.ang) * R);
+        c.mesh.lookAt(0, 0, 0);
+      });
+    });
+
+    const cand = () => cards.filter((c) => c.scale > 0.5).map((c) => c.mesh);
+    const nameEl = document.createElement('div');
+    nameEl.className = 'orbit-name';
+    host.appendChild(nameEl);
+    cv.addEventListener('pointerdown', (e) => { dragging = true; moved = 0; lx = e.clientX; vel = 0; cv.setPointerCapture(e.pointerId); cv.classList.add('grabbing'); });
+    cv.addEventListener('pointermove', (e) => {
+      if (dragging){
+        const dx = e.clientX - lx; lx = e.clientX; moved += Math.abs(dx);
+        if (!selected){ vel = dx * 0.004; rotGoal += vel; }
+        return;
+      }
+      const m = S.hit(e, cand());
+      hovered = cards.find((c) => c.mesh === m) || null;
+      cv.classList.toggle('hot', !!hovered);
+      if (hovered){ nameEl.textContent = hovered.name; nameEl.classList.add('show'); }
+      else nameEl.classList.remove('show');
+    });
+    cv.addEventListener('pointerup', (e) => {
+      dragging = false; cv.classList.remove('grabbing');
+      if (moved < 6){
+        const m = S.hit(e, cand());
+        const c = cards.find((x) => x.mesh === m);
+        if (c) select(c);
+      }
+    });
+    cv.addEventListener('pointerleave', () => { hovered = null; nameEl.classList.remove('show'); });
+
+    applyFilter('all');
+    S.start();
   }
-  tick();
+
+  /* ---------- 3. Contact hub (holographic core, floating nodes linked to my real contact links) ---------- */
+  function initHolo(){
+    const host = $('#holo');
+    if (!host) return;
+    const links = [...document.querySelectorAll('.contact-grid a.c-card, .contact-grid a.email')].map((a) => ({
+      href: a.getAttribute('href'),
+      name: (a.querySelector('small') || {}).textContent || ''
+    }));
+    if (!links.length) return;
+    const S = makeScene(host, {fov: 50, pos: [0, 0, 11]});
+    const scene = S.scene, cv = S.canvas;
+    scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+    const light = new THREE.PointLight(0x22d3ee, 2, 30); light.position.set(0, 0, 4); scene.add(light);
+
+    const core = new THREE.Group(); scene.add(core);
+    const cw = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 2), new THREE.MeshBasicMaterial({color: 0x22d3ee, wireframe: true, transparent: true, opacity: 0.5}));
+    const ch = glow('rgba(139,92,246,1)'); ch.scale.set(4.5, 4.5, 1);
+    core.add(cw, ch);
+    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.2, 0.02, 8, 140), new THREE.MeshBasicMaterial({color: 0x8b5cf6, transparent: true, opacity: 0.6}));
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.9, 0.015, 8, 160), new THREE.MeshBasicMaterial({color: 0x22d3ee, transparent: true, opacity: 0.35}));
+    ring2.rotation.x = 1.1;
+    scene.add(ring1, ring2);
+
+    const nodes = links.map((l, i) => {
+      const col = i % 2 ? 0x8b5cf6 : 0x22d3ee;
+      const m = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 24), new THREE.MeshStandardMaterial({color: col, emissive: col, emissiveIntensity: 0.5, roughness: 0.3, metalness: 0.3}));
+      const lb = label(l.name); lb.position.y = 0.7; m.add(lb);
+      scene.add(m);
+      const line = new THREE.Line(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3)), new THREE.LineBasicMaterial({color: 0x22d3ee, transparent: true, opacity: 0.35}));
+      scene.add(line);
+      return {m, line, l, a: (i / links.length) * TAU, r: 3.4, hot: 1};
+    });
+
+    S.frame((t) => {
+      cw.rotation.y += reduce ? 0 : 0.003; cw.rotation.x += reduce ? 0 : 0.0012;
+      ch.material.opacity = 0.7 + Math.sin(t * 2) * 0.15;
+      ring1.rotation.z += reduce ? 0 : 0.002;
+      ring2.rotation.y += reduce ? 0 : 0.0015;
+      nodes.forEach((o, i) => {
+        if (!reduce) o.a += 0.004;
+        o.m.position.set(Math.cos(o.a) * o.r, Math.sin(o.a * 2 + i) * 0.7, Math.sin(o.a) * o.r * 0.6);
+        o.m.scale.setScalar(o.hot = o.hot + ((o.hovered ? 1.3 : 1) - o.hot) * 0.12);
+        const p = o.line.geometry.attributes.position.array;
+        p[0] = 0; p[1] = 0; p[2] = 0;
+        p[3] = o.m.position.x; p[4] = o.m.position.y; p[5] = o.m.position.z;
+        o.line.geometry.attributes.position.needsUpdate = true;
+      });
+    });
+
+    const meshes = nodes.map((o) => o.m);
+    let hovered = null;
+    cv.addEventListener('pointermove', (e) => {
+      const m = S.hit(e, meshes);
+      nodes.forEach((o) => { o.hovered = o.m === m; });
+      cv.style.cursor = m ? 'pointer' : 'default';
+    });
+    cv.addEventListener('pointerleave', () => nodes.forEach((o) => { o.hovered = false; }));
+    cv.addEventListener('click', async (e) => {
+      const m = S.hit(e, meshes);
+      const o = nodes.find((x) => x.m === m);
+      if (!o) return;
+      if (o.l.href.indexOf('mailto:') === 0){
+        const mail = o.l.href.replace('mailto:', '');
+        let ok = false;
+        try { await navigator.clipboard.writeText(mail); ok = true; }
+        catch (err) {
+          const t = document.createElement('textarea'); t.value = mail; document.body.appendChild(t);
+          t.select(); try { ok = document.execCommand('copy'); } catch (e2) {} t.remove();
+        }
+        const bn = isBn();
+        toast(ok ? (bn ? 'ইমেইল কপি হয়েছে ✓' : 'Email copied ✓') : (bn ? 'কপি ব্যর্থ' : 'Copy failed'));
+      } else {
+        window.open(o.l.href, '_blank', 'noopener');
+      }
+    });
+    S.start();
+  }
+
+  /* ---------- 4. Cinematic transitions (GSAP + ScrollTrigger, skipped for reduced motion) ---------- */
+  function cinematic(){
+    if (!window.gsap || !window.ScrollTrigger) return;
+    if (reduce) return;
+    document.querySelectorAll('section .wrap > h2.rv').forEach((h) => h.classList.remove('rv'));
+    gsap.utils.toArray('section .wrap > h2').forEach((h) => {
+      gsap.fromTo(h, {y: 36, opacity: 0, filter: 'blur(6px)'}, {y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.1, ease: 'power3.out', scrollTrigger: {trigger: h, start: 'top 88%', once: true}});
+    });
+    ['#galaxy', '#holo', '#orbit'].forEach((sel) => {
+      const el = $(sel);
+      if (!el) return;
+      gsap.fromTo(el, {yPercent: 5}, {yPercent: -5, ease: 'none', scrollTrigger: {trigger: el, start: 'top bottom', end: 'bottom top', scrub: true}});
+    });
+  }
+
+  lazyInit($('#galaxy'), initGalaxy);
+  lazyInit($('#orbit'), initExhibition);
+  lazyInit($('#holo'), initHolo);
+  const cinIO = new IntersectionObserver((es) => {
+    if (es.some((e) => e.isIntersecting)){ cinIO.disconnect(); loadGsap().then(cinematic); }
+  }, {rootMargin: '300px'});
+  ['#skills', '#gallery3d', '#contact'].forEach((s) => { const el = $(s); if (el) cinIO.observe(el); });
 })();
 </script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
-</html>
