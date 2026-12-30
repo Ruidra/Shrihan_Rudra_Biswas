@@ -125,6 +125,10 @@ p{margin:0}
 .scroll-cue::after{content:"";width:4px;height:8px;border-radius:4px;background:var(--accent);animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{opacity:0}}
 
+.avail{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:.9rem;color:var(--text)}
+.avail .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(94,234,212,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(94,234,212,.6)}70%{box-shadow:0 0 0 10px rgba(94,234,212,0)}100%{box-shadow:0 0 0 0 rgba(94,234,212,0)}}
+
 /* ---------- about ---------- */
 .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}
 .about-text p{color:var(--muted);font-size:1.05rem}
@@ -255,6 +259,7 @@ footer a:hover{color:var(--accent)}
     <nav class="menu" id="menu" aria-label="Main">
       <a href="#about" data-en="About" data-bn="পরিচিতি">About</a>
       <a href="#skills" data-en="Skills" data-bn="দক্ষতা">Skills</a>
+      <a href="#services" data-en="Services" data-bn="সেবা">Services</a>
       <a href="#projects" data-en="Projects" data-bn="প্রজেক্ট">Projects</a>
       <a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
     </nav>
@@ -278,6 +283,7 @@ footer a:hover{color:var(--accent)}
       <h1 class="rv d1"><span class="grad">Shrihan</span><br><span data-en="Rudra Biswas" data-bn="রুদ্র বিশ্বাস">Rudra Biswas</span></h1>
       <p class="role rv d2" data-en="Student · Web &amp; app developer" data-bn="শিক্ষার্থী · ওয়েব ও অ্যাপ ডেভেলপার">Student · Web &amp; app developer</p>
       <p class="intro rv d2" data-en="I build small web apps and tools with Python, HTML and AI help, in English and in Bangla." data-bn="Python, HTML আর AI-এর সাহায্যে ছোট ওয়েব অ্যাপ ও টুল বানাই। ইংরেজি ও বাংলা দুই ভাষাতেই।">I build small web apps and tools with Python, HTML and AI help, in English and in Bangla.</p>
+      <p class="avail rv d2"><span class="dot"></span><span data-en="Open to small projects" data-bn="ছোট প্রজেক্টের জন্য খোলা আছি">Open to small projects</span></p>
       <div class="cta rv d3">
         <a class="btn pri" href="#projects" data-en="View projects" data-bn="প্রজেক্ট দেখুন">View projects</a>
         <a class="btn ghost" href="#contact" data-en="Get in touch" data-bn="যোগাযোগ করুন">Get in touch</a>
@@ -367,6 +373,30 @@ footer a:hover{color:var(--accent)}
         </ul>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services">
+  <div class="wrap">
+    <div class="eyebrow rv" data-en="Services" data-bn="সেবা">Services</div>
+    <h2 class="rv d1" data-en="What I can build for you" data-bn="আপনার জন্য যা বানাতে পারি">What I can build for you</h2>
+    <p class="lead rv d2" data-en="Clear, fast and simple solutions, in English or Bangla." data-bn="পরিষ্কার, দ্রুত ও সহজ সমাধান, ইংরেজি বা বাংলায়।">Clear, fast and simple solutions, in English or Bangla.</p>
+    <div class="skill-grid" style="grid-template-columns:repeat(3,1fr)">
+      <article class="skill rv">
+        <h3 data-en="Websites for businesses and people" data-bn="ব্যবসা ও ব্যক্তিগত ওয়েবসাইট">Websites for businesses and people</h3>
+        <p style="color:var(--muted);margin-top:12px" data-en="Clean, fast pages that work well on phones, in Bangla or English." data-bn="ফোনে সুন্দর চলে এমন দ্রুত পেজ, বাংলা বা ইংরেজিতে।">Clean, fast pages that work well on phones, in Bangla or English.</p>
+      </article>
+      <article class="skill rv d1">
+        <h3 data-en="Web tools and calculators" data-bn="ওয়েব টুল ও ক্যালকুলেটর">Web tools and calculators</h3>
+        <p style="color:var(--muted);margin-top:12px" data-en="Custom tools for your work that can be installed like apps." data-bn="আপনার কাজের জন্য কাস্টম টুল, অ্যাপের মতো ইনস্টল করা যায়।">Custom tools for your work that can be installed like apps.</p>
+      </article>
+      <article class="skill rv d2">
+        <h3 data-en="Simple Android app screens" data-bn="সহজ অ্যান্ড্রয়েড অ্যাপ স্ক্রিন">Simple Android app screens</h3>
+        <p style="color:var(--muted);margin-top:12px" data-en="Kotlin screens and features for small, practical apps." data-bn="ছোট ও কাজের অ্যাপের জন্য Kotlin স্ক্রিন ও ফিচার।">Kotlin screens and features for small, practical apps.</p>
+      </article>
+    </div>
+    <div style="margin-top:40px" class="rv"><a class="btn pri" href="#contact" data-en="Start a project" data-bn="প্রজেক্ট শুরু করুন">Start a project</a></div>
   </div>
 </section>
 
